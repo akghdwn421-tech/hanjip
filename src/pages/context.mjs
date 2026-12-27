@@ -7,7 +7,7 @@ import { notice } from '../gone.mjs';
 const read = (file) => JSON.parse(fs.readFileSync('data/' + file, 'utf8'));
 
 export const NAME = '알고 보니 한집';
-export const BASE = process.env.BASE_URL || 'https://hanjip.vercel.app';
+export const BASE = process.env.BASE_URL || 'https://algoboni-hanjip.vercel.app';
 export const REPO = process.env.REPO_URL || 'https://github.com/akghdwn421-tech/hanjip';
 export const GENRANK = 'https://www.genrank.com/ko-kr';
 export const TODAY = process.env.TODAY || new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);

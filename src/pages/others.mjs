@@ -1,15 +1,11 @@
 // 세어 보기, 이사 소식, 자료와 기준, 없는 쪽
-import { GENRANK, moves, ordered, owners, REPO, site, WEEK } from './context.mjs';
+import fs from 'node:fs';
+import { day, escape as esc, josa } from '../core.mjs';
+import { GENRANK, genrank, moves, ordered, owners, REPO, site, WEEK } from './context.mjs';
 import { moveList, signs } from './parts.mjs';
 
-// 처음 온 사람이 눌러 볼 글. AI 답이 아니라 이 사이트에서 쓴 보기다
-const SAMPLE = `부산 숙소를 예약하려고 비교 중인 앱
-1. 아고다: 앱 할인 쿠폰이 자주 나옵니다.
-2. 부킹닷컴: 무료 취소가 되는 방이 많습니다.
-3. 야놀자: 국내 모텔과 펜션이 많습니다.
-4. 여기어때: 국내 숙소 후기가 많습니다.
-5. 호텔스닷컴: 묵은 날만큼 보상이 쌓입니다.
-6. 익스피디아: 항공권과 묶으면 값이 내려갑니다.`;
+// 처음 온 사람이 눌러 볼 글: GenRank.com 이 받은 실제 답 하나의 앞부분
+const sample = JSON.parse(fs.readFileSync('data/sample.json', 'utf8'));
 
 export const check = () => ({
   url: '/check/',
@@ -18,7 +14,8 @@ export const check = () => ({
   body: `<div id="check"><section class="first"><h1>비교하던 이름 세어 보기</h1>
 <p class="lead">AI 답을 통째로 붙여 넣으면 이름을 찾아 같은 회사끼리 묶고, 없어진 이름을 가려냅니다. 이름만 쉼표로 적어도 됩니다. 넣은 글은 이 브라우저 밖으로 나가지 않습니다.</p>
 <form class="paste" id="paste"><label class="sr" for="answer">AI 답이나 이름</label><textarea id="answer" placeholder="아고다, 부킹닷컴, 여기어때"></textarea>
-<div class="bs"><button class="btn">이름 찾기</button><button class="btn line" type="button" id="sample" data-text="${SAMPLE.replace(/"/g, '&quot;')}">보기 글로 해 보기</button></div></form>
+<div class="bs"><button class="btn">이름 찾기</button><button class="btn line" type="button" id="sample" data-text="${esc(sample.text)}">실제 답으로 해 보기</button></div></form>
+<p class="src" id="from" hidden>&#39;${esc(sample.question)}&#39;에 ${esc(josa(sample.model, '이', '가'))} 적은 답의 앞부분입니다. 출처: <a href="${genrank.question(sample.slug)}">GenRank.com</a>, ${day(sample.week)} 주 측정</p>
 <p id="status" role="status"></p>
 <div id="list" hidden><h2>세어 볼 이름</h2><ul class="chips" id="picked"></ul><ul class="chips" id="maybe"></ul>
 <form class="find" id="add"><label class="sr" for="name">이름 더 넣기</label><input id="name" autocomplete="off" placeholder="이름 더 넣기"><button class="btn line">넣기</button></form><ul class="chips" id="like"></ul>

@@ -1,0 +1,6 @@
+data/cache
+data/state.json
+dist
+tests
+.env*
+.git

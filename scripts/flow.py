@@ -125,7 +125,12 @@ def hand(page):
     assert page.locator("#result b >> text=마란츠").count() == 0, "태그가 글자로만 나오는지"
     page.locator("#picked button").first.click()
     page.click("#sample")
-    expect(page.locator("#status")).to_contain_text("이름 6개를 찾았습니다")
+    expect(page.locator("#status")).to_contain_text("이름 5개를 찾았습니다")
+    expect(page.locator("#status")).to_contain_text("인터파크쇼핑은 2025년 12월 운영사가 파산 선고를 받았습니다")
+    expect(page.locator("#from")).to_contain_text("GenRank.com")
+    page.click("#go")
+    expect(page.locator("#result")).to_contain_text("옥션은 G마켓과", timeout=9000)
+    expect(page.locator("#say")).to_contain_text("인터파크쇼핑")
 
 
 def around(page):

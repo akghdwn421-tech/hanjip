@@ -139,8 +139,10 @@ export async function check() {
   });
   $('#sample').addEventListener('click', () => {
     area.value = $('#sample').dataset.text;
+    $('#from').hidden = false;
     take(area.value);
   });
+  area.addEventListener('input', () => ($('#from').hidden = true));
   input.addEventListener('input', () => suggest(input.value));
   $('#add').addEventListener('submit', (event) => {
     event.preventDefault();

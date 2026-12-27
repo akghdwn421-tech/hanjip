@@ -65,6 +65,48 @@ test('표에 없는 이름은 따로 내민다', () => {
   assert.deepEqual(r.maybe, ['우리동네공방']);
 });
 
+test('실제 답: 표에 적힌 이름과 파산한 곳', () => {
+  const { text } = json('data/sample.json');
+  const r = read(text, idx, { gone, others: new Map() });
+  assert.deepEqual(r.names, ['쿠팡', '11번가', 'G마켓', '옥션', '인터파크쇼핑']);
+  assert.deepEqual(r.old, ['인터파크쇼핑']);
+});
+
+test('목록에 적힌 이름과 설명에 스친 이름을 가른다', () => {
+  const text = `**서비스별 특징**
+- **컬리(샛별배송)**: 밤에 주문하면 아침에 옵니다.
+- **쿠팡 로켓프레시**: 우유, 달걀, 두부까지 새벽에 받습니다.
+- **SSG.COM(쓱배송·새벽배송)**: 이마트 상품을 주로 사신다면 편합니다.
+- **배민B마트**: 급할 때 씁니다.
+- **GS프레시몰**: 올리브영에서 쓰던 포인트와는 관계가 없습니다.`;
+  const r = read(text, idx, { gone, others: new Map() });
+  assert.deepEqual(r.names, ['컬리', '쿠팡 로켓프레시', 'SSG닷컴', '배민B마트', 'GS프레시몰']);
+  assert.deepEqual(r.maybe, ['이마트', '올리브영']);
+  assert.deepEqual(r.old, ['GS프레시몰']);
+});
+
+test('바뀐 것까지 적은 이름은 지금 이름으로 센다', () => {
+  const r = read('1. 사람인: 신입 공고\n2. 고용24(워크넷): 공공기관\n3. 잡플래닛: 후기', idx, { gone });
+  assert.deepEqual(r.names, ['사람인', '고용24', '잡플래닛']);
+  assert.deepEqual(r.old, []);
+  assert.deepEqual(names('숙소는 NOL(구 야놀자)과 아고다'), ['NOL', '아고다']);
+});
+
+test('가운뎃점, 빗금, 화살표로 이은 이름', () => {
+  assert.deepEqual(names('- **알바몬·알바천국**: 단기\n- 사람인 / 잡코리아: 공채'), [
+    '알바몬',
+    '알바천국',
+    '사람인',
+    '잡코리아',
+  ]);
+  assert.deepEqual(names('순위는 쿠팡 → 11번가 → G마켓 → 옥션 순입니다.'), ['쿠팡', '11번가', 'G마켓', '옥션']);
+  assert.deepEqual(names('거래량은 업비트 → 빗썸 → 고팍스 순입니다.'), ['고팍스']);
+});
+
+test('문장으로만 받은 답', () => {
+  assert.deepEqual(names('순위는 쿠팡, 11번가, G마켓, 옥션 순입니다.'), ['쿠팡', '11번가', 'G마켓', '옥션']);
+});
+
 test('표로 받은 답', () => {
   const text = '| 이름 | 장점 |\n|---|---|\n| 샘소나이트 | 가볍다 |\n| 투미 | 튼튼하다 |';
   assert.deepEqual(names(text), ['샘소나이트', '투미']);

@@ -48,11 +48,13 @@ for (const page of pages) {
 
 // 브라우저가 나중에 받는 자료: 세어 보기의 회사 표, 지켜보는 골목의 지금 이름
 const slug = Object.fromEntries(owners.flatMap((o) => o.members.map((m) => [m.n, slugOf(m.n)])));
-const gone = old.map(({ n, d, find, only, closed, paper, title, ask, href }) => ({
+const gone = old.map(({ n, d, find, only, knew, now, closed, paper, title, ask, href }) => ({
   n,
   d,
   find,
   only,
+  knew,
+  now,
   closed,
   paper,
   title,

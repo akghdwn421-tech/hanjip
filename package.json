@@ -1,0 +1,16 @@
+{
+  "name": "hanjip",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "알고 보니 한집: AI가 추천한 이름을 회사로 다시 센다",
+  "license": "MIT",
+  "scripts": {
+    "refresh": "node scripts/fetch.mjs && node scripts/derive.mjs && npm run build",
+    "build": "node scripts/build.mjs",
+    "font": "python -X utf8 scripts/font.py",
+    "og": "python -X utf8 scripts/og.py",
+    "test": "node --test tests/core.test.mjs tests/data.test.mjs tests/read.test.mjs tests/site.test.mjs",
+    "click": "python -X utf8 scripts/flow.py"
+  }
+}

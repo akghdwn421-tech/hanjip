@@ -1,0 +1,56 @@
+/* 문 하나: 가로 120 세로 190 을 기준으로 비율로만 잰다 */
+.door{position:relative;display:block;width:100%;aspect-ratio:120/190;container-type:inline-size}
+.door .hole{position:absolute;left:5%;right:5%;top:9.5%;bottom:0;perspective:340cqw;background:#3b3330;overflow:hidden}
+.door .room,.door .leaf,.door .leaf svg{position:absolute;display:block}
+.door .room{inset:0;width:100%;height:100%}
+.door .leaf{top:0;bottom:0;transition:transform .75s cubic-bezier(.3,.9,.35,1.06);backface-visibility:visible;transform-style:preserve-3d;box-shadow:0 0 0 .6cqw rgba(30,22,18,.35)}
+.door .leaf svg{inset:0;width:100%;height:100%}
+.door.one .leaf{left:0;width:100%;transform-origin:0 50%}
+.door.two .leaf{width:50%}
+.door.two .l0{left:0;transform-origin:0 50%}
+.door.two .l1{right:0;transform-origin:100% 50%}
+.door .jamb{position:absolute;left:1.6%;right:1.6%;top:7.4%;bottom:0;border:3.4cqw solid #6e6154;border-bottom:0;pointer-events:none}
+.door .awn{position:absolute;left:-5%;width:110%;top:9%;height:15%;filter:drop-shadow(0 1.6cqw 1cqw rgba(40,30,20,.35))}
+.door .awn.tile{top:6.5%;height:14%}
+.door .plate{position:absolute;left:50%;top:-5.4%;transform:translateX(-50%);min-width:62%;max-width:116%;height:14.4%;padding:0 5cqw;display:grid;place-items:center;background:#fffdf7;border:1.7cqw solid #2b2420;border-radius:1.6cqw;box-shadow:0 1.8cqw 0 rgba(43,36,32,.28);white-space:nowrap;z-index:3}
+.door .plate b{font-family:DoHyeon,Pretendard,sans-serif;font-weight:400;color:#2b2420;line-height:1;letter-spacing:-.01em}
+.door .pa b{font-size:16cqw}.door .pb b{font-size:13.6cqw}.door .pc b{font-size:11.4cqw}.door .pd b{font-size:9.4cqw}
+/* 없어진 집 문에 붙은 종이. 문을 열어 볼 때 나타난다 */
+.door .note{position:absolute;left:10%;right:10%;top:36%;padding:7cqw 4cqw 6cqw;background:#fffef6;color:#2b2420;font:400 14cqw/1.18 DoHyeon,Pretendard,sans-serif;text-align:center;word-break:keep-all;overflow-wrap:anywhere;box-shadow:0 1.6cqw 2.4cqw rgba(30,22,18,.4);transform:rotate(-4deg) scale(1.5);opacity:0;transition:opacity .16s .2s,transform .22s .2s cubic-bezier(.3,1.5,.5,1);z-index:4}
+.door .note.long{font-size:11.6cqw}
+.door .note small{display:block;margin:0 0 1.6cqw;font-size:10.4cqw;color:#a23d2a}
+.door .note::before{content:"";position:absolute;left:34%;right:34%;top:-4cqw;height:7.6cqw;background:rgba(240,196,92,.82);transform:rotate(2deg)}
+.shut .door .note{opacity:1;transform:rotate(-4deg)}
+.shut .door .leaf{filter:saturate(.35) brightness(.86)}
+.house.empty .body{background:var(--wall) linear-gradient(100deg,transparent 48%,rgba(90,80,70,.16) 48.4%,transparent 49.6%)}
+.open .door.one .l0{transform:rotateY(79deg)}
+.open .door.two .l0{transform:rotateY(74deg)}
+.open .door.two .l1{transform:rotateY(-74deg)}
+.unit{appearance:none;border:0;background:none;padding:0;margin:0;font:inherit;color:inherit;cursor:pointer;display:block;width:100%}
+/* 골목 장면 */
+.scene{position:relative;background:#ded4c4;overflow:hidden;transition:background-color .9s .3s;--m:6;--c:min(var(--m),3);--g:12px;--p:10px;--u:min(128px,calc((100vw - 86px - (var(--c) - 1)*var(--g))/var(--c)))}
+.scene::before{content:"";position:absolute;inset:0;opacity:.5;background-image:linear-gradient(#cbbfac 2px,transparent 2px),linear-gradient(90deg,#cbbfac 2px,transparent 2px),linear-gradient(90deg,#cbbfac 2px,transparent 2px);background-size:56px 22px,56px 44px,56px 44px;background-position:0 0,0 0,28px 22px;transition:opacity .7s .3s}
+.scene::after{content:"";position:absolute;left:0;right:0;bottom:0;height:26px;background:linear-gradient(#b8ad9b 0 5px,#8f8778 5px)}
+.scene.gathered{background:#d5e6ea}.scene.gathered::before{opacity:0}
+.street,.homes{position:relative;z-index:1;display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end}
+.street{width:calc(var(--c)*var(--u) + (var(--c) - 1)*var(--g) + 1px);margin:0 auto;gap:26px var(--g);padding:34px 0 24px}
+.homes{gap:34px 9px;padding:26px 0 24px}
+.street[hidden],.homes[hidden]{display:none}
+.scene .unit{width:var(--u);position:relative;border-radius:4px}
+.scene .unit:focus-visible{outline:3px solid #1d5fa8;outline-offset:8px}
+.unit::after{content:"똑똑";position:absolute;left:50%;top:52%;font:400 calc(var(--u)*.34)/1 DoHyeon,sans-serif;color:#d8432f;-webkit-text-stroke:7px #fffdf7;paint-order:stroke fill;opacity:0;transform:translate(-50%,-50%) rotate(-11deg) scale(1.5);transition:.14s;pointer-events:none;z-index:4;white-space:nowrap}
+.unit.knocked::after{opacity:1;transform:translate(-50%,-50%) rotate(-11deg)}
+.unit.knocked .plate{background:#ffd451}.unit.knocked .jamb{border-color:#d8432f}
+.house{--k:min(var(--n),var(--c));position:relative;width:calc(var(--k)*var(--u) + (var(--k) - 1)*10px + 2*var(--p) + 1px)}
+.house::after{content:"";position:absolute;left:-100vw;right:-100vw;top:100%;height:14px;background:linear-gradient(#b8ad9b 0 4px,#8f8778 4px);z-index:-1}
+.house .roof{position:relative;height:50px;margin:0 -7px;animation:drop .55s cubic-bezier(.3,1.5,.5,1) var(--d,0ms) backwards;z-index:3}
+.house .roof>svg:not(.tank){position:absolute;inset:0;width:100%;height:100%}
+.house .tank{position:absolute;right:12%;bottom:62%;width:44px;height:40px}
+.house .body{display:flex;flex-wrap:wrap;align-items:flex-end;gap:26px 10px;padding:24px var(--p) 0;background:var(--wall);animation:wall .4s var(--d,0ms) backwards}
+.house .roof a{text-decoration:none}
+.hname{position:absolute;left:50%;bottom:7px;transform:translateX(-50%);max-width:94%;padding:4px 11px 5px;background:#2b2420;color:#fffdf7;border-radius:3px;font:400 15px/1 DoHyeon,Pretendard,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hname.solo{background:#fffdf7;color:#6e6154;box-shadow:inset 0 0 0 1.5px #6e6154}
+@keyframes drop{from{transform:translateY(-46px);opacity:0}}
+@keyframes wall{from{background-color:transparent}}
+@media (prefers-reduced-motion:reduce){.door .leaf,.scene,.scene::before,.unit::after{transition:none}.house .roof,.house .body{animation:none}.door .note{transition:none}}
+@media (min-width:700px){.scene{--c:min(var(--m),6);--g:18px;--u:min(128px,calc((min(100vw,920px) - 144px - (var(--c) - 1)*var(--g))/var(--c)))}.street{padding:46px 0 26px}.homes{gap:40px 14px;padding:40px 0 26px}.house .roof{height:58px}.hname{font-size:17px}.house .tank{width:52px;height:47px}}

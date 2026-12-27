@@ -1,0 +1,12270 @@
+[
+ {
+  "id": "booking",
+  "name": "부킹홀딩스",
+  "what": "여행 예약",
+  "src": [
+   "https://www.bookingholdings.com/media-room/"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "부킹닷컴",
+    "a": [
+     "Booking.com"
+    ]
+   },
+   {
+    "n": "아고다",
+    "a": [
+     "Agoda"
+    ]
+   },
+   {
+    "n": "카약",
+    "a": [
+     "KAYAK"
+    ]
+   },
+   {
+    "n": "프라이스라인",
+    "a": [
+     "Priceline"
+    ]
+   },
+   {
+    "n": "호텔스컴바인",
+    "a": [
+     "HotelsCombined"
+    ]
+   },
+   {
+    "n": "오픈테이블",
+    "a": [
+     "OpenTable"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "expedia",
+  "name": "익스피디아 그룹",
+  "what": "여행 예약",
+  "src": [
+   "https://www.expediagroup.com/brands"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "익스피디아",
+    "a": [
+     "Expedia"
+    ]
+   },
+   {
+    "n": "호텔스닷컴",
+    "a": [
+     "Hotels.com"
+    ]
+   },
+   {
+    "n": "버보",
+    "a": [
+     "Vrbo"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "trip",
+  "name": "트립닷컴 그룹",
+  "what": "여행 예약",
+  "src": [
+   "https://group.trip.com/brands"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "트립닷컴",
+    "a": [
+     "Trip.com"
+    ]
+   },
+   {
+    "n": "스카이스캐너",
+    "a": [
+     "Skyscanner"
+    ]
+   },
+   {
+    "n": "씨트립",
+    "a": [
+     "Ctrip"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "nol",
+  "name": "놀유니버스",
+  "what": "여행, 공연 예약",
+  "src": [
+   "https://zdnet.co.kr/view/?no=20260917164659"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "NOL",
+    "a": [
+     "놀",
+     "야놀자",
+     "놀 (야놀자)",
+     "NOL(야놀자)"
+    ]
+   },
+   {
+    "n": "놀 인터파크",
+    "a": [
+     "인터파크",
+     "인터파크투어",
+     "NOL 인터파크투어",
+     "인터파크 투어"
+    ]
+   },
+   {
+    "n": "놀 티켓",
+    "a": [
+     "인터파크 티켓",
+     "NOL 티켓",
+     "NOL티켓"
+    ]
+   },
+   {
+    "n": "트리플",
+    "a": [
+     "Triple"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "worx",
+  "name": "웍스피어",
+  "what": "채용",
+  "src": [
+   "https://zdnet.co.kr/view/?no=20260129093004"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "잡코리아",
+    "a": [
+     "JobKorea"
+    ]
+   },
+   {
+    "n": "알바몬",
+    "a": [
+     "Albamon"
+    ]
+   },
+   {
+    "n": "잡플래닛",
+    "a": [
+     "Jobplanet"
+    ]
+   },
+   {
+    "n": "나인하이어",
+    "a": [
+     "Ninehire"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "fursys",
+  "name": "퍼시스그룹",
+  "what": "가구",
+  "src": [
+   "https://design.co.kr/article/29824"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "퍼시스",
+    "a": [
+     "FURSYS",
+     "퍼시스*",
+     "FURSYS*"
+    ]
+   },
+   {
+    "n": "시디즈",
+    "a": [
+     "SIDIZ",
+     "시디즈*",
+     "SIDIZ*"
+    ]
+   },
+   {
+    "n": "일룸",
+    "a": [
+     "iloom",
+     "일룸*",
+     "iloom*"
+    ]
+   },
+   {
+    "n": "데스커",
+    "a": [
+     "DESKER",
+     "데스커*",
+     "DESKER*"
+    ]
+   },
+   {
+    "n": "알로소",
+    "a": [
+     "ALLOSO",
+     "알로소*",
+     "ALLOSO*"
+    ]
+   },
+   {
+    "n": "슬로우베드",
+    "a": [
+     "슬로우",
+     "SLOU",
+     "슬로우베드*",
+     "슬로우*",
+     "SLOU*"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "goodai",
+  "name": "구다이글로벌",
+  "what": "화장품",
+  "src": [
+   "https://biz.newdaily.co.kr/site/data/html/2026/04/13/2026041300310.html"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "조선미녀",
+    "a": [
+     "Beauty of Joseon",
+     "조선미녀*",
+     "Beauty of Joseon*"
+    ]
+   },
+   {
+    "n": "티르티르",
+    "a": [
+     "TIRTIR",
+     "티르티르*",
+     "TIRTIR*"
+    ]
+   },
+   {
+    "n": "스킨1004",
+    "a": [
+     "SKIN1004",
+     "스킨1004*",
+     "SKIN1004*"
+    ]
+   },
+   {
+    "n": "라운드랩",
+    "a": [
+     "ROUND LAB",
+     "라운드랩*",
+     "ROUND LAB*"
+    ]
+   },
+   {
+    "n": "스킨푸드",
+    "a": [
+     "SKINFOOD",
+     "스킨푸드*",
+     "SKINFOOD*"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "amore",
+  "name": "아모레퍼시픽그룹",
+  "what": "화장품, 생활용품",
+  "src": [
+   "https://www.apgroup.com/int/ko/brands/brands.html"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "설화수",
+    "a": [
+     "Sulwhasoo",
+     "설화수*",
+     "Sulwhasoo*"
+    ]
+   },
+   {
+    "n": "라네즈",
+    "a": [
+     "LANEIGE",
+     "라네즈*",
+     "LANEIGE*"
+    ]
+   },
+   {
+    "n": "헤라",
+    "a": [
+     "HERA",
+     "헤라*",
+     "HERA*"
+    ]
+   },
+   {
+    "n": "이니스프리",
+    "a": [
+     "innisfree",
+     "이니스프리*",
+     "innisfree*"
+    ]
+   },
+   {
+    "n": "에뛰드",
+    "a": [
+     "ETUDE",
+     "에뛰드*",
+     "ETUDE*",
+     "에뛰드하우스*",
+     "에뛰드 하우스*"
+    ]
+   },
+   {
+    "n": "마몽드",
+    "a": [
+     "Mamonde",
+     "마몽드*",
+     "Mamonde*"
+    ]
+   },
+   {
+    "n": "아이오페",
+    "a": [
+     "IOPE",
+     "아이오페*",
+     "IOPE*"
+    ]
+   },
+   {
+    "n": "한율",
+    "a": [
+     "HANYUL",
+     "HANYUL*"
+    ]
+   },
+   {
+    "n": "프리메라",
+    "a": [
+     "primera",
+     "프리메라*",
+     "primera*"
+    ]
+   },
+   {
+    "n": "에스트라",
+    "a": [
+     "AESTURA",
+     "에스트라*",
+     "AESTURA*"
+    ]
+   },
+   {
+    "n": "일리윤",
+    "a": [
+     "ILLIYOON",
+     "일리윤*",
+     "ILLIYOON*"
+    ]
+   },
+   {
+    "n": "코스알엑스",
+    "a": [
+     "COSRX",
+     "코스알엑스*",
+     "COSRX*"
+    ]
+   },
+   {
+    "n": "려",
+    "a": [
+     "RYO",
+     "RYO*"
+    ]
+   },
+   {
+    "n": "미쟝센",
+    "a": [
+     "mise en scène",
+     "mise en scene",
+     "미쟝센*",
+     "mise en scène*",
+     "mise en scene*"
+    ]
+   },
+   {
+    "n": "에스쁘아",
+    "a": [
+     "espoir",
+     "에스쁘아*",
+     "espoir*"
+    ]
+   },
+   {
+    "n": "메디안",
+    "a": [
+     "MEDIAN",
+     "메디안*",
+     "MEDIAN*"
+    ]
+   },
+   {
+    "n": "해피바스",
+    "a": [
+     "HAPPY BATH",
+     "해피바스*",
+     "HAPPY BATH*"
+    ]
+   },
+   {
+    "n": "라보에이치",
+    "a": [
+     "LABO-H",
+     "라보에이치*",
+     "LABO-H*"
+    ]
+   },
+   {
+    "n": "오설록",
+    "a": [
+     "오설록*",
+     "OSULLOC*"
+    ]
+   },
+   {
+    "n": "바이탈뷰티",
+    "a": [
+     "바이탈뷰티*",
+     "VITALBEAUTIE*"
+    ]
+   },
+   {
+    "n": "메이크온",
+    "a": [
+     "메이크온*",
+     "makeON*"
+    ]
+   },
+   {
+    "n": "비레디",
+    "a": [
+     "비레디*",
+     "BeREADY*"
+    ]
+   },
+   {
+    "n": "롱테이크",
+    "a": [
+     "롱테이크*",
+     "LONGTAKE*"
+    ]
+   },
+   {
+    "n": "오딧세이",
+    "a": [
+     "오딧세이*",
+     "ODYSSEY*"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "lghnh",
+  "name": "LG생활건강",
+  "what": "화장품, 생활용품",
+  "src": [
+   "https://www.lghnh.com/",
+   "https://www.lg.co.kr/media/release/26817"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "더후",
+    "a": [
+     "더 히스토리 오브 후",
+     "The Whoo",
+     "더후*",
+     "더 히스토리 오브 후*",
+     "The Whoo*",
+     "The History of Whoo*"
+    ]
+   },
+   {
+    "n": "오휘",
+    "a": [
+     "OHUI",
+     "오휘*",
+     "OHUI*"
+    ]
+   },
+   {
+    "n": "숨37°",
+    "a": [
+     "숨37",
+     "su:m37",
+     "숨37°*",
+     "숨37*",
+     "su:m37*"
+    ]
+   },
+   {
+    "n": "빌리프",
+    "a": [
+     "belif",
+     "빌리프*",
+     "belif*"
+    ]
+   },
+   {
+    "n": "CNP",
+    "a": [
+     "CNP차앤박",
+     "차앤박",
+     "CNP*",
+     "CNP차앤박*",
+     "차앤박*"
+    ]
+   },
+   {
+    "n": "피지오겔",
+    "a": [
+     "Physiogel",
+     "피지오겔*",
+     "Physiogel*"
+    ]
+   },
+   {
+    "n": "닥터그루트",
+    "a": [
+     "Dr.Groot",
+     "닥터그루트*",
+     "Dr.Groot*"
+    ]
+   },
+   {
+    "n": "엘라스틴",
+    "a": [
+     "ELASTINE",
+     "엘라스틴*",
+     "ELASTINE*"
+    ]
+   },
+   {
+    "n": "페리오",
+    "a": [
+     "PERIOE",
+     "페리오*",
+     "PERIOE*"
+    ]
+   },
+   {
+    "n": "죽염",
+    "a": []
+   },
+   {
+    "n": "샤프란",
+    "a": [
+     "SAFFRON",
+     "샤프란*",
+     "SAFFRON*"
+    ]
+   },
+   {
+    "n": "테크",
+    "a": [
+     "TECH"
+    ]
+   },
+   {
+    "n": "비욘드",
+    "a": [
+     "BEYOND",
+     "비욘드*",
+     "BEYOND*"
+    ]
+   },
+   {
+    "n": "더페이스샵",
+    "a": [
+     "THE FACE SHOP",
+     "더페이스샵*",
+     "THE FACE SHOP*"
+    ]
+   },
+   {
+    "n": "홈스타",
+    "a": [
+     "홈스타*"
+    ]
+   },
+   {
+    "n": "자연퐁",
+    "a": [
+     "자연퐁*"
+    ]
+   },
+   {
+    "n": "힌스",
+    "a": [
+     "hince*",
+     "힌스*"
+    ]
+   },
+   {
+    "n": "VDL",
+    "a": [
+     "VDL*"
+    ]
+   },
+   {
+    "n": "유시몰",
+    "a": [
+     "유시몰*",
+     "EUTHYMOL*"
+    ]
+   },
+   {
+    "n": "글린트",
+    "a": [
+     "글린트*",
+     "Glint*"
+    ]
+   },
+   {
+    "n": "프레시안",
+    "a": [
+     "프레시안*",
+     "freshian*"
+    ]
+   },
+   {
+    "n": "슈퍼타이",
+    "a": [
+     "슈퍼타이*",
+     "수퍼타이*"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "loreal",
+  "name": "로레알그룹",
+  "what": "화장품",
+  "src": [
+   "https://www.loreal.com/ko-kr/korea/",
+   "https://www.cosmeticsbusiness.com/lor%C3%A9al-finalises-4-billion-acquisition-of-kering-beaute",
+   "https://www.loreal.com/en/our-global-brands-portfolio/"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "랑콤",
+    "a": [
+     "Lancôme",
+     "Lancome",
+     "랑콤*",
+     "Lancôme*",
+     "Lancome*"
+    ]
+   },
+   {
+    "n": "키엘",
+    "a": [
+     "Kiehl's",
+     "키엘*",
+     "Kiehl's*"
+    ]
+   },
+   {
+    "n": "비오템",
+    "a": [
+     "Biotherm",
+     "비오템*",
+     "Biotherm*"
+    ]
+   },
+   {
+    "n": "라로슈포제",
+    "a": [
+     "La Roche-Posay",
+     "라로슈포제*",
+     "La Roche-Posay*"
+    ]
+   },
+   {
+    "n": "세라비",
+    "a": [
+     "CeraVe",
+     "세라비*",
+     "CeraVe*"
+    ]
+   },
+   {
+    "n": "비쉬",
+    "a": [
+     "VICHY",
+     "비쉬*",
+     "VICHY*"
+    ]
+   },
+   {
+    "n": "3CE",
+    "a": [
+     "쓰리씨이",
+     "3CE*",
+     "쓰리씨이*"
+    ]
+   },
+   {
+    "n": "닥터지",
+    "a": [
+     "Dr.G",
+     "닥터지*",
+     "Dr.G*"
+    ]
+   },
+   {
+    "n": "입생로랑 뷰티",
+    "a": [
+     "YSL Beauty",
+     "YSL 뷰티",
+     "입생로랑 뷰티*",
+     "YSL Beauty*",
+     "YSL 뷰티*"
+    ]
+   },
+   {
+    "n": "슈에무라",
+    "a": [
+     "shu uemura",
+     "슈에무라*",
+     "shu uemura*"
+    ]
+   },
+   {
+    "n": "케라스타즈",
+    "a": [
+     "Kérastase",
+     "케라스타즈*",
+     "Kérastase*"
+    ]
+   },
+   {
+    "n": "스킨수티컬즈",
+    "a": [
+     "SkinCeuticals",
+     "스킨수티컬즈*",
+     "SkinCeuticals*"
+    ]
+   },
+   {
+    "n": "크리드",
+    "a": [
+     "Creed*"
+    ]
+   },
+   {
+    "n": "이솝",
+    "a": [
+     "Aesop*"
+    ]
+   },
+   {
+    "n": "메이블린",
+    "a": [
+     "Maybelline*",
+     "메이블린*"
+    ]
+   },
+   {
+    "n": "로레알파리",
+    "a": [
+     "로레알 파리*",
+     "L'Oréal Paris*"
+    ]
+   },
+   {
+    "n": "어반디케이",
+    "a": [
+     "Urban Decay*",
+     "어반디케이*"
+    ]
+   },
+   {
+    "n": "닉스",
+    "a": [
+     "NYX*",
+     "닉스*"
+    ]
+   },
+   {
+    "n": "잇코스메틱스",
+    "a": [
+     "IT Cosmetics*",
+     "잇코스메틱*"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "estee",
+  "name": "에스티로더 컴퍼니즈",
+  "what": "화장품, 향수",
+  "src": [
+   "https://www.elcompanies.com/en/our-brands"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "에스티로더",
+    "a": [
+     "Estée Lauder",
+     "Estee Lauder",
+     "에스티로더*",
+     "Estée Lauder*",
+     "Estee Lauder*"
+    ]
+   },
+   {
+    "n": "맥",
+    "a": [
+     "MAC",
+     "M·A·C",
+     "M.A.C",
+     "M·A·C*",
+     "M.A.C*"
+    ]
+   },
+   {
+    "n": "클리닉",
+    "a": [
+     "Clinique",
+     "크리니크",
+     "클리닉*",
+     "Clinique*",
+     "크리니크*"
+    ]
+   },
+   {
+    "n": "바비브라운",
+    "a": [
+     "바비 브라운",
+     "Bobbi Brown",
+     "바비브라운*",
+     "바비 브라운*",
+     "Bobbi Brown*"
+    ]
+   },
+   {
+    "n": "조말론",
+    "a": [
+     "조 말론 런던",
+     "조말론 런던",
+     "Jo Malone London",
+     "조말론*",
+     "조 말론 런던*",
+     "조말론 런던*",
+     "Jo Malone London*"
+    ]
+   },
+   {
+    "n": "르라보",
+    "a": [
+     "르 라보",
+     "Le Labo",
+     "르라보*",
+     "르 라보*",
+     "Le Labo*"
+    ]
+   },
+   {
+    "n": "톰포드",
+    "a": [
+     "톰포드 뷰티",
+     "TOM FORD",
+     "톰 포드",
+     "톰포드 뷰티*",
+     "톰포드*",
+     "TOM FORD*",
+     "톰 포드*"
+    ]
+   },
+   {
+    "n": "라메르",
+    "a": [
+     "라 메르",
+     "La Mer",
+     "라메르*",
+     "라 메르*",
+     "La Mer*"
+    ]
+   },
+   {
+    "n": "아베다",
+    "a": [
+     "Aveda",
+     "아베다*",
+     "Aveda*"
+    ]
+   },
+   {
+    "n": "디오디너리",
+    "a": [
+     "디 오디너리",
+     "The Ordinary",
+     "디오디너리*",
+     "디 오디너리*",
+     "The Ordinary*"
+    ]
+   },
+   {
+    "n": "닥터자르트",
+    "a": [
+     "Dr.Jart+*",
+     "닥터자르트*",
+     "닥터 자르트*"
+    ]
+   },
+   {
+    "n": "프레데릭 말",
+    "a": [
+     "Editions de Parfums Frédéric Malle*",
+     "프레데릭말*",
+     "Frédéric Malle*",
+     "Frederic Malle*",
+     "프레데릭 말*",
+     "Editions de Parfums Frederic Malle",
+     "Portrait of a Lady"
+    ]
+   },
+   {
+    "n": "킬리안",
+    "a": [
+     "KILIAN PARIS*",
+     "킬리안*",
+     "Kilian*"
+    ]
+   },
+   {
+    "n": "투페이스드",
+    "a": [
+     "Too Faced*",
+     "투페이스드*"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "puig",
+  "name": "푸이그",
+  "what": "향수",
+  "src": [
+   "https://www.puig.com/en/brands/"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "바이레도",
+    "a": [
+     "Byredo",
+     "바이레도*",
+     "Byredo*"
+    ]
+   },
+   {
+    "n": "펜할리곤스",
+    "a": [
+     "Penhaligon's",
+     "펜할리곤스*",
+     "Penhaligon's*"
+    ]
+   },
+   {
+    "n": "라티잔 파퓨머",
+    "a": [
+     "L'Artisan Parfumeur",
+     "라티잔 파퓨머*",
+     "L'Artisan Parfumeur*"
+    ]
+   },
+   {
+    "n": "샬롯틸버리",
+    "a": [
+     "Charlotte Tilbury",
+     "샬롯틸버리*",
+     "Charlotte Tilbury*"
+    ]
+   },
+   {
+    "n": "캐롤리나 헤레라",
+    "a": [
+     "Carolina Herrera",
+     "캐롤리나 헤레라*",
+     "Carolina Herrera*"
+    ]
+   },
+   {
+    "n": "장폴고티에",
+    "a": [
+     "Jean Paul Gaultier",
+     "장폴고티에*",
+     "Jean Paul Gaultier*"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "swatch",
+  "name": "스와치 그룹",
+  "what": "시계",
+  "src": [
+   "https://en.wikipedia.org/wiki/The_Swatch_Group"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "오메가",
+    "a": [
+     "Omega"
+    ]
+   },
+   {
+    "n": "론진",
+    "a": [
+     "Longines",
+     "론진*",
+     "Longines*"
+    ]
+   },
+   {
+    "n": "티쏘",
+    "a": [
+     "Tissot",
+     "티쏘*",
+     "Tissot*"
+    ]
+   },
+   {
+    "n": "해밀턴",
+    "a": [
+     "Hamilton"
+    ]
+   },
+   {
+    "n": "미도",
+    "a": [
+     "Mido"
+    ]
+   },
+   {
+    "n": "라도",
+    "a": [
+     "Rado"
+    ]
+   },
+   {
+    "n": "스와치",
+    "a": [
+     "Swatch",
+     "스와치*",
+     "Swatch*"
+    ]
+   },
+   {
+    "n": "브레게",
+    "a": [
+     "Breguet",
+     "브레게*",
+     "Breguet*"
+    ]
+   },
+   {
+    "n": "블랑팡",
+    "a": [
+     "Blancpain",
+     "블랑팡*",
+     "Blancpain*"
+    ]
+   },
+   {
+    "n": "세르티나",
+    "a": [
+     "Certina",
+     "세르티나*",
+     "Certina*"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "richemont",
+  "name": "리치몬트",
+  "what": "시계, 보석",
+  "src": [
+   "https://www.richemont.com/our-maisons/"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "까르띠에",
+    "a": [
+     "Cartier",
+     "까르띠에*",
+     "Cartier*"
+    ]
+   },
+   {
+    "n": "IWC",
+    "a": [
+     "IWC 샤프하우젠",
+     "IWC Schaffhausen",
+     "IWC*",
+     "IWC 샤프하우젠*",
+     "IWC Schaffhausen*"
+    ]
+   },
+   {
+    "n": "예거르쿨트르",
+    "a": [
+     "예거 르쿨트르",
+     "Jaeger-LeCoultre",
+     "예거르쿨트르*",
+     "예거 르쿨트르*",
+     "Jaeger-LeCoultre*"
+    ]
+   },
+   {
+    "n": "파네라이",
+    "a": [
+     "Panerai",
+     "파네라이*",
+     "Panerai*"
+    ]
+   },
+   {
+    "n": "피아제",
+    "a": [
+     "Piaget",
+     "피아제*",
+     "Piaget*"
+    ]
+   },
+   {
+    "n": "바쉐론 콘스탄틴",
+    "a": [
+     "Vacheron Constantin",
+     "바쉐론 콘스탄틴*",
+     "Vacheron Constantin*"
+    ]
+   },
+   {
+    "n": "반클리프 아펠",
+    "a": [
+     "반클리프앤아펠",
+     "Van Cleef & Arpels",
+     "반클리프 아펠*",
+     "반클리프앤아펠*",
+     "Van Cleef & Arpels*"
+    ]
+   },
+   {
+    "n": "몽블랑",
+    "a": [
+     "Montblanc",
+     "몽블랑*",
+     "Montblanc*"
+    ]
+   },
+   {
+    "n": "지포어",
+    "a": [
+     "G/FORE*",
+     "지포어*"
+    ]
+   },
+   {
+    "n": "랑에 운트 죄네",
+    "a": [
+     "A. Lange & Söhne*",
+     "랑에운트죄네*",
+     "랑에 운트 죄네*"
+    ]
+   },
+   {
+    "n": "피터밀러",
+    "a": [
+     "Peter Millar*",
+     "피터밀러*"
+    ]
+   },
+   {
+    "n": "끌로에",
+    "a": [
+     "Chloé*",
+     "끌로에*"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "lvmh",
+  "name": "LVMH",
+  "what": "패션, 시계, 술",
+  "src": [
+   "https://en.wikipedia.org/wiki/LVMH",
+   "https://www.lvmh.com/en/our-maisons"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "루이비통",
+    "a": [
+     "루이 비통",
+     "Louis Vuitton",
+     "루이비통*",
+     "루이 비통*",
+     "Louis Vuitton*"
+    ]
+   },
+   {
+    "n": "디올",
+    "a": [
+     "크리스챤 디올",
+     "Christian Dior",
+     "Dior",
+     "디올*",
+     "크리스챤 디올*",
+     "Christian Dior*",
+     "Dior*"
+    ]
+   },
+   {
+    "n": "셀린느",
+    "a": [
+     "셀린",
+     "Celine",
+     "셀린느*",
+     "셀린*",
+     "Celine*"
+    ]
+   },
+   {
+    "n": "펜디",
+    "a": [
+     "Fendi",
+     "펜디*",
+     "Fendi*"
+    ]
+   },
+   {
+    "n": "로에베",
+    "a": [
+     "Loewe",
+     "로에베*",
+     "Loewe*"
+    ]
+   },
+   {
+    "n": "지방시",
+    "a": [
+     "Givenchy",
+     "지방시*",
+     "Givenchy*"
+    ]
+   },
+   {
+    "n": "불가리",
+    "a": [
+     "Bulgari",
+     "Bvlgari",
+     "불가리*",
+     "Bulgari*",
+     "Bvlgari*"
+    ]
+   },
+   {
+    "n": "티파니",
+    "a": [
+     "티파니앤코",
+     "Tiffany & Co.",
+     "티파니*",
+     "티파니앤코*",
+     "Tiffany & Co.*"
+    ]
+   },
+   {
+    "n": "태그호이어",
+    "a": [
+     "TAG Heuer",
+     "태그호이어*",
+     "TAG Heuer*"
+    ]
+   },
+   {
+    "n": "위블로",
+    "a": [
+     "Hublot",
+     "위블로*",
+     "Hublot*"
+    ]
+   },
+   {
+    "n": "제니스",
+    "a": [
+     "Zenith"
+    ]
+   },
+   {
+    "n": "리모와",
+    "a": [
+     "Rimowa",
+     "리모와*",
+     "Rimowa*"
+    ]
+   },
+   {
+    "n": "글렌모렌지",
+    "a": [
+     "Glenmorangie",
+     "글렌모렌지*",
+     "Glenmorangie*"
+    ]
+   },
+   {
+    "n": "아드벡",
+    "a": [
+     "Ardbeg",
+     "아드벡*",
+     "Ardbeg*"
+    ]
+   },
+   {
+    "n": "헤네시",
+    "a": [
+     "Hennessy",
+     "헤네시*",
+     "Hennessy*"
+    ]
+   },
+   {
+    "n": "모엣샹동",
+    "a": [
+     "모엣 샹동",
+     "Moët & Chandon",
+     "모엣샹동*",
+     "모엣 샹동*",
+     "Moët & Chandon*"
+    ]
+   },
+   {
+    "n": "세포라",
+    "a": [
+     "Sephora",
+     "세포라*",
+     "Sephora*"
+    ]
+   },
+   {
+    "n": "베네피트",
+    "a": [
+     "Benefit Cosmetics*",
+     "베네피트*",
+     "Benefit*"
+    ]
+   },
+   {
+    "n": "겔랑",
+    "a": [
+     "Guerlain*",
+     "겔랑*"
+    ]
+   },
+   {
+    "n": "메이크업포에버",
+    "a": [
+     "Make Up For Ever*",
+     "메이크업 포에버*"
+    ]
+   },
+   {
+    "n": "메종 프란시스 커정",
+    "a": [
+     "Maison Francis Kurkdjian*",
+     "메종 프란시스 커정*",
+     "Baccarat Rouge 540*",
+     "바카라 루쥬 540*"
+    ]
+   },
+   {
+    "n": "아쿠아 디 파르마",
+    "a": [
+     "Acqua di Parma*",
+     "아쿠아 디 파르마*"
+    ]
+   },
+   {
+    "n": "쇼메",
+    "a": [
+     "Chaumet*",
+     "쇼메*"
+    ]
+   },
+   {
+    "n": "프레드",
+    "a": [
+     "Fred Joaillier",
+     "프레드*"
+    ]
+   },
+   {
+    "n": "로로피아나",
+    "a": [
+     "Loro Piana*",
+     "로로피아나*"
+    ]
+   },
+   {
+    "n": "클라우디 베이",
+    "a": [
+     "Cloudy Bay*",
+     "클라우디 베이*"
+    ]
+   },
+   {
+    "n": "돔페리뇽",
+    "a": [
+     "Dom Pérignon*",
+     "돔 페리뇽*",
+     "돔페리뇽*"
+    ]
+   },
+   {
+    "n": "뵈브클리코",
+    "a": [
+     "Veuve Clicquot*",
+     "뵈브 클리코*",
+     "뵈브클리코*"
+    ]
+   },
+   {
+    "n": "벨루티",
+    "a": [
+     "Berluti*",
+     "벨루티*"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "kering",
+  "name": "케링",
+  "what": "패션",
+  "src": [
+   "https://www.kering.com/en/houses/",
+   "https://www.keringeyewear.com/"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "구찌",
+    "a": [
+     "Gucci",
+     "구찌*",
+     "Gucci*"
+    ]
+   },
+   {
+    "n": "생로랑",
+    "a": [
+     "Saint Laurent",
+     "생로랑*",
+     "Saint Laurent*"
+    ]
+   },
+   {
+    "n": "보테가베네타",
+    "a": [
+     "보테가 베네타",
+     "Bottega Veneta",
+     "보테가베네타*",
+     "보테가 베네타*",
+     "Bottega Veneta*"
+    ]
+   },
+   {
+    "n": "발렌시아가",
+    "a": [
+     "Balenciaga",
+     "발렌시아가*",
+     "Balenciaga*"
+    ]
+   },
+   {
+    "n": "알렉산더맥퀸",
+    "a": [
+     "McQueen",
+     "Alexander McQueen",
+     "알렉산더맥퀸*",
+     "McQueen*",
+     "Alexander McQueen*"
+    ]
+   },
+   {
+    "n": "부쉐론",
+    "a": [
+     "Boucheron",
+     "부쉐론*",
+     "Boucheron*"
+    ]
+   },
+   {
+    "n": "린드버그",
+    "a": [
+     "LINDBERG*",
+     "린드버그*"
+    ]
+   },
+   {
+    "n": "마우이짐",
+    "a": [
+     "Maui Jim*",
+     "마우이짐*"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "mars",
+  "name": "마즈",
+  "what": "과자, 시리얼, 반려동물 사료",
+  "src": [
+   "https://www.mars.com/our-brands",
+   "https://www.koreatimes.co.kr/business/companies/20260916/mars-korea-consolidates-kellogg-pringles-to-expand-snack-pet-care-portfolio"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "로얄캐닌",
+    "a": [
+     "Royal Canin",
+     "ROYAL CANIN"
+    ]
+   },
+   {
+    "n": "오리젠",
+    "a": [
+     "ORIJEN",
+     "Orijen"
+    ]
+   },
+   {
+    "n": "아카나",
+    "a": [
+     "ACANA",
+     "Acana"
+    ]
+   },
+   {
+    "n": "그리니즈",
+    "a": [
+     "Greenies",
+     "GREENIES"
+    ]
+   },
+   {
+    "n": "시저",
+    "a": [
+     "Cesar",
+     "CESAR"
+    ]
+   },
+   {
+    "n": "쉐바",
+    "a": [
+     "Sheba",
+     "SHEBA"
+    ]
+   },
+   {
+    "n": "위스카스",
+    "a": [
+     "Whiskas",
+     "WHISKAS"
+    ]
+   },
+   {
+    "n": "페디그리",
+    "a": [
+     "Pedigree",
+     "PEDIGREE"
+    ]
+   },
+   {
+    "n": "뉴트로",
+    "a": [
+     "Nutro",
+     "NUTRO"
+    ]
+   },
+   {
+    "n": "템테이션",
+    "a": [
+     "Temptations",
+     "TEMPTATIONS"
+    ]
+   },
+   {
+    "n": "프링글스",
+    "a": [
+     "Pringles*"
+    ]
+   },
+   {
+    "n": "스니커즈 초코바",
+    "a": [
+     "Snickers*"
+    ]
+   },
+   {
+    "n": "엠앤엠즈",
+    "a": [
+     "M&M's*",
+     "M&M's",
+     "엠앤엠*"
+    ]
+   },
+   {
+    "n": "켈로그",
+    "a": [
+     "Kellogg",
+     "Kellogg's*",
+     "켈로그*",
+     "Kellogg*",
+     "농심켈로그*"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "somni",
+  "name": "솜니그룹",
+  "what": "침대",
+  "src": [
+   "https://somnigroup.com/our-portfolio/tempur-sealy/default.aspx"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "템퍼",
+    "a": [
+     "TEMPUR",
+     "Tempur",
+     "Tempur-Pedic",
+     "템퍼*",
+     "TEMPUR*",
+     "Tempur*",
+     "Tempur-Pedic*"
+    ]
+   },
+   {
+    "n": "씰리",
+    "a": [
+     "Sealy",
+     "씰리침대",
+     "씰리코리아",
+     "씰리*",
+     "Sealy*",
+     "씰리침대*",
+     "씰리코리아*"
+    ]
+   },
+   {
+    "n": "스턴스앤포스터",
+    "a": [
+     "Stearns & Foster",
+     "스턴스앤포스터*",
+     "Stearns & Foster*"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "stokke",
+  "name": "스토케",
+  "what": "아기용품",
+  "src": [
+   "https://www.prnewswire.com/news-releases/stokke-acquires-world-renowned-brand-babyzen-and-its-iconic-yoyo-stroller-301440219.html"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "스토케",
+    "a": [
+     "Stokke",
+     "스토케*"
+    ]
+   },
+   {
+    "n": "요요",
+    "a": [
+     "베이비젠 요요",
+     "BABYZEN",
+     "YOYO",
+     "베이비젠",
+     "스토케 요요",
+     "요요*",
+     "베이비젠 요요*",
+     "BABYZEN*",
+     "YOYO*",
+     "베이비젠*",
+     "스토케 요요*"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "goodbaby",
+  "name": "굿베이비",
+  "what": "카시트, 유모차",
+  "src": [
+   "https://www.gbinternational.com.hk/"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "싸이벡스",
+    "a": [
+     "CYBEX",
+     "Cybex",
+     "사이벡스",
+     "싸이벡스*",
+     "CYBEX*",
+     "Cybex*",
+     "사이벡스*"
+    ]
+   },
+   {
+    "n": "gb",
+    "a": [
+     "지비"
+    ]
+   },
+   {
+    "n": "이븐플로",
+    "a": [
+     "Evenflo",
+     "이븐플로*",
+     "Evenflo*"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ecovacs",
+  "name": "에코백스 그룹",
+  "what": "청소가전",
+  "src": [
+   "https://www.ecovacs.com/global/newsroom/official-news/70"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "에코백스",
+    "a": [
+     "ECOVACS",
+     "Ecovacs",
+     "에코백스*",
+     "ECOVACS*",
+     "Ecovacs*"
+    ]
+   },
+   {
+    "n": "티네코",
+    "a": [
+     "TINECO",
+     "Tineco",
+     "티네코*",
+     "TINECO*",
+     "Tineco*"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "sharkninja",
+  "name": "샤크닌자",
+  "what": "가전",
+  "src": [
+   "https://www.sharkninja.com/"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "샤크",
+    "a": [
+     "Shark",
+     "샤크*"
+    ]
+   },
+   {
+    "n": "닌자",
+    "a": [
+     "Ninja",
+     "닌자*"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "seb",
+  "name": "세브그룹",
+  "what": "주방용품",
+  "src": [
+   "https://www.groupeseb.com/en"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "테팔",
+    "a": [
+     "Tefal",
+     "테팔*",
+     "Tefal*"
+    ]
+   },
+   {
+    "n": "WMF",
+    "a": [
+     "더블유엠에프",
+     "WMF*",
+     "더블유엠에프*"
+    ]
+   },
+   {
+    "n": "크룹스",
+    "a": [
+     "Krups",
+     "크룹스*",
+     "Krups*"
+    ]
+   },
+   {
+    "n": "로벤타",
+    "a": [
+     "Rowenta",
+     "로벤타*",
+     "Rowenta*"
+    ]
+   },
+   {
+    "n": "물리넥스",
+    "a": [
+     "Moulinex",
+     "물리넥스*",
+     "Moulinex*"
+    ]
+   },
+   {
+    "n": "올클래드",
+    "a": [
+     "올 클래드",
+     "All-Clad",
+     "올클래드*",
+     "올 클래드*",
+     "All-Clad*"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "delonghi",
+  "name": "드롱기그룹",
+  "what": "커피머신, 주방가전",
+  "src": [
+   "https://en.wikipedia.org/wiki/De'Longhi"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "드롱기",
+    "a": [
+     "De'Longhi",
+     "De’Longhi",
+     "DeLonghi",
+     "드롱기*",
+     "De'Longhi*",
+     "De’Longhi*",
+     "DeLonghi*"
+    ]
+   },
+   {
+    "n": "라마르조코",
+    "a": [
+     "라 마르조코",
+     "La Marzocco",
+     "라마르조코*",
+     "라 마르조코*",
+     "La Marzocco*"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "versuni",
+  "name": "버수니",
+  "what": "커피머신, 주방가전",
+  "src": [
+   "https://www.versuni.com/"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "필립스 생활가전",
+    "a": [
+     "필립스 가전",
+     "Philips Domestic Appliances"
+    ]
+   },
+   {
+    "n": "세코",
+    "a": [
+     "Saeco",
+     "세코*",
+     "Saeco*"
+    ]
+   },
+   {
+    "n": "가찌아",
+    "a": [
+     "가지아",
+     "Gaggia",
+     "가찌아*",
+     "가지아*",
+     "Gaggia*"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "samsonite",
+  "name": "샘소나이트",
+  "what": "여행 가방",
+  "src": [
+   "https://corporate.samsonite.com/en/home.html"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "샘소나이트",
+    "a": [
+     "쌤소나이트",
+     "Samsonite",
+     "샘소나이트*",
+     "쌤소나이트*",
+     "Samsonite*"
+    ]
+   },
+   {
+    "n": "투미",
+    "a": [
+     "TUMI",
+     "Tumi",
+     "투미*",
+     "TUMI*",
+     "Tumi*"
+    ]
+   },
+   {
+    "n": "아메리칸투어리스터",
+    "a": [
+     "아메리칸 투어리스터",
+     "American Tourister",
+     "아메리칸투어리스터*",
+     "아메리칸 투어리스터*",
+     "American Tourister*",
+     "아메리칸투어리스트*",
+     "아메리칸 투어리스트*"
+    ]
+   },
+   {
+    "n": "그레고리",
+    "a": [
+     "Gregory",
+     "그레고리*",
+     "Gregory*"
+    ]
+   },
+   {
+    "n": "하이시에라",
+    "a": [
+     "High Sierra",
+     "하이시에라*",
+     "High Sierra*"
+    ]
+   },
+   {
+    "n": "리포",
+    "a": [
+     "Lipault",
+     "리포*",
+     "Lipault*"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "deckers",
+  "name": "데커스",
+  "what": "신발",
+  "src": [
+   "https://en.wikipedia.org/wiki/Deckers_Brands"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "호카",
+    "a": [
+     "HOKA",
+     "호카오네오네",
+     "호카*",
+     "HOKA*",
+     "호카오네오네*"
+    ]
+   },
+   {
+    "n": "어그",
+    "a": [
+     "UGG",
+     "어그*",
+     "UGG*"
+    ]
+   },
+   {
+    "n": "테바",
+    "a": [
+     "Teva",
+     "테바*",
+     "Teva*"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "amer",
+  "name": "아머스포츠",
+  "what": "아웃도어",
+  "src": [
+   "https://www.amersports.com/"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "아크테릭스",
+    "a": [
+     "Arc'teryx",
+     "Arc’teryx",
+     "아크테릭스*",
+     "Arc'teryx*",
+     "Arc’teryx*"
+    ]
+   },
+   {
+    "n": "살로몬",
+    "a": [
+     "Salomon",
+     "살로몬*",
+     "Salomon*"
+    ]
+   },
+   {
+    "n": "윌슨",
+    "a": [
+     "Wilson",
+     "윌슨*",
+     "Wilson*"
+    ]
+   },
+   {
+    "n": "아토믹",
+    "a": [
+     "Atomic",
+     "아토믹*",
+     "Atomic*"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "vf",
+  "name": "VF코퍼레이션",
+  "what": "아웃도어, 신발",
+  "src": [
+   "https://www.vfc.com/brands"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "노스페이스",
+    "a": [
+     "The North Face",
+     "THE NORTH FACE",
+     "노스페이스*",
+     "The North Face*",
+     "THE NORTH FACE*"
+    ]
+   },
+   {
+    "n": "반스",
+    "a": [
+     "Vans",
+     "반스*",
+     "Vans*"
+    ]
+   },
+   {
+    "n": "팀버랜드",
+    "a": [
+     "Timberland",
+     "팀버랜드*",
+     "Timberland*"
+    ]
+   },
+   {
+    "n": "알트라",
+    "a": [
+     "Altra",
+     "알트라*",
+     "Altra*"
+    ]
+   },
+   {
+    "n": "스마트울",
+    "a": [
+     "Smartwool",
+     "스마트울*",
+     "Smartwool*"
+    ]
+   },
+   {
+    "n": "잔스포츠",
+    "a": [
+     "JanSport*",
+     "잔스포츠*",
+     "잔스포트*"
+    ]
+   },
+   {
+    "n": "이스트팩",
+    "a": [
+     "Eastpak*",
+     "이스트팩*"
+    ]
+   },
+   {
+    "n": "키플링",
+    "a": [
+     "Kipling*",
+     "키플링*"
+    ]
+   },
+   {
+    "n": "아이스브레이커",
+    "a": [
+     "icebreaker*",
+     "아이스브레이커*"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "nike",
+  "name": "나이키",
+  "what": "신발, 의류",
+  "src": [
+   "https://about.nike.com/en/company"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "나이키",
+    "a": [
+     "NIKE",
+     "Nike",
+     "나이키*",
+     "NIKE*",
+     "Nike*"
+    ]
+   },
+   {
+    "n": "조던",
+    "a": [
+     "Jordan",
+     "에어조던",
+     "조던*",
+     "Jordan*",
+     "에어조던*"
+    ]
+   },
+   {
+    "n": "컨버스",
+    "a": [
+     "Converse",
+     "컨버스*",
+     "Converse*"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "pg",
+  "name": "P&G",
+  "what": "생활용품",
+  "src": [
+   "https://www.pg.co.kr/brands/"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "질레트",
+    "a": [
+     "Gillette",
+     "질레트*",
+     "Gillette*"
+    ]
+   },
+   {
+    "n": "오랄비",
+    "a": [
+     "오랄-비",
+     "Oral-B",
+     "오랄비*",
+     "오랄-비*",
+     "Oral-B*"
+    ]
+   },
+   {
+    "n": "다우니",
+    "a": [
+     "Downy",
+     "다우니*",
+     "Downy*"
+    ]
+   },
+   {
+    "n": "팬틴",
+    "a": [
+     "Pantene",
+     "팬틴*",
+     "Pantene*"
+    ]
+   },
+   {
+    "n": "헤드앤숄더",
+    "a": [
+     "헤드 앤 숄더",
+     "Head & Shoulders",
+     "헤드앤숄더*",
+     "헤드 앤 숄더*",
+     "Head & Shoulders*"
+    ]
+   },
+   {
+    "n": "페브리즈",
+    "a": [
+     "Febreze",
+     "페브리즈*",
+     "Febreze*"
+    ]
+   },
+   {
+    "n": "팸퍼스",
+    "a": [
+     "Pampers",
+     "팸퍼스*",
+     "Pampers*"
+    ]
+   },
+   {
+    "n": "브라운",
+    "a": [
+     "Braun",
+     "브라운*",
+     "Braun*"
+    ]
+   },
+   {
+    "n": "SK-II",
+    "a": [
+     "에스케이투",
+     "SK-II*",
+     "에스케이투*"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "haleon",
+  "name": "헤일리온",
+  "what": "건강용품",
+  "src": [
+   "https://en.wikipedia.org/wiki/Haleon"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "센트룸",
+    "a": [
+     "Centrum",
+     "센트룸*",
+     "Centrum*"
+    ]
+   },
+   {
+    "n": "센소다인",
+    "a": [
+     "Sensodyne",
+     "센소다인*",
+     "Sensodyne*"
+    ]
+   },
+   {
+    "n": "파로돈탁스",
+    "a": [
+     "parodontax",
+     "Parodontax",
+     "파로돈탁스*",
+     "parodontax*",
+     "Parodontax*"
+    ]
+   },
+   {
+    "n": "폴리덴트",
+    "a": [
+     "Polident",
+     "폴리덴트*",
+     "Polident*"
+    ]
+   },
+   {
+    "n": "애드빌",
+    "a": [
+     "Advil",
+     "애드빌*",
+     "Advil*"
+    ]
+   },
+   {
+    "n": "볼타렌",
+    "a": [
+     "Voltaren",
+     "볼타렌*",
+     "Voltaren*"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "diageo",
+  "name": "디아지오",
+  "what": "술",
+  "src": [
+   "https://www.diageo.com/en/our-brands/brand-explorer"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "조니워커",
+    "a": [
+     "조니 워커",
+     "Johnnie Walker",
+     "조니워커*",
+     "조니 워커*",
+     "Johnnie Walker*"
+    ]
+   },
+   {
+    "n": "싱글톤",
+    "a": [
+     "더 싱글톤",
+     "The Singleton",
+     "싱글톤*",
+     "더 싱글톤*",
+     "The Singleton*"
+    ]
+   },
+   {
+    "n": "탈리스커",
+    "a": [
+     "Talisker",
+     "탈리스커*",
+     "Talisker*"
+    ]
+   },
+   {
+    "n": "라가불린",
+    "a": [
+     "Lagavulin",
+     "라가불린*",
+     "Lagavulin*"
+    ]
+   },
+   {
+    "n": "기네스",
+    "a": [
+     "Guinness",
+     "기네스*",
+     "Guinness*"
+    ]
+   },
+   {
+    "n": "스미노프",
+    "a": [
+     "Smirnoff",
+     "스미노프*",
+     "Smirnoff*"
+    ]
+   },
+   {
+    "n": "베일리스",
+    "a": [
+     "Baileys",
+     "베일리스*",
+     "Baileys*"
+    ]
+   },
+   {
+    "n": "돈훌리오",
+    "a": [
+     "돈 훌리오",
+     "Don Julio",
+     "돈훌리오*",
+     "돈 훌리오*",
+     "Don Julio*"
+    ]
+   },
+   {
+    "n": "불렛",
+    "a": [
+     "Bulleit",
+     "불렛*",
+     "Bulleit*"
+    ]
+   },
+   {
+    "n": "텐커레이",
+    "a": [
+     "탱커레이",
+     "Tanqueray",
+     "텐커레이*",
+     "탱커레이*",
+     "Tanqueray*"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "pernod",
+  "name": "페르노리카",
+  "what": "술",
+  "src": [
+   "https://www.pernod-ricard.com/en/brands"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "발렌타인",
+    "a": [
+     "Ballantine's",
+     "Ballantine’s",
+     "발렌타인*",
+     "Ballantine's*",
+     "Ballantine’s*"
+    ]
+   },
+   {
+    "n": "시바스리갈",
+    "a": [
+     "시바스 리갈",
+     "Chivas Regal",
+     "시바스리갈*",
+     "시바스 리갈*",
+     "Chivas Regal*"
+    ]
+   },
+   {
+    "n": "글렌리벳",
+    "a": [
+     "더 글렌리벳",
+     "The Glenlivet",
+     "글렌리벳*",
+     "더 글렌리벳*",
+     "The Glenlivet*"
+    ]
+   },
+   {
+    "n": "제임슨",
+    "a": [
+     "Jameson",
+     "제임슨*",
+     "Jameson*"
+    ]
+   },
+   {
+    "n": "로얄살루트",
+    "a": [
+     "로얄 살루트",
+     "Royal Salute",
+     "로얄살루트*",
+     "로얄 살루트*",
+     "Royal Salute*"
+    ]
+   },
+   {
+    "n": "앱솔루트",
+    "a": [
+     "Absolut",
+     "앱솔루트*",
+     "Absolut*"
+    ]
+   },
+   {
+    "n": "아벨라워",
+    "a": [
+     "Aberlour",
+     "아벨라워*",
+     "Aberlour*"
+    ]
+   },
+   {
+    "n": "비피터",
+    "a": [
+     "Beefeater",
+     "비피터*",
+     "Beefeater*"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "wgrant",
+  "name": "윌리엄그랜트앤선즈",
+  "what": "술",
+  "src": [
+   "https://en.wikipedia.org/wiki/William_Grant_&_Sons"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "글렌피딕",
+    "a": [
+     "Glenfiddich",
+     "글렌피딕*",
+     "Glenfiddich*"
+    ]
+   },
+   {
+    "n": "발베니",
+    "a": [
+     "더 발베니",
+     "The Balvenie",
+     "Balvenie",
+     "발베니*",
+     "더 발베니*",
+     "The Balvenie*",
+     "Balvenie*"
+    ]
+   },
+   {
+    "n": "몽키숄더",
+    "a": [
+     "몽키 숄더",
+     "Monkey Shoulder",
+     "몽키숄더*",
+     "몽키 숄더*",
+     "Monkey Shoulder*"
+    ]
+   },
+   {
+    "n": "헨드릭스",
+    "a": [
+     "Hendrick's",
+     "Hendrick’s",
+     "헨드릭스*",
+     "Hendrick's*",
+     "Hendrick’s*"
+    ]
+   },
+   {
+    "n": "그란츠",
+    "a": [
+     "Grant's",
+     "Grant’s",
+     "그란츠*",
+     "Grant's*",
+     "Grant’s*"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "suntory",
+  "name": "산토리글로벌스피리츠",
+  "what": "술",
+  "src": [
+   "https://en.wikipedia.org/wiki/Suntory_Global_Spirits"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "짐빔",
+    "a": [
+     "짐 빔",
+     "Jim Beam",
+     "짐빔*",
+     "짐 빔*",
+     "Jim Beam*"
+    ]
+   },
+   {
+    "n": "메이커스마크",
+    "a": [
+     "메이커스 마크",
+     "Maker's Mark",
+     "Maker’s Mark",
+     "메이커스마크*",
+     "메이커스 마크*",
+     "Maker's Mark*",
+     "Maker’s Mark*"
+    ]
+   },
+   {
+    "n": "야마자키",
+    "a": [
+     "Yamazaki",
+     "야마자키*",
+     "Yamazaki*"
+    ]
+   },
+   {
+    "n": "히비키",
+    "a": [
+     "Hibiki",
+     "히비키*",
+     "Hibiki*"
+    ]
+   },
+   {
+    "n": "하쿠슈",
+    "a": [
+     "Hakushu",
+     "하쿠슈*",
+     "Hakushu*"
+    ]
+   },
+   {
+    "n": "라프로익",
+    "a": [
+     "Laphroaig",
+     "라프로익*",
+     "Laphroaig*"
+    ]
+   },
+   {
+    "n": "보모어",
+    "a": [
+     "Bowmore",
+     "보모어*",
+     "Bowmore*"
+    ]
+   },
+   {
+    "n": "가쿠빈",
+    "a": [
+     "산토리 가쿠빈",
+     "Kakubin",
+     "가쿠빈*",
+     "산토리 가쿠빈*",
+     "Kakubin*"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "kyowon",
+  "name": "교원그룹",
+  "what": "교육, 생활가전",
+  "src": [
+   "https://www.kyowon.co.kr/"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "구몬학습",
+    "a": [
+     "구몬",
+     "교원구몬"
+    ]
+   },
+   {
+    "n": "빨간펜",
+    "a": [
+     "교원 빨간펜",
+     "교원빨간펜"
+    ]
+   },
+   {
+    "n": "웰스",
+    "a": [
+     "교원웰스",
+     "교원 웰스"
+    ]
+   },
+   {
+    "n": "여행이지",
+    "a": [
+     "교원투어"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "zigbang",
+  "name": "직방",
+  "what": "부동산 앱",
+  "src": [
+   "https://byline.network/2018/04/12-10/"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "직방",
+    "a": [
+     "Zigbang"
+    ]
+   },
+   {
+    "n": "호갱노노",
+    "a": []
+   }
+  ]
+ },
+ {
+  "id": "ably",
+  "name": "에이블리코퍼레이션",
+  "what": "패션 앱",
+  "src": [
+   "https://ko.wikipedia.org/wiki/에이블리",
+   "https://lady.khan.co.kr/fashion/article/202403281811001",
+   "https://www.mt.co.kr/future/2025/03/26/2025032609345532220"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "에이블리",
+    "a": [
+     "ABLY",
+     "ably"
+    ]
+   },
+   {
+    "n": "4910",
+    "a": [
+     "사구일공"
+    ]
+   },
+   {
+    "n": "아무드",
+    "a": [
+     "amood"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "iic",
+  "name": "아이아이컴바인드",
+  "what": "안경, 향수",
+  "src": [
+   "https://ko.wikipedia.org/wiki/젠틀몬스터"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "젠틀몬스터",
+    "a": [
+     "GENTLE MONSTER",
+     "Gentle Monster",
+     "젠틀몬스터*",
+     "GENTLE MONSTER*",
+     "Gentle Monster*"
+    ]
+   },
+   {
+    "n": "탬버린즈",
+    "a": [
+     "TAMBURINS",
+     "Tamburins",
+     "탬버린즈*",
+     "TAMBURINS*",
+     "Tamburins*"
+    ]
+   },
+   {
+    "n": "누데이크",
+    "a": [
+     "NUDAKE",
+     "Nudake",
+     "누데이크*",
+     "NUDAKE*",
+     "Nudake*"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "luxottica",
+  "name": "에실로룩소티카",
+  "what": "안경",
+  "src": [
+   "https://www.essilorluxottica.com/en/brands/eyewear/"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "레이밴",
+    "a": [
+     "Ray-Ban",
+     "레이밴*",
+     "Ray-Ban*",
+     "레이벤*"
+    ]
+   },
+   {
+    "n": "오클리",
+    "a": [
+     "Oakley",
+     "오클리*",
+     "Oakley*"
+    ]
+   },
+   {
+    "n": "올리버피플스",
+    "a": [
+     "올리버 피플스",
+     "Oliver Peoples",
+     "올리버피플스*",
+     "올리버 피플스*",
+     "Oliver Peoples*"
+    ]
+   },
+   {
+    "n": "페르솔",
+    "a": [
+     "Persol",
+     "페르솔*",
+     "Persol*"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "match",
+  "name": "매치그룹",
+  "what": "데이팅 앱",
+  "src": [
+   "https://mtch.com/ourcompany/",
+   "https://en.wikipedia.org/wiki/Match_Group"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "틴더",
+    "a": [
+     "Tinder"
+    ]
+   },
+   {
+    "n": "힌지",
+    "a": [
+     "Hinge"
+    ]
+   },
+   {
+    "n": "아자르",
+    "a": [
+     "Azar"
+    ]
+   },
+   {
+    "n": "오케이큐피드",
+    "a": [
+     "OkCupid"
+    ]
+   },
+   {
+    "n": "페어즈",
+    "a": [
+     "Pairs"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "hyundai",
+  "name": "현대자동차그룹",
+  "what": "자동차",
+  "src": [
+   "https://www.hyundai.co.kr/"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "현대자동차",
+    "a": [
+     "현대차",
+     "현대",
+     "Hyundai*",
+     "현대*",
+     "현대자동차*"
+    ]
+   },
+   {
+    "n": "기아",
+    "a": [
+     "Kia*",
+     "기아*"
+    ]
+   },
+   {
+    "n": "제네시스",
+    "a": [
+     "Genesis*",
+     "제네시스*"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "vw",
+  "name": "폭스바겐그룹",
+  "what": "자동차",
+  "src": [
+   "https://www.volkswagen-group.com/en/brands-and-brand-groups-15811"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "폭스바겐",
+    "a": [
+     "Volkswagen",
+     "폭스바겐*",
+     "Volkswagen*"
+    ]
+   },
+   {
+    "n": "아우디",
+    "a": [
+     "Audi",
+     "아우디*",
+     "Audi*"
+    ]
+   },
+   {
+    "n": "포르쉐",
+    "a": [
+     "Porsche",
+     "포르쉐*",
+     "Porsche*"
+    ]
+   },
+   {
+    "n": "벤틀리",
+    "a": [
+     "Bentley",
+     "벤틀리*",
+     "Bentley*"
+    ]
+   },
+   {
+    "n": "람보르기니",
+    "a": [
+     "Lamborghini",
+     "람보르기니*",
+     "Lamborghini*"
+    ]
+   },
+   {
+    "n": "스코다",
+    "a": [
+     "Škoda",
+     "Skoda",
+     "스코다*",
+     "Škoda*",
+     "Skoda*"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "bmw",
+  "name": "BMW그룹",
+  "what": "자동차",
+  "src": [
+   "https://www.bmwgroup.com/en/company.html"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "BMW",
+    "a": [
+     "비엠더블유",
+     "BMW*",
+     "비엠더블유*"
+    ]
+   },
+   {
+    "n": "미니",
+    "a": [
+     "MINI"
+    ]
+   },
+   {
+    "n": "롤스로이스",
+    "a": [
+     "Rolls-Royce",
+     "롤스로이스*",
+     "Rolls-Royce*"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "theborn",
+  "name": "더본코리아",
+  "what": "음식점",
+  "src": [
+   "https://ko.wikipedia.org/wiki/더본코리아"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "빽다방",
+    "a": [
+     "PAIK'S COFFEE"
+    ]
+   },
+   {
+    "n": "홍콩반점",
+    "a": [
+     "홍콩반점0410"
+    ]
+   },
+   {
+    "n": "새마을식당",
+    "a": []
+   },
+   {
+    "n": "한신포차",
+    "a": []
+   },
+   {
+    "n": "역전우동",
+    "a": [
+     "역전우동0410"
+    ]
+   },
+   {
+    "n": "본가",
+    "a": []
+   }
+  ]
+ },
+ {
+  "id": "dining",
+  "name": "다이닝브랜즈그룹",
+  "what": "음식점",
+  "src": [
+   "https://career.rememberapp.co.kr/job/company/354477"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "bhc",
+    "a": [
+     "BHC",
+     "bhc치킨",
+     "BHC치킨"
+    ]
+   },
+   {
+    "n": "아웃백",
+    "a": [
+     "아웃백 스테이크하우스",
+     "아웃백스테이크하우스"
+    ]
+   },
+   {
+    "n": "창고43",
+    "a": []
+   },
+   {
+    "n": "큰맘할매순대국",
+    "a": []
+   }
+  ]
+ },
+ {
+  "id": "lgu",
+  "name": "LG유플러스",
+  "what": "알뜰폰",
+  "src": [
+   "https://ko.wikipedia.org/wiki/LG유플러스",
+   "https://ko.wikipedia.org/wiki/LG헬로비전"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "U+유모바일",
+    "a": [
+     "유모바일",
+     "U+ 유모바일",
+     "미디어로그"
+    ]
+   },
+   {
+    "n": "헬로모바일",
+    "a": [
+     "LG헬로모바일",
+     "LG헬로비전",
+     "LG 헬로모바일"
+    ]
+   },
+   {
+    "n": "LG유플러스",
+    "a": [
+     "LG U+*",
+     "LG유플러스*",
+     "U+모바일원"
+    ]
+   },
+   {
+    "n": "LG헬로비전",
+    "a": [
+     "헬로비전",
+     "헬로tv"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "nestle",
+  "name": "네슬레",
+  "what": "커피, 반려동물 사료",
+  "src": [
+   "https://en.wikipedia.org/wiki/List_of_Nestlé_brands"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "네스프레소",
+    "a": [
+     "Nespresso",
+     "네스프레소*",
+     "Nespresso*"
+    ]
+   },
+   {
+    "n": "돌체구스토",
+    "a": [
+     "네스카페 돌체구스토",
+     "네스카페돌체구스토",
+     "Dolce Gusto",
+     "NESCAFÉ Dolce Gusto",
+     "돌체구스토*",
+     "네스카페 돌체구스토*",
+     "네스카페돌체구스토*",
+     "Dolce Gusto*",
+     "NESCAFÉ Dolce Gusto*"
+    ]
+   },
+   {
+    "n": "네스카페",
+    "a": [
+     "Nescafé",
+     "Nescafe",
+     "네스카페*",
+     "Nescafé*",
+     "Nescafe*"
+    ]
+   },
+   {
+    "n": "퓨리나",
+    "a": [
+     "Purina",
+     "퓨리나*",
+     "Purina*"
+    ]
+   },
+   {
+    "n": "프로플랜",
+    "a": [
+     "퓨리나 프로플랜",
+     "Pro Plan",
+     "프로플랜*",
+     "퓨리나 프로플랜*",
+     "Pro Plan*"
+    ]
+   },
+   {
+    "n": "팬시피스트",
+    "a": [
+     "Fancy Feast",
+     "팬시피스트*",
+     "Fancy Feast*"
+    ]
+   },
+   {
+    "n": "킷캣",
+    "a": [
+     "KitKat",
+     "킷캣*",
+     "KitKat*"
+    ]
+   },
+   {
+    "n": "페리에",
+    "a": [
+     "Perrier*",
+     "페리에*"
+    ]
+   },
+   {
+    "n": "산펠레그리노",
+    "a": [
+     "S.Pellegrino*",
+     "산펠레그리노*",
+     "San Pellegrino*"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "prada",
+  "name": "프라다 그룹",
+  "what": "패션",
+  "src": [
+   "https://en.wikipedia.org/wiki/Prada"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "프라다",
+    "a": [
+     "Prada",
+     "프라다*",
+     "Prada*"
+    ]
+   },
+   {
+    "n": "미우미우",
+    "a": [
+     "Miu Miu",
+     "미우미우*",
+     "Miu Miu*"
+    ]
+   },
+   {
+    "n": "베르사체",
+    "a": [
+     "Versace",
+     "베르사체*",
+     "Versace*"
+    ]
+   },
+   {
+    "n": "처치스",
+    "a": [
+     "Church's",
+     "처치스*"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "tapestry",
+  "name": "태피스트리",
+  "what": "패션",
+  "src": [
+   "https://www.tapestry.com/"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "코치",
+    "a": [
+     "Coach"
+    ]
+   },
+   {
+    "n": "케이트스페이드",
+    "a": [
+     "케이트 스페이드",
+     "kate spade",
+     "Kate Spade",
+     "케이트스페이드*",
+     "케이트 스페이드*",
+     "kate spade*",
+     "Kate Spade*"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "acushnet",
+  "name": "아쿠쉬네트",
+  "what": "골프",
+  "src": [
+   "https://en.wikipedia.org/wiki/Acushnet_Company"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "타이틀리스트",
+    "a": [
+     "Titleist",
+     "타이틀리스트*",
+     "Titleist*"
+    ]
+   },
+   {
+    "n": "풋조이",
+    "a": [
+     "FootJoy",
+     "풋조이*",
+     "FootJoy*"
+    ]
+   },
+   {
+    "n": "스카티카메론",
+    "a": [
+     "스카티 카메론",
+     "Scotty Cameron",
+     "스카티카메론*",
+     "스카티 카메론*",
+     "Scotty Cameron*"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "dunlop",
+  "name": "스미토모고무",
+  "what": "골프, 타이어",
+  "src": [
+   "https://en.wikipedia.org/wiki/Srixon",
+   "https://en.wikipedia.org/wiki/Sumitomo_Rubber_Industries",
+   "https://en.wikipedia.org/wiki/Dunlop_Sport"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "스릭슨",
+    "a": [
+     "SRIXON",
+     "Srixon",
+     "스릭슨*",
+     "SRIXON*",
+     "Srixon*"
+    ]
+   },
+   {
+    "n": "클리브랜드",
+    "a": [
+     "Cleveland Golf",
+     "클리블랜드",
+     "클리브랜드*",
+     "클리블랜드*"
+    ]
+   },
+   {
+    "n": "젝시오",
+    "a": [
+     "XXIO*",
+     "젝시오*"
+    ]
+   },
+   {
+    "n": "던롭",
+    "a": [
+     "Dunlop*",
+     "던롭*"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ob",
+  "name": "오비맥주",
+  "what": "맥주",
+  "src": [
+   "https://ko.wikipedia.org/wiki/오비맥주"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "카스",
+    "a": [
+     "Cass",
+     "카스*",
+     "Cass*"
+    ]
+   },
+   {
+    "n": "한맥",
+    "a": [
+     "HANMAC",
+     "한맥*",
+     "HANMAC*"
+    ]
+   },
+   {
+    "n": "버드와이저",
+    "a": [
+     "Budweiser",
+     "버드와이저*",
+     "Budweiser*"
+    ]
+   },
+   {
+    "n": "호가든",
+    "a": [
+     "Hoegaarden",
+     "호가든*",
+     "Hoegaarden*"
+    ]
+   },
+   {
+    "n": "스텔라아르투아",
+    "a": [
+     "스텔라 아르투아",
+     "Stella Artois",
+     "스텔라아르투아*",
+     "스텔라 아르투아*",
+     "Stella Artois*",
+     "스텔라",
+     "스텔라*",
+     "Stella*"
+    ]
+   },
+   {
+    "n": "코로나",
+    "a": [
+     "Corona",
+     "코로나 엑스트라*"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "hitejinro",
+  "name": "하이트진로",
+  "what": "맥주, 소주",
+  "src": [
+   "https://ko.wikipedia.org/wiki/하이트진로"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "테라",
+    "a": [
+     "TERRA"
+    ]
+   },
+   {
+    "n": "켈리",
+    "a": [
+     "Kelly",
+     "켈리*"
+    ]
+   },
+   {
+    "n": "하이트",
+    "a": [
+     "Hite",
+     "하이트*",
+     "Hite*"
+    ]
+   },
+   {
+    "n": "참이슬",
+    "a": [
+     "참이슬*"
+    ]
+   },
+   {
+    "n": "진로",
+    "a": [
+     "진로이즈백",
+     "진로이즈백*"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "lunicharm",
+  "name": "LG유니참",
+  "what": "생활용품",
+  "src": [
+   "https://ko.wikipedia.org/wiki/LG유니참"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "쏘피",
+    "a": [
+     "소피",
+     "SOFY",
+     "쏘피*",
+     "소피*",
+     "SOFY*"
+    ]
+   },
+   {
+    "n": "바디피트",
+    "a": [
+     "바디 피트",
+     "바디피트*",
+     "바디 피트*"
+    ]
+   },
+   {
+    "n": "마미포코",
+    "a": [
+     "MamyPoko",
+     "마미포코*",
+     "MamyPoko*"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "bsh",
+  "name": "보쉬지멘스가전",
+  "what": "가전",
+  "src": [
+   "https://en.wikipedia.org/wiki/BSH_Hausgeräte"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "보쉬",
+    "a": [
+     "Bosch",
+     "보쉬*",
+     "Bosch*"
+    ]
+   },
+   {
+    "n": "지멘스",
+    "a": [
+     "Siemens",
+     "지멘스*",
+     "Siemens*"
+    ]
+   },
+   {
+    "n": "가게나우",
+    "a": [
+     "Gaggenau",
+     "가게나우*",
+     "Gaggenau*"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "electrolux",
+  "name": "일렉트로룩스 그룹",
+  "what": "가전",
+  "src": [
+   "https://www.electroluxgroup.com/en/"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "일렉트로룩스",
+    "a": [
+     "Electrolux",
+     "일렉트로룩스*",
+     "Electrolux*"
+    ]
+   },
+   {
+    "n": "AEG",
+    "a": [
+     "아에게",
+     "AEG*",
+     "아에게*"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "breville",
+  "name": "브레빌 그룹",
+  "what": "커피머신",
+  "src": [
+   "https://en.wikipedia.org/wiki/Breville"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "브레빌",
+    "a": [
+     "Breville",
+     "브레빌*",
+     "Breville*"
+    ]
+   },
+   {
+    "n": "바라짜",
+    "a": [
+     "Baratza",
+     "바라짜*",
+     "Baratza*"
+    ]
+   },
+   {
+    "n": "레릿",
+    "a": [
+     "렐릿",
+     "Lelit",
+     "레릿*",
+     "렐릿*",
+     "Lelit*"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "spc",
+  "name": "SPC그룹",
+  "what": "음식점",
+  "src": [
+   "https://ko.wikipedia.org/wiki/SPC그룹"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "파리바게뜨",
+    "a": [
+     "파리바게트"
+    ]
+   },
+   {
+    "n": "배스킨라빈스",
+    "a": [
+     "배스킨라빈스31"
+    ]
+   },
+   {
+    "n": "던킨",
+    "a": [
+     "던킨도너츠"
+    ]
+   },
+   {
+    "n": "파스쿠찌",
+    "a": []
+   },
+   {
+    "n": "쉐이크쉑",
+    "a": [
+     "쉑쉑버거"
+    ]
+   },
+   {
+    "n": "파리크라상",
+    "a": []
+   }
+  ]
+ },
+ {
+  "id": "hanjin",
+  "name": "한진그룹",
+  "what": "항공, 택배",
+  "src": [
+   "https://ko.wikipedia.org/wiki/한진그룹"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "대한항공",
+    "a": [
+     "Korean Air*",
+     "대한항공*"
+    ]
+   },
+   {
+    "n": "아시아나항공",
+    "a": [
+     "Asiana Airlines",
+     "아시아나",
+     "아시아나항공*"
+    ]
+   },
+   {
+    "n": "진에어",
+    "a": [
+     "Jin Air"
+    ]
+   },
+   {
+    "n": "에어부산",
+    "a": [
+     "Air Busan"
+    ]
+   },
+   {
+    "n": "에어서울",
+    "a": [
+     "Air Seoul"
+    ]
+   },
+   {
+    "n": "한진택배",
+    "a": [
+     "한진"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "lufthansa",
+  "name": "루프트한자 그룹",
+  "what": "항공",
+  "src": [
+   "https://en.wikipedia.org/wiki/Lufthansa_Group"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "루프트한자",
+    "a": [
+     "Lufthansa*"
+    ]
+   },
+   {
+    "n": "스위스항공",
+    "a": [
+     "SWISS",
+     "Swiss International Air Lines"
+    ]
+   },
+   {
+    "n": "오스트리아항공",
+    "a": [
+     "Austrian Airlines"
+    ]
+   },
+   {
+    "n": "유로윙스",
+    "a": [
+     "Eurowings"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "afklm",
+  "name": "에어프랑스-KLM",
+  "what": "항공",
+  "src": [
+   "https://en.wikipedia.org/wiki/Air_France–KLM"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "에어프랑스",
+    "a": [
+     "Air France*"
+    ]
+   },
+   {
+    "n": "KLM",
+    "a": [
+     "KLM 네덜란드항공"
+    ]
+   },
+   {
+    "n": "트랜사비아",
+    "a": [
+     "Transavia"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "siagroup",
+  "name": "싱가포르항공 그룹",
+  "what": "항공",
+  "src": [
+   "https://en.wikipedia.org/wiki/Singapore_Airlines"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "싱가포르항공",
+    "a": [
+     "Singapore Airlines*"
+    ]
+   },
+   {
+    "n": "스쿠트",
+    "a": [
+     "Scoot",
+     "스쿠트항공"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "avis",
+  "name": "에이비스버짓그룹",
+  "what": "렌터카",
+  "src": [
+   "https://en.wikipedia.org/wiki/Avis_Budget_Group"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "에이비스",
+    "a": [
+     "Avis",
+     "AVIS",
+     "에이비스 렌터카"
+    ]
+   },
+   {
+    "n": "버짓 렌터카",
+    "a": [
+     "Budget Rent a Car"
+    ]
+   },
+   {
+    "n": "집카",
+    "a": [
+     "Zipcar"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "hertz",
+  "name": "허츠",
+  "what": "렌터카",
+  "src": [
+   "https://ir.hertz.com/"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "허츠",
+    "a": [
+     "Hertz",
+     "허츠 렌터카"
+    ]
+   },
+   {
+    "n": "달러 렌터카",
+    "a": [
+     "Dollar Rent A Car"
+    ]
+   },
+   {
+    "n": "스리프티",
+    "a": [
+     "Thrifty",
+     "스리프티 렌터카"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ehi",
+  "name": "엔터프라이즈 모빌리티",
+  "what": "렌터카",
+  "src": [
+   "https://en.wikipedia.org/wiki/Enterprise_Mobility"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "엔터프라이즈",
+    "a": [
+     "Enterprise",
+     "엔터프라이즈 렌터카",
+     "Enterprise Rent-A-Car"
+    ]
+   },
+   {
+    "n": "내셔널 렌터카",
+    "a": [
+     "National Car Rental"
+    ]
+   },
+   {
+    "n": "알라모",
+    "a": [
+     "Alamo",
+     "알라모 렌터카"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "tripad",
+  "name": "트립어드바이저 그룹",
+  "what": "여행",
+  "src": [
+   "https://en.wikipedia.org/wiki/Tripadvisor"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "트립어드바이저",
+    "a": [
+     "Tripadvisor"
+    ]
+   },
+   {
+    "n": "비아터",
+    "a": [
+     "Viator"
+    ]
+   },
+   {
+    "n": "더포크",
+    "a": [
+     "TheFork"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "kakao",
+  "name": "카카오",
+  "what": "메신저, 금융, 이동, 쇼핑",
+  "src": [
+   "https://www.kakaocorp.com/page/service/service",
+   "https://ko.wikipedia.org/wiki/카카오엔터테인먼트",
+   "https://kakaostyle.com/",
+   "https://ko.wikipedia.org/wiki/카카오모빌리티"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "카카오톡",
+    "a": [
+     "KakaoTalk"
+    ]
+   },
+   {
+    "n": "카카오뱅크",
+    "a": [
+     "kakaobank*"
+    ]
+   },
+   {
+    "n": "카카오페이",
+    "a": [
+     "kakaopay*",
+     "카카오페이*"
+    ]
+   },
+   {
+    "n": "카카오톡 선물하기",
+    "a": [
+     "카카오톡선물하기",
+     "카카오 선물하기"
+    ]
+   },
+   {
+    "n": "멜론",
+    "a": [
+     "Melon"
+    ]
+   },
+   {
+    "n": "카카오페이지",
+    "a": [
+     "KakaoPage"
+    ]
+   },
+   {
+    "n": "카카오웹툰",
+    "a": []
+   },
+   {
+    "n": "지그재그",
+    "a": [
+     "ZIGZAG"
+    ]
+   },
+   {
+    "n": "포스티",
+    "a": [
+     "Posty"
+    ]
+   },
+   {
+    "n": "카카오맵",
+    "a": []
+   },
+   {
+    "n": "카카오T",
+    "a": [
+     "카카오 T*",
+     "카카오T*",
+     "카카오택시"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "naver",
+  "name": "네이버",
+  "what": "쇼핑, 부동산, 콘텐츠",
+  "src": [
+   "https://ko.wikipedia.org/wiki/네이버",
+   "https://www.navercorp.com/service"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "네이버",
+    "a": [
+     "NAVER"
+    ]
+   },
+   {
+    "n": "네이버 부동산",
+    "a": [
+     "네이버부동산",
+     "네이버페이 부동산"
+    ]
+   },
+   {
+    "n": "네이버 쇼핑",
+    "a": [
+     "네이버쇼핑",
+     "네이버 가격비교",
+     "네이버플러스 스토어",
+     "네이버플러스스토어",
+     "스마트스토어",
+     "네이버 스마트스토어",
+     "네이버스마트스토어",
+     "네이버 쇼핑라이브",
+     "네이버 라이브 쇼핑",
+     "네이버쇼핑라이브",
+     "네이버 플러스 스토어",
+     "쇼핑라이브"
+    ]
+   },
+   {
+    "n": "네이버페이",
+    "a": [
+     "네이버 페이",
+     "Naver Pay"
+    ]
+   },
+   {
+    "n": "네이버 지도",
+    "a": [
+     "네이버지도",
+     "네이버 예약"
+    ]
+   },
+   {
+    "n": "KREAM",
+    "a": [
+     "네이버 크림"
+    ]
+   },
+   {
+    "n": "네이버웹툰",
+    "a": [
+     "네이버 웹툰"
+    ]
+   },
+   {
+    "n": "스노우",
+    "a": [
+     "SNOW"
+    ]
+   },
+   {
+    "n": "네이버 밴드",
+    "a": [
+     "BAND"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "toss",
+  "name": "토스",
+  "what": "금융, 이동",
+  "src": [
+   "https://ko.wikipedia.org/wiki/비바리퍼블리카",
+   "https://news.mtn.co.kr/news-detail/2025052214113135542",
+   "https://tossmobile.co.kr/"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "토스",
+    "a": [
+     "Toss"
+    ]
+   },
+   {
+    "n": "토스뱅크",
+    "a": [
+     "Toss Bank"
+    ]
+   },
+   {
+    "n": "토스증권",
+    "a": []
+   },
+   {
+    "n": "토스페이먼츠",
+    "a": []
+   },
+   {
+    "n": "토스페이",
+    "a": []
+   },
+   {
+    "n": "타다",
+    "a": [
+     "TADA*",
+     "타다*"
+    ]
+   },
+   {
+    "n": "토스모바일",
+    "a": []
+   }
+  ]
+ },
+ {
+  "id": "grandopus",
+  "name": "신세계와 알리바바 합작회사",
+  "what": "온라인 쇼핑",
+  "src": [
+   "https://news.bizwatch.co.kr/article/consumer/2026/11/13/0043",
+   "https://ko.wikipedia.org/wiki/G마켓"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "G마켓",
+    "a": [
+     "지마켓",
+     "Gmarket"
+    ]
+   },
+   {
+    "n": "옥션",
+    "a": [
+     "Auction"
+    ]
+   },
+   {
+    "n": "알리익스프레스",
+    "a": [
+     "AliExpress",
+     "알리"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "connectwave",
+  "name": "커넥트웨이브",
+  "what": "가격 비교, 쇼핑몰",
+  "src": [
+   "https://www.connectwave.co.kr/"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "다나와",
+    "a": [
+     "Danawa"
+    ]
+   },
+   {
+    "n": "에누리",
+    "a": [
+     "에누리닷컴"
+    ]
+   },
+   {
+    "n": "플레이오토",
+    "a": [
+     "PLAYAUTO"
+    ]
+   },
+   {
+    "n": "메이크샵",
+    "a": [
+     "MakeShop"
+    ]
+   },
+   {
+    "n": "몰테일",
+    "a": []
+   }
+  ]
+ },
+ {
+  "id": "daou",
+  "name": "다우키움그룹",
+  "what": "증권, 채용, 쇼핑몰 관리, 웹툰",
+  "src": [
+   "https://ko.wikipedia.org/wiki/다우기술",
+   "https://ko.wikipedia.org/wiki/키다리스튜디오",
+   "https://ko.wikipedia.org/wiki/사람인",
+   "https://jumpit.saramin.co.kr/"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "키움증권",
+    "a": [
+     "키움"
+    ]
+   },
+   {
+    "n": "사람인",
+    "a": [
+     "Saramin"
+    ]
+   },
+   {
+    "n": "사방넷",
+    "a": []
+   },
+   {
+    "n": "다우오피스",
+    "a": []
+   },
+   {
+    "n": "뿌리오",
+    "a": []
+   },
+   {
+    "n": "레진코믹스",
+    "a": [
+     "레진",
+     "Lezhin"
+    ]
+   },
+   {
+    "n": "봄툰",
+    "a": [
+     "Bomtoon"
+    ]
+   },
+   {
+    "n": "점핏",
+    "a": [
+     "점핏*",
+     "Jumpit*"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "shinsegae",
+  "name": "신세계그룹",
+  "what": "유통, 커피, 패션",
+  "src": [
+   "https://www.shinsegaegroupnewsroom.com/",
+   "https://ko.wikipedia.org/wiki/이마트",
+   "https://ko.wikipedia.org/wiki/신세계인터내셔날",
+   "https://www.ibtomato.com/ExternalView.aspx?no=15827&type=1"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "이마트",
+    "a": [
+     "emart"
+    ]
+   },
+   {
+    "n": "SSG닷컴",
+    "a": [
+     "SSG.COM",
+     "쓱닷컴"
+    ]
+   },
+   {
+    "n": "W컨셉",
+    "a": [
+     "W Concept",
+     "더블유컨셉"
+    ]
+   },
+   {
+    "n": "스타벅스",
+    "a": [
+     "Starbucks*"
+    ]
+   },
+   {
+    "n": "이마트24",
+    "a": [
+     "emart24"
+    ]
+   },
+   {
+    "n": "트레이더스",
+    "a": []
+   },
+   {
+    "n": "노브랜드",
+    "a": []
+   },
+   {
+    "n": "까사미아",
+    "a": [
+     "신세계까사"
+    ]
+   },
+   {
+    "n": "자주",
+    "a": [
+     "JAJU"
+    ]
+   },
+   {
+    "n": "신세계백화점",
+    "a": []
+   },
+   {
+    "n": "피코크",
+    "a": [
+     "피코크*",
+     "PEACOCK*"
+    ]
+   },
+   {
+    "n": "비디비치",
+    "a": [
+     "비디비치*",
+     "VIDIVICI*"
+    ]
+   },
+   {
+    "n": "연작",
+    "a": [
+     "연작*"
+    ]
+   },
+   {
+    "n": "어뮤즈",
+    "a": [
+     "어뮤즈*",
+     "AMUSE*"
+    ]
+   },
+   {
+    "n": "스튜디오 톰보이",
+    "a": [
+     "스튜디오톰보이*",
+     "톰보이*",
+     "STUDIO TOMBOY*"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "coupang",
+  "name": "쿠팡",
+  "what": "온라인 쇼핑, 배달",
+  "src": [
+   "https://ko.wikipedia.org/wiki/쿠팡",
+   "https://zdnet.co.kr/view/?no=20260918171355",
+   "https://news.mtn.co.kr/news-detail/2026091815034364971"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "쿠팡",
+    "a": [
+     "Coupang"
+    ]
+   },
+   {
+    "n": "쿠팡이츠",
+    "a": [
+     "Coupang Eats"
+    ]
+   },
+   {
+    "n": "쿠팡플레이",
+    "a": [
+     "Coupang Play"
+    ]
+   },
+   {
+    "n": "쿠팡 로켓프레시",
+    "a": [
+     "로켓프레시",
+     "쿠팡로켓프레시"
+    ]
+   },
+   {
+    "n": "파페치",
+    "a": [
+     "Farfetch"
+    ]
+   },
+   {
+    "n": "코멧",
+    "a": [
+     "코멧*",
+     "COMET*"
+    ]
+   },
+   {
+    "n": "탐사",
+    "a": [
+     "탐사*"
+    ]
+   },
+   {
+    "n": "곰곰",
+    "a": [
+     "곰곰*"
+    ]
+   },
+   {
+    "n": "홈플래닛",
+    "a": [
+     "홈플래닛*"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "sk",
+  "name": "SK그룹",
+  "what": "통신, 가전, 쇼핑",
+  "src": [
+   "https://ko.wikipedia.org/wiki/SK그룹"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "SK텔레콤",
+    "a": [
+     "SKT",
+     "SK Telecom"
+    ]
+   },
+   {
+    "n": "SK브로드밴드",
+    "a": [
+     "SK B tv",
+     "B tv",
+     "SK broadband*"
+    ]
+   },
+   {
+    "n": "SK 7모바일",
+    "a": [
+     "세븐모바일",
+     "SK세븐모바일",
+     "SK텔링크",
+     "SK 세븐모바일"
+    ]
+   },
+   {
+    "n": "11번가",
+    "a": [
+     "11st"
+    ]
+   },
+   {
+    "n": "SK매직",
+    "a": [
+     "SK인텔릭스",
+     "SK magic*",
+     "SK매직*",
+     "SK 매직*"
+    ]
+   },
+   {
+    "n": "스피드메이트",
+    "a": []
+   },
+   {
+    "n": "티맵",
+    "a": [
+     "T맵",
+     "TMAP",
+     "티맵 대리운전 서비스",
+     "티맵 대리",
+     "티맵대리"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "sec",
+  "name": "삼성전자",
+  "what": "가전, 오디오",
+  "src": [
+   "https://www.citybiz.co/article/749028/harman-completes-sound-united-acquisition/"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "삼성전자",
+    "a": [
+     "삼성",
+     "Samsung",
+     "Samsung Electronics",
+     "삼성*",
+     "Samsung*",
+     "비스포크*",
+     "BESPOKE*",
+     "갤럭시*",
+     "Galaxy*",
+     "스마트싱스",
+     "SmartThings",
+     "갤럭시탭*",
+     "갤럭시북*",
+     "갤럭시버즈*",
+     "갤럭시워치*",
+     "갤럭시폴드*",
+     "갤럭시플립*",
+     "Z 폴드*",
+     "Z 플립*",
+     "Z폴드*",
+     "Z플립*"
+    ]
+   },
+   {
+    "n": "하만카돈",
+    "a": [
+     "하만 카돈*",
+     "Harman Kardon*"
+    ]
+   },
+   {
+    "n": "JBL",
+    "a": [
+     "제이비엘",
+     "JBL*"
+    ]
+   },
+   {
+    "n": "AKG",
+    "a": [
+     "에이케이지",
+     "AKG*"
+    ]
+   },
+   {
+    "n": "바워스앤윌킨스",
+    "a": [
+     "B&W",
+     "Bowers & Wilkins*",
+     "바워스 앤 윌킨스*"
+    ]
+   },
+   {
+    "n": "데논",
+    "a": [
+     "Denon*",
+     "데논*"
+    ]
+   },
+   {
+    "n": "마란츠",
+    "a": [
+     "Marantz*",
+     "마란츠*"
+    ]
+   },
+   {
+    "n": "폴크오디오",
+    "a": [
+     "폴크 오디오",
+     "Polk Audio*",
+     "Polk"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "samfin",
+  "name": "삼성생명 계열",
+  "what": "보험, 증권, 카드",
+  "src": [
+   "https://ko.wikipedia.org/wiki/삼성그룹"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "삼성생명",
+    "a": []
+   },
+   {
+    "n": "삼성화재",
+    "a": [
+     "삼성화재해상보험"
+    ]
+   },
+   {
+    "n": "삼성증권",
+    "a": []
+   },
+   {
+    "n": "삼성카드",
+    "a": [
+     "삼성카드*"
+    ]
+   },
+   {
+    "n": "삼성자산운용",
+    "a": [
+     "KODEX*"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "mirae",
+  "name": "미래에셋그룹",
+  "what": "증권, 보험",
+  "src": [
+   "https://ko.wikipedia.org/wiki/미래에셋그룹",
+   "https://news.mtn.co.kr/news-detail/2026072317153153394"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "미래에셋증권",
+    "a": []
+   },
+   {
+    "n": "미래에셋자산운용",
+    "a": [
+     "TIGER*"
+    ]
+   },
+   {
+    "n": "미래에셋생명",
+    "a": []
+   },
+   {
+    "n": "디지털엑스",
+    "a": [
+     "코빗",
+     "Korbit"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "hantu",
+  "name": "한국투자금융그룹",
+  "what": "증권",
+  "src": [
+   "https://ko.wikipedia.org/wiki/한국투자금융지주"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "한국투자증권",
+    "a": []
+   },
+   {
+    "n": "한국투자신탁운용",
+    "a": [
+     "ACE*"
+    ]
+   },
+   {
+    "n": "한국투자저축은행",
+    "a": []
+   }
+  ]
+ },
+ {
+  "id": "kb",
+  "name": "KB금융그룹",
+  "what": "은행, 보험, 부동산",
+  "src": [
+   "https://ko.wikipedia.org/wiki/KB금융그룹",
+   "https://www.liivm.com/"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "KB금융",
+    "a": [
+     "KB금융지주"
+    ]
+   },
+   {
+    "n": "KB국민은행",
+    "a": [
+     "국민은행",
+     "KB국민은행*"
+    ]
+   },
+   {
+    "n": "KB증권",
+    "a": []
+   },
+   {
+    "n": "KB손해보험",
+    "a": [
+     "KB손보"
+    ]
+   },
+   {
+    "n": "KB국민카드",
+    "a": [
+     "KB국민카드*"
+    ]
+   },
+   {
+    "n": "KB자산운용",
+    "a": []
+   },
+   {
+    "n": "KB라이프",
+    "a": [
+     "KB라이프생명"
+    ]
+   },
+   {
+    "n": "KB부동산",
+    "a": [
+     "KB 부동산"
+    ]
+   },
+   {
+    "n": "KB캐피탈",
+    "a": []
+   },
+   {
+    "n": "KB리브모바일",
+    "a": [
+     "KB 리브모바일",
+     "리브모바일",
+     "리브엠",
+     "KB Liiv M"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "shinhan",
+  "name": "신한금융그룹",
+  "what": "은행, 카드",
+  "src": [
+   "https://ko.wikipedia.org/wiki/신한금융그룹",
+   "https://ko.wikipedia.org/wiki/신한은행"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "신한금융",
+    "a": [
+     "신한금융지주"
+    ]
+   },
+   {
+    "n": "신한은행",
+    "a": []
+   },
+   {
+    "n": "신한카드",
+    "a": [
+     "신한카드*"
+    ]
+   },
+   {
+    "n": "신한투자증권",
+    "a": []
+   },
+   {
+    "n": "신한라이프",
+    "a": []
+   },
+   {
+    "n": "신한자산운용",
+    "a": [
+     "SOL ETF"
+    ]
+   },
+   {
+    "n": "제주은행",
+    "a": []
+   },
+   {
+    "n": "땡겨요",
+    "a": []
+   }
+  ]
+ },
+ {
+  "id": "hana",
+  "name": "하나금융그룹",
+  "what": "은행, 카드",
+  "src": [
+   "https://ko.wikipedia.org/wiki/하나금융그룹",
+   "https://ko.wikipedia.org/wiki/하나카드"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "하나금융지주",
+    "a": [
+     "하나금융",
+     "하나금융그룹"
+    ]
+   },
+   {
+    "n": "하나은행",
+    "a": []
+   },
+   {
+    "n": "하나카드",
+    "a": [
+     "하나카드*"
+    ]
+   },
+   {
+    "n": "하나증권",
+    "a": []
+   },
+   {
+    "n": "트래블로그",
+    "a": [
+     "하나 트래블로그",
+     "트래블로그 체크카드",
+     "하나카드 트래블로그",
+     "트래블로그*"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "woori",
+  "name": "우리금융그룹",
+  "what": "은행, 카드, 보험",
+  "src": [
+   "https://ko.wikipedia.org/wiki/우리금융그룹",
+   "https://www.wooriwonmobile.com/"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "우리금융지주",
+    "a": [
+     "우리금융",
+     "우리금융그룹"
+    ]
+   },
+   {
+    "n": "우리은행",
+    "a": []
+   },
+   {
+    "n": "우리카드",
+    "a": [
+     "우리카드*",
+     "우리 카드의정석*",
+     "카드의정석*"
+    ]
+   },
+   {
+    "n": "우리투자증권",
+    "a": []
+   },
+   {
+    "n": "동양생명",
+    "a": []
+   },
+   {
+    "n": "ABL생명",
+    "a": []
+   },
+   {
+    "n": "우리WON모바일",
+    "a": [
+     "우리WON모바일*",
+     "우리원모바일"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "nh",
+  "name": "농협",
+  "what": "은행, 증권, 마트",
+  "src": [
+   "https://ko.wikipedia.org/wiki/NH농협금융지주"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "NH농협은행",
+    "a": [
+     "농협은행",
+     "NH농협"
+    ]
+   },
+   {
+    "n": "NH투자증권",
+    "a": []
+   },
+   {
+    "n": "NH농협금융지주",
+    "a": [
+     "NH농협금융"
+    ]
+   },
+   {
+    "n": "NH농협카드",
+    "a": [
+     "NH농협카드*"
+    ]
+   },
+   {
+    "n": "NH농협생명",
+    "a": []
+   },
+   {
+    "n": "NH농협손해보험",
+    "a": [
+     "NH농협손보"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "hanwha",
+  "name": "한화그룹",
+  "what": "보험, 외식",
+  "src": [
+   "https://ko.wikipedia.org/wiki/한화그룹",
+   "https://ko.wikipedia.org/wiki/아워홈"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "한화생명",
+    "a": []
+   },
+   {
+    "n": "한화손해보험",
+    "a": [
+     "한화손보"
+    ]
+   },
+   {
+    "n": "캐롯",
+    "a": [
+     "캐롯손해보험",
+     "캐롯손보"
+    ]
+   },
+   {
+    "n": "한화투자증권",
+    "a": []
+   },
+   {
+    "n": "한화자산운용",
+    "a": []
+   },
+   {
+    "n": "아워홈",
+    "a": []
+   },
+   {
+    "n": "한화리조트",
+    "a": []
+   }
+  ]
+ },
+ {
+  "id": "dbfin",
+  "name": "DB그룹",
+  "what": "보험, 증권",
+  "src": [
+   "https://ko.wikipedia.org/wiki/DB그룹"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "DB손해보험",
+    "a": [
+     "DB손보"
+    ]
+   },
+   {
+    "n": "DB생명",
+    "a": []
+   },
+   {
+    "n": "DB증권",
+    "a": [
+     "DB금융투자"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "meritz",
+  "name": "메리츠금융그룹",
+  "what": "보험, 증권",
+  "src": [
+   "https://ko.wikipedia.org/wiki/메리츠금융지주"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "메리츠화재",
+    "a": []
+   },
+   {
+    "n": "메리츠증권",
+    "a": []
+   },
+   {
+    "n": "메리츠금융지주",
+    "a": []
+   }
+  ]
+ },
+ {
+  "id": "kyobo",
+  "name": "교보생명",
+  "what": "보험, 서점",
+  "src": [
+   "https://ko.wikipedia.org/wiki/교보생명"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "교보생명",
+    "a": []
+   },
+   {
+    "n": "교보증권",
+    "a": []
+   },
+   {
+    "n": "교보라이프플래닛",
+    "a": [
+     "교보라이프플래닛생명"
+    ]
+   },
+   {
+    "n": "교보문고",
+    "a": []
+   }
+  ]
+ },
+ {
+  "id": "nhn",
+  "name": "NHN",
+  "what": "결제, 쇼핑몰",
+  "src": [
+   "https://ko.wikipedia.org/wiki/NHN"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "NHN KCP",
+    "a": [
+     "KCP"
+    ]
+   },
+   {
+    "n": "페이코",
+    "a": [
+     "PAYCO"
+    ]
+   },
+   {
+    "n": "고도몰",
+    "a": [
+     "고도몰5",
+     "NHN커머스"
+    ]
+   },
+   {
+    "n": "샵바이",
+    "a": [
+     "shop by"
+    ]
+   },
+   {
+    "n": "두레이",
+    "a": [
+     "Dooray!",
+     "NHN두레이"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "kg",
+  "name": "KG그룹",
+  "what": "결제, 자동차, 커피",
+  "src": [
+   "https://www.kggroup.co.kr/"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "KG이니시스",
+    "a": []
+   },
+   {
+    "n": "KG모빌리티",
+    "a": [
+     "KGM",
+     "KG모빌리티 토레스",
+     "KG모빌리티*",
+     "KGM*"
+    ]
+   },
+   {
+    "n": "할리스",
+    "a": [
+     "HOLLYS",
+     "할리스커피"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "binance",
+  "name": "바이낸스",
+  "what": "가상자산",
+  "src": [
+   "https://www.khan.co.kr/article/202510161512001"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "바이낸스",
+    "a": [
+     "Binance"
+    ]
+   },
+   {
+    "n": "고팍스",
+    "a": [
+     "GOPAX"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "lotte",
+  "name": "롯데그룹",
+  "also": [
+   "롯데칠성"
+  ],
+  "what": "유통, 식음료, 호텔",
+  "src": [
+   "https://ko.wikipedia.org/wiki/롯데칠성음료",
+   "https://ko.wikipedia.org/wiki/롯데그룹",
+   "https://ko.wikipedia.org/wiki/롯데웰푸드",
+   "https://www.ceoscoredaily.com/page/view/2026042712260803604",
+   "https://news.bizwatch.co.kr/article/consumer/2026/04/27/0008",
+   "https://ko.wikipedia.org/wiki/호텔롯데"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "롯데온",
+    "a": [
+     "롯데ON"
+    ]
+   },
+   {
+    "n": "롯데하이마트",
+    "a": [
+     "하이마트"
+    ]
+   },
+   {
+    "n": "롯데마트",
+    "a": []
+   },
+   {
+    "n": "롯데홈쇼핑",
+    "a": []
+   },
+   {
+    "n": "세븐일레븐",
+    "a": [
+     "7-Eleven"
+    ]
+   },
+   {
+    "n": "롯데리아",
+    "a": []
+   },
+   {
+    "n": "크리스피크림",
+    "a": [
+     "크리스피크림도넛"
+    ]
+   },
+   {
+    "n": "롯데호텔",
+    "a": [
+     "롯데호텔*"
+    ]
+   },
+   {
+    "n": "칠성사이다",
+    "a": []
+   },
+   {
+    "n": "아이시스",
+    "a": [
+     "아이시스 8.0",
+     "아이시스8.0"
+    ]
+   },
+   {
+    "n": "트레비",
+    "a": []
+   },
+   {
+    "n": "핫식스",
+    "a": [
+     "핫식스*"
+    ]
+   },
+   {
+    "n": "레쓰비",
+    "a": []
+   },
+   {
+    "n": "칸타타",
+    "a": []
+   },
+   {
+    "n": "밀키스",
+    "a": []
+   },
+   {
+    "n": "클라우드 맥주",
+    "a": [
+     "클라우드 생드래프트",
+     "클라우드 생 드래프트",
+     "클라우드 논알콜릭*"
+    ]
+   },
+   {
+    "n": "처음처럼",
+    "a": []
+   },
+   {
+    "n": "새로 소주",
+    "a": [
+     "처음처럼 새로",
+     "새로 살구"
+    ]
+   },
+   {
+    "n": "빼빼로",
+    "a": []
+   },
+   {
+    "n": "가나초콜릿",
+    "a": [
+     "가나*"
+    ]
+   },
+   {
+    "n": "몽쉘",
+    "a": []
+   },
+   {
+    "n": "꼬깔콘",
+    "a": []
+   },
+   {
+    "n": "월드콘",
+    "a": []
+   },
+   {
+    "n": "자일리톨",
+    "a": []
+   },
+   {
+    "n": "시그니엘",
+    "a": [
+     "시그니엘*",
+     "Signiel*"
+    ]
+   },
+   {
+    "n": "롯데리조트",
+    "a": [
+     "롯데리조트*"
+    ]
+   },
+   {
+    "n": "빈츠",
+    "a": [
+     "빈츠*"
+    ]
+   },
+   {
+    "n": "마가렛트",
+    "a": [
+     "마가렛트*"
+    ]
+   },
+   {
+    "n": "칙촉",
+    "a": [
+     "칙촉*"
+    ]
+   },
+   {
+    "n": "드림카카오",
+    "a": [
+     "드림카카오*",
+     "드림 카카오*"
+    ]
+   },
+   {
+    "n": "나뚜루",
+    "a": [
+     "나뚜루*"
+    ]
+   },
+   {
+    "n": "파스퇴르",
+    "a": [
+     "파스퇴르*"
+    ]
+   },
+   {
+    "n": "롯데웰푸드",
+    "a": [
+     "롯데제과",
+     "롯데웰푸드*",
+     "롯데푸드"
+    ]
+   },
+   {
+    "n": "롯데칠성음료",
+    "a": [
+     "롯데칠성",
+     "롯데칠성*"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "cj",
+  "name": "CJ그룹",
+  "what": "식품, 외식, 쇼핑, 콘텐츠",
+  "src": [
+   "https://ko.wikipedia.org/wiki/CJ그룹",
+   "https://ko.wikipedia.org/wiki/CJ제일제당",
+   "https://ko.wikipedia.org/wiki/CJ푸드빌",
+   "https://dealsite.co.kr/articles/144887",
+   "https://view.asiae.co.kr/article/2026020423034312609",
+   "https://www.theguru.co.kr/news/article.html?no=89448",
+   "https://view.asiae.co.kr/en/article/2021032908300123413",
+   "https://cjnews.cj.net/?p=22711"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "CJ제일제당",
+    "a": [
+     "CJ",
+     "CJ*",
+     "CJ제일제당*",
+     "햇반*"
+    ]
+   },
+   {
+    "n": "비비고",
+    "a": [
+     "비비고*",
+     "CJ 비비고*"
+    ]
+   },
+   {
+    "n": "고메",
+    "a": [
+     "고메*"
+    ]
+   },
+   {
+    "n": "백설",
+    "a": [
+     "백설*",
+     "CJ 백설*"
+    ]
+   },
+   {
+    "n": "해찬들",
+    "a": [
+     "해찬들*"
+    ]
+   },
+   {
+    "n": "다시다",
+    "a": []
+   },
+   {
+    "n": "올리브영",
+    "a": [
+     "CJ올리브영"
+    ]
+   },
+   {
+    "n": "CJ온스타일",
+    "a": []
+   },
+   {
+    "n": "티빙",
+    "a": [
+     "TVING"
+    ]
+   },
+   {
+    "n": "CGV",
+    "a": []
+   },
+   {
+    "n": "CJ대한통운",
+    "a": []
+   },
+   {
+    "n": "뚜레쥬르",
+    "a": []
+   },
+   {
+    "n": "빕스",
+    "a": [
+     "VIPS"
+    ]
+   },
+   {
+    "n": "더플레이스",
+    "a": [
+     "더 플레이스"
+    ]
+   },
+   {
+    "n": "제일제면소",
+    "a": []
+   },
+   {
+    "n": "웨이크메이크",
+    "a": [
+     "WAKEMAKE*",
+     "웨이크메이크*"
+    ]
+   },
+   {
+    "n": "바이오힐보",
+    "a": [
+     "바이오힐 보*",
+     "바이오힐보*",
+     "BIOHEAL BOH*"
+    ]
+   },
+   {
+    "n": "브링그린",
+    "a": [
+     "브링그린*",
+     "Bring Green*"
+    ]
+   },
+   {
+    "n": "아이디얼포맨",
+    "a": [
+     "아이디얼 포 맨*",
+     "아이디얼포맨*"
+    ]
+   },
+   {
+    "n": "컬러그램",
+    "a": [
+     "컬러그램*",
+     "colorgram*"
+    ]
+   },
+   {
+    "n": "오덴세",
+    "a": [
+     "오덴세*",
+     "ODENSE*"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "gs",
+  "name": "GS그룹",
+  "what": "편의점, 홈쇼핑",
+  "src": [
+   "https://ko.wikipedia.org/wiki/GS리테일"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "GS25",
+    "a": []
+   },
+   {
+    "n": "GS더프레시",
+    "a": [
+     "GS THE FRESH"
+    ]
+   },
+   {
+    "n": "GS샵",
+    "a": [
+     "GS SHOP"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "dongwon",
+  "name": "동원그룹",
+  "what": "식품",
+  "src": [
+   "https://www.dongwonfnb.com/",
+   "https://ko.wikipedia.org/wiki/동원홈푸드"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "동원F&B",
+    "a": [
+     "동원",
+     "동원*",
+     "동원참치*",
+     "동원샘물*"
+    ]
+   },
+   {
+    "n": "양반",
+    "a": [
+     "양반*"
+    ]
+   },
+   {
+    "n": "덴마크 우유",
+    "a": [
+     "덴마크 요거트*",
+     "덴마크 드링킹*",
+     "덴마크 하이*"
+    ]
+   },
+   {
+    "n": "리챔",
+    "a": []
+   },
+   {
+    "n": "비비드키친",
+    "a": [
+     "비비드키친*"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "daesang",
+  "name": "대상",
+  "what": "식품",
+  "src": [
+   "https://ko.wikipedia.org/wiki/대상_(기업)",
+   "https://www.seoul.co.kr/news/2010/07/16/20100716049008",
+   "https://m.jobkorea.co.kr/company/43415476"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "청정원",
+    "a": [
+     "대상",
+     "청정원*",
+     "순창",
+     "대상*"
+    ]
+   },
+   {
+    "n": "종가",
+    "a": [
+     "종가집",
+     "종가*"
+    ]
+   },
+   {
+    "n": "미원",
+    "a": []
+   },
+   {
+    "n": "복음자리",
+    "a": [
+     "복음자리*"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "maeil",
+  "name": "매일유업",
+  "what": "유제품, 커피",
+  "src": [
+   "https://www.maeil.com/"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "매일유업",
+    "a": [
+     "매일유업*",
+     "소화가잘되는우유",
+     "소화가 잘되는 우유*",
+     "바리스타룰스*",
+     "앱솔루트 분유",
+     "매일바이오",
+     "매일 바이오*",
+     "어메이징오트",
+     "어메이징 오트*"
+    ]
+   },
+   {
+    "n": "상하목장",
+    "a": [
+     "상하목장*"
+    ]
+   },
+   {
+    "n": "폴바셋",
+    "a": [
+     "Paul Bassett*"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "binggrae",
+  "name": "빙그레",
+  "what": "유제품, 빙과",
+  "src": [
+   "https://ko.wikipedia.org/wiki/빙그레"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "빙그레",
+    "a": [
+     "빙그레*",
+     "바나나맛우유",
+     "투게더",
+     "메로나",
+     "닥터캡슐"
+    ]
+   },
+   {
+    "n": "요플레",
+    "a": [
+     "요플레*"
+    ]
+   },
+   {
+    "n": "부라보콘",
+    "a": [
+     "해태아이스"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "hy",
+  "name": "hy",
+  "what": "발효유, 라면",
+  "src": [
+   "https://ko.wikipedia.org/wiki/팔도_(기업)"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "hy",
+    "a": [
+     "한국야쿠르트",
+     "hy*",
+     "야쿠르트"
+    ]
+   },
+   {
+    "n": "팔도",
+    "a": [
+     "팔도*",
+     "팔도비빔면",
+     "비빔면",
+     "왕뚜껑*",
+     "틈새라면*",
+     "비락식혜"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "dongsuh",
+  "name": "동서식품",
+  "what": "커피, 시리얼",
+  "src": [
+   "https://ko.wikipedia.org/wiki/동서식품"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "맥심",
+    "a": [
+     "Maxim*",
+     "맥심*"
+    ]
+   },
+   {
+    "n": "카누",
+    "a": [
+     "KANU*",
+     "카누*"
+    ]
+   },
+   {
+    "n": "맥스웰하우스",
+    "a": [
+     "맥스웰 하우스*"
+    ]
+   },
+   {
+    "n": "포스트 시리얼",
+    "a": [
+     "포스트 그래놀라*",
+     "포스트 콘푸라이트*",
+     "포스트 오곡코코볼*",
+     "포스트 오곡*",
+     "Post Cereals"
+    ]
+   },
+   {
+    "n": "동서보리차",
+    "a": [
+     "동서 보리차*"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "coke",
+  "name": "코카콜라",
+  "what": "음료",
+  "src": [
+   "https://www.coca-cola.com/kr/ko/brands"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "코카콜라",
+    "a": [
+     "Coca-Cola",
+     "코카콜라 제로*"
+    ]
+   },
+   {
+    "n": "스프라이트",
+    "a": [
+     "Sprite*"
+    ]
+   },
+   {
+    "n": "씨그램",
+    "a": [
+     "Seagram",
+     "씨그램*"
+    ]
+   },
+   {
+    "n": "토레타",
+    "a": [
+     "토레타!*"
+    ]
+   },
+   {
+    "n": "파워에이드",
+    "a": [
+     "Powerade*"
+    ]
+   },
+   {
+    "n": "조지아 커피",
+    "a": [
+     "조지아 크래프트*",
+     "Georgia Coffee"
+    ]
+   },
+   {
+    "n": "환타",
+    "a": []
+   },
+   {
+    "n": "미닛메이드",
+    "a": []
+   }
+  ]
+ },
+ {
+  "id": "danone",
+  "name": "다논",
+  "what": "물, 분유, 요거트",
+  "src": [
+   "https://en.wikipedia.org/wiki/Danone"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "에비앙",
+    "a": [
+     "Evian*"
+    ]
+   },
+   {
+    "n": "볼빅",
+    "a": [
+     "Volvic*"
+    ]
+   },
+   {
+    "n": "액티비아",
+    "a": [
+     "Activia*"
+    ]
+   },
+   {
+    "n": "압타밀",
+    "a": [
+     "Aptamil*"
+    ]
+   },
+   {
+    "n": "알프로",
+    "a": [
+     "Alpro*"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "pepsico",
+  "name": "펩시코",
+  "what": "음료, 과자",
+  "src": [
+   "https://en.wikipedia.org/wiki/PepsiCo"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "펩시",
+    "a": [
+     "Pepsi*"
+    ]
+   },
+   {
+    "n": "게토레이",
+    "a": [
+     "Gatorade*"
+    ]
+   },
+   {
+    "n": "도리토스",
+    "a": [
+     "Doritos*"
+    ]
+   },
+   {
+    "n": "레이즈",
+    "a": [
+     "Lay's*"
+    ]
+   },
+   {
+    "n": "치토스",
+    "a": [
+     "Cheetos*"
+    ]
+   },
+   {
+    "n": "퀘이커",
+    "a": [
+     "Quaker*",
+     "퀘이커*"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "mondelez",
+  "name": "몬델리즈",
+  "what": "과자",
+  "src": [
+   "https://www.mondelezinternational.com/our-brands/"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "오레오",
+    "a": [
+     "Oreo*"
+    ]
+   },
+   {
+    "n": "리츠 크래커",
+    "a": [
+     "Ritz Crackers*",
+     "리츠 크래커*"
+    ]
+   },
+   {
+    "n": "토블론",
+    "a": [
+     "Toblerone*"
+    ]
+   },
+   {
+    "n": "밀카",
+    "a": [
+     "Milka*"
+    ]
+   },
+   {
+    "n": "캐드버리",
+    "a": [
+     "Cadbury*"
+    ]
+   },
+   {
+    "n": "벨비타",
+    "a": [
+     "belVita*"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ferrero",
+  "name": "페레로",
+  "what": "초콜릿, 시리얼",
+  "src": [
+   "https://www.ferrero.com/int/en/our-brands"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "페레로로쉐",
+    "a": [
+     "페레로 로쉐*",
+     "Ferrero Rocher*"
+    ]
+   },
+   {
+    "n": "누텔라",
+    "a": [
+     "Nutella*"
+    ]
+   },
+   {
+    "n": "킨더",
+    "a": [
+     "Kinder*",
+     "킨더*"
+    ]
+   },
+   {
+    "n": "틱택",
+    "a": [
+     "Tic Tac*"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "lindt",
+  "name": "린트그룹",
+  "what": "초콜릿",
+  "src": [
+   "https://www.lindt-spruengli.com/about-us/brands"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "린트",
+    "a": [
+     "Lindt*",
+     "린트*"
+    ]
+   },
+   {
+    "n": "기라델리",
+    "a": [
+     "Ghirardelli*",
+     "기라델리*"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "genmills",
+  "name": "제너럴밀스",
+  "what": "아이스크림, 시리얼",
+  "src": [
+   "https://en.wikipedia.org/wiki/General_Mills"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "하겐다즈",
+    "a": [
+     "Häagen-Dazs*",
+     "하겐다즈*"
+    ]
+   },
+   {
+    "n": "네이처밸리",
+    "a": [
+     "네이처 밸리*",
+     "Nature Valley*"
+    ]
+   },
+   {
+    "n": "치리오스",
+    "a": [
+     "Cheerios*"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "crownhaitai",
+  "name": "크라운해태",
+  "what": "과자",
+  "src": [
+   "https://ko.wikipedia.org/wiki/크라운해태홀딩스"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "크라운제과",
+    "a": [
+     "크라운",
+     "쵸코하임*",
+     "초코하임*",
+     "쿠크다스*",
+     "크라운산도",
+     "버터와플",
+     "참쌀선과",
+     "빅파이"
+    ]
+   },
+   {
+    "n": "해태제과",
+    "a": [
+     "해태",
+     "해태*",
+     "홈런볼*",
+     "허니버터칩*",
+     "오예스*",
+     "맛동산",
+     "자유시간"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "woongjin",
+  "name": "웅진그룹",
+  "what": "교육, 상조",
+  "src": [
+   "https://ko.wikipedia.org/wiki/웅진씽크빅",
+   "https://ko.wikipedia.org/wiki/웅진그룹"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "웅진씽크빅",
+    "a": [
+     "웅진 씽크빅"
+    ]
+   },
+   {
+    "n": "웅진스마트올",
+    "a": [
+     "스마트올"
+    ]
+   },
+   {
+    "n": "프리드라이프",
+    "a": [
+     "웅진프리드라이프"
+    ]
+   },
+   {
+    "n": "북클럽",
+    "a": [
+     "웅진북클럽"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "heineken",
+  "name": "하이네켄 그룹",
+  "what": "맥주",
+  "src": [
+   "https://www.theheinekencompany.com/our-brands"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "하이네켄",
+    "a": [
+     "Heineken*"
+    ]
+   },
+   {
+    "n": "타이거 맥주",
+    "a": [
+     "Tiger Beer",
+     "타이거 라들러*"
+    ]
+   },
+   {
+    "n": "에델바이스",
+    "a": [
+     "Edelweiss*"
+    ]
+   },
+   {
+    "n": "데스페라도스",
+    "a": [
+     "Desperados*"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "asahi",
+  "name": "아사히그룹",
+  "what": "맥주",
+  "src": [
+   "https://www.asahigroup-holdings.com/en/brands/"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "아사히",
+    "a": [
+     "Asahi*",
+     "아사히*",
+     "아사히 슈퍼 드라이*"
+    ]
+   },
+   {
+    "n": "필스너 우르켈",
+    "a": [
+     "필스너우르켈",
+     "Pilsner Urquell*"
+    ]
+   },
+   {
+    "n": "코젤",
+    "a": [
+     "Kozel*",
+     "코젤*"
+    ]
+   },
+   {
+    "n": "페로니",
+    "a": [
+     "Peroni*"
+    ]
+   },
+   {
+    "n": "그롤쉬",
+    "a": [
+     "Grolsch*"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "carlsberg",
+  "name": "칼스버그 그룹",
+  "what": "맥주",
+  "src": [
+   "https://www.carlsberggroup.com/products/"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "칼스버그",
+    "a": [
+     "Carlsberg*"
+    ]
+   },
+   {
+    "n": "1664 블랑",
+    "a": [
+     "크로넨버그 1664 블랑",
+     "1664 Blanc",
+     "크로넨버그 1664*",
+     "1664*"
+    ]
+   },
+   {
+    "n": "서머스비",
+    "a": [
+     "Somersby*"
+    ]
+   },
+   {
+    "n": "그림버겐",
+    "a": [
+     "Grimbergen*"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "brownforman",
+  "name": "브라운포맨",
+  "what": "위스키",
+  "src": [
+   "https://www.brown-forman.com/brands"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "잭다니엘",
+    "a": [
+     "잭 다니엘",
+     "Jack Daniel's*",
+     "잭다니엘스*",
+     "잭 다니엘스*"
+    ]
+   },
+   {
+    "n": "우드포드리저브",
+    "a": [
+     "우드포드 리저브",
+     "Woodford Reserve*"
+    ]
+   },
+   {
+    "n": "글렌드로낙",
+    "a": [
+     "Glendronach*",
+     "The GlenDronach*",
+     "글렌드로낙*"
+    ]
+   },
+   {
+    "n": "벤리악",
+    "a": [
+     "Benriach*",
+     "벤리악*"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "campari",
+  "name": "캄파리그룹",
+  "what": "술",
+  "src": [
+   "https://en.wikipedia.org/wiki/Campari_Group"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "캄파리",
+    "a": [
+     "Campari*"
+    ]
+   },
+   {
+    "n": "아페롤",
+    "a": [
+     "Aperol*"
+    ]
+   },
+   {
+    "n": "와일드터키",
+    "a": [
+     "와일드 터키*",
+     "Wild Turkey*",
+     "와일드터키*"
+    ]
+   },
+   {
+    "n": "글렌그란트",
+    "a": [
+     "글렌 그란트*",
+     "Glen Grant*",
+     "글렌그란트*"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "remy",
+  "name": "레미코인트로",
+  "what": "술",
+  "src": [
+   "https://www.remy-cointreau.com/en/brands/"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "레미마르탱",
+    "a": [
+     "레미 마르탱",
+     "Rémy Martin*"
+    ]
+   },
+   {
+    "n": "코인트로",
+    "a": [
+     "쿠앵트로",
+     "Cointreau*"
+    ]
+   },
+   {
+    "n": "브룩라디",
+    "a": [
+     "Bruichladdich*"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "conchaytoro",
+  "name": "콘차이토로",
+  "what": "와인",
+  "src": [
+   "https://en.wikipedia.org/wiki/Concha_y_Toro"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "디아블로",
+    "a": [
+     "카시예로 델 디아블로",
+     "Casillero del Diablo*"
+    ]
+   },
+   {
+    "n": "돈멜초",
+    "a": [
+     "돈 멜초*",
+     "Don Melchor*"
+    ]
+   },
+   {
+    "n": "트리벤토",
+    "a": [
+     "Trivento*"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "clio",
+  "name": "클리오",
+  "what": "화장품",
+  "src": [
+   "https://www.cliocosmetic.com/"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "클리오",
+    "a": [
+     "CLIO",
+     "클리오*",
+     "CLIO*"
+    ]
+   },
+   {
+    "n": "페리페라",
+    "a": [
+     "peripera*",
+     "페리페라*"
+    ]
+   },
+   {
+    "n": "구달",
+    "a": [
+     "goodal*",
+     "구달*"
+    ]
+   },
+   {
+    "n": "더마토리",
+    "a": [
+     "더마토리*"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "apr",
+  "name": "에이피알",
+  "what": "화장품, 기기",
+  "src": [
+   "https://www.apr-in.com/"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "메디큐브",
+    "a": [
+     "Medicube*",
+     "메디큐브*"
+    ]
+   },
+   {
+    "n": "에이프릴스킨",
+    "a": [
+     "APRILSKIN*",
+     "에이프릴스킨*"
+    ]
+   },
+   {
+    "n": "포맨트",
+    "a": [
+     "FORMENT*",
+     "포맨트*"
+    ]
+   },
+   {
+    "n": "글램디바이오",
+    "a": []
+   }
+  ]
+ },
+ {
+  "id": "aekyung",
+  "name": "애경산업",
+  "what": "화장품, 세제",
+  "src": [
+   "https://ko.wikipedia.org/wiki/애경산업"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "에이지투웨니스",
+    "a": [
+     "AGE 20's*",
+     "AGE20'S*"
+    ]
+   },
+   {
+    "n": "루나",
+    "a": [
+     "LUNA",
+     "루나*"
+    ]
+   },
+   {
+    "n": "케라시스",
+    "a": [
+     "Kerasys*",
+     "케라시스*"
+    ]
+   },
+   {
+    "n": "2080",
+    "a": [
+     "2080*"
+    ]
+   },
+   {
+    "n": "트리오",
+    "a": []
+   },
+   {
+    "n": "스파크",
+    "a": []
+   },
+   {
+    "n": "리큐",
+    "a": [
+     "LiQ*"
+    ]
+   },
+   {
+    "n": "울샴푸",
+    "a": [
+     "울샴푸*"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "able",
+  "name": "에이블씨엔씨",
+  "what": "화장품",
+  "src": [
+   "https://www.able-cnc.com/"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "미샤",
+    "a": [
+     "MISSHA*",
+     "미샤*"
+    ]
+   },
+   {
+    "n": "어퓨",
+    "a": [
+     "A'PIEU*",
+     "어퓨*"
+    ]
+   },
+   {
+    "n": "초공진",
+    "a": []
+   },
+   {
+    "n": "셀라피",
+    "a": [
+     "셀라피*"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "benow",
+  "name": "비나우",
+  "what": "화장품",
+  "src": [
+   "https://benow.co.kr/"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "넘버즈인",
+    "a": [
+     "numbuzin*",
+     "넘버즈인*"
+    ]
+   },
+   {
+    "n": "퓌",
+    "a": [
+     "fwee*",
+     "퓌*"
+    ]
+   },
+   {
+    "n": "라이아",
+    "a": [
+     "Lyia"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "founders",
+  "name": "더파운더즈",
+  "what": "화장품",
+  "src": [
+   "https://thefounders.kr/"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "아누아",
+    "a": [
+     "Anua*",
+     "아누아*"
+    ]
+   },
+   {
+    "n": "프롬랩스",
+    "a": [
+     "fromlabs*"
+    ]
+   },
+   {
+    "n": "프로젝트21",
+    "a": []
+   }
+  ]
+ },
+ {
+  "id": "ifamily",
+  "name": "아이패밀리에스씨",
+  "what": "화장품",
+  "src": [
+   "https://ko.wikipedia.org/wiki/아이패밀리SC"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "롬앤",
+    "a": [
+     "rom&nd",
+     "Romand",
+     "롬앤*",
+     "Romand*"
+    ]
+   },
+   {
+    "n": "누즈",
+    "a": [
+     "nuse*"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "beiersdorf",
+  "name": "바이어스도르프",
+  "what": "화장품",
+  "src": [
+   "https://en.wikipedia.org/wiki/Beiersdorf"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "니베아",
+    "a": [
+     "NIVEA*",
+     "니베아*"
+    ]
+   },
+   {
+    "n": "유세린",
+    "a": [
+     "Eucerin*",
+     "유세린*"
+    ]
+   },
+   {
+    "n": "라프레리",
+    "a": [
+     "La Prairie*"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "naos",
+  "name": "나오스",
+  "what": "화장품",
+  "src": [
+   "https://naos.com/en/our-brands/"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "바이오더마",
+    "a": [
+     "Bioderma*",
+     "바이오더마*"
+    ]
+   },
+   {
+    "n": "인스티튜트에스테덤",
+    "a": [
+     "에스테덤",
+     "Institut Esthederm*"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "pfabre",
+  "name": "피에르파브르",
+  "what": "화장품",
+  "src": [
+   "https://www.pierre-fabre.com/en/our-brands"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "아벤느",
+    "a": [
+     "Avène*",
+     "아벤느*",
+     "Avene*"
+    ]
+   },
+   {
+    "n": "듀크레이",
+    "a": [
+     "Ducray*"
+    ]
+   },
+   {
+    "n": "클로란",
+    "a": [
+     "Klorane*"
+    ]
+   },
+   {
+    "n": "르네휘테르",
+    "a": [
+     "르네 휘테르",
+     "Rene Furterer*",
+     "René Furterer*",
+     "르네휘테르*"
+    ]
+   },
+   {
+    "n": "아더마",
+    "a": [
+     "A-Derma*"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "unilever",
+  "name": "유니레버",
+  "what": "생활용품",
+  "src": [
+   "https://en.wikipedia.org/wiki/List_of_Unilever_brands",
+   "https://en.wikipedia.org/wiki/Unilever"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "도브",
+    "a": [
+     "Dove*",
+     "도브*"
+    ]
+   },
+   {
+    "n": "바세린",
+    "a": [
+     "Vaseline*",
+     "바세린*"
+    ]
+   },
+   {
+    "n": "폰즈",
+    "a": [
+     "Pond's*"
+    ]
+   },
+   {
+    "n": "더말로지카",
+    "a": [
+     "Dermalogica*"
+    ]
+   },
+   {
+    "n": "폴라초이스",
+    "a": [
+     "Paula's Choice*",
+     "폴라초이스*"
+    ]
+   },
+   {
+    "n": "AHC",
+    "a": [
+     "AHC*",
+     "카버코리아",
+     "A.H.C*"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "edgewell",
+  "name": "에지웰",
+  "what": "면도, 선케어",
+  "src": [
+   "https://edgewell.com/pages/our-brands"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "쉬크",
+    "a": [
+     "Schick*",
+     "쉬크*"
+    ]
+   },
+   {
+    "n": "윌킨슨 소드",
+    "a": [
+     "Wilkinson Sword*"
+    ]
+   },
+   {
+    "n": "바나나보트",
+    "a": [
+     "바나나 보트*",
+     "Banana Boat*"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "kao",
+  "name": "가오",
+  "what": "화장품, 생활용품",
+  "src": [
+   "https://en.wikipedia.org/wiki/Kao_Corporation"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "비오레",
+    "a": [
+     "Biore*",
+     "비오레*",
+     "Bioré*"
+    ]
+   },
+   {
+    "n": "큐렐",
+    "a": [
+     "Curél*",
+     "Curel*",
+     "큐렐*"
+    ]
+   },
+   {
+    "n": "메리즈",
+    "a": [
+     "Merries*",
+     "메리즈*"
+    ]
+   },
+   {
+    "n": "존프리다",
+    "a": [
+     "John Frieda*"
+    ]
+   },
+   {
+    "n": "몰튼브라운",
+    "a": [
+     "몰튼 브라운*",
+     "Molton Brown*"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "shiseido",
+  "name": "시세이도 그룹",
+  "what": "화장품",
+  "src": [
+   "https://corp.shiseido.com/en/brands/"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "시세이도",
+    "a": [
+     "SHISEIDO*",
+     "시세이도*"
+    ]
+   },
+   {
+    "n": "나스",
+    "a": [
+     "NARS*",
+     "나스*"
+    ]
+   },
+   {
+    "n": "끌레드뽀",
+    "a": [
+     "끌레드뽀 보떼",
+     "Clé de Peau Beauté*"
+    ]
+   },
+   {
+    "n": "아네사",
+    "a": [
+     "ANESSA*",
+     "아네사*"
+    ]
+   },
+   {
+    "n": "드렁크엘리펀트",
+    "a": [
+     "Drunk Elephant*",
+     "드렁크 엘리펀트*"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "bagofbaby",
+  "name": "도렐",
+  "what": "유아용품",
+  "src": [
+   "https://en.wikipedia.org/wiki/Dorel_Industries"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "맥시코시",
+    "a": [
+     "Maxi-Cosi*",
+     "맥시코시*"
+    ]
+   },
+   {
+    "n": "퀴니",
+    "a": [
+     "Quinny*"
+    ]
+   },
+   {
+    "n": "티니러브",
+    "a": [
+     "Tiny Love*",
+     "티니러브*"
+    ]
+   },
+   {
+    "n": "세이프티퍼스트",
+    "a": [
+     "Safety 1st*"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "haier",
+  "name": "하이얼 스마트홈",
+  "what": "가전",
+  "src": [
+   "https://en.wikipedia.org/wiki/Haier"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "하이얼",
+    "a": [
+     "Haier*"
+    ]
+   },
+   {
+    "n": "GE어플라이언스",
+    "a": [
+     "GE Appliances*"
+    ]
+   },
+   {
+    "n": "캔디",
+    "a": [
+     "Candy"
+    ]
+   },
+   {
+    "n": "후버",
+    "a": [
+     "Hoover*"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "whirlpool",
+  "name": "월풀",
+  "what": "가전",
+  "src": [
+   "https://en.wikipedia.org/wiki/Whirlpool_Corporation"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "월풀",
+    "a": [
+     "Whirlpool*"
+    ]
+   },
+   {
+    "n": "키친에이드",
+    "a": [
+     "KitchenAid*",
+     "키친에이드*"
+    ]
+   },
+   {
+    "n": "메이태그",
+    "a": [
+     "Maytag*"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "newell",
+  "name": "뉴웰브랜즈",
+  "what": "캠핑, 유아, 향초",
+  "src": [
+   "https://www.newellbrands.com/our-brands"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "양키캔들",
+    "a": [
+     "Yankee Candle*"
+    ]
+   },
+   {
+    "n": "우드윅",
+    "a": [
+     "WoodWick*"
+    ]
+   },
+   {
+    "n": "콜맨",
+    "a": [
+     "Coleman*",
+     "콜맨*"
+    ]
+   },
+   {
+    "n": "그라코",
+    "a": [
+     "Graco*",
+     "그라코*"
+    ]
+   },
+   {
+    "n": "누크",
+    "a": [
+     "NUK*",
+     "누크*"
+    ]
+   },
+   {
+    "n": "러버메이드",
+    "a": [
+     "Rubbermaid*"
+    ]
+   },
+   {
+    "n": "샤피",
+    "a": [
+     "Sharpie*"
+    ]
+   },
+   {
+    "n": "파카",
+    "a": [
+     "Parker*",
+     "파카*"
+    ]
+   },
+   {
+    "n": "워터맨",
+    "a": [
+     "Waterman*",
+     "워터맨*"
+    ]
+   },
+   {
+    "n": "컨티고",
+    "a": [
+     "Contigo*",
+     "콘티고"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "helen",
+  "name": "헬렌오브트로이",
+  "what": "텀블러, 배낭, 주방",
+  "src": [
+   "https://www.helenoftroy.com/our-brands/"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "옥소",
+    "a": [
+     "OXO*",
+     "옥소*"
+    ]
+   },
+   {
+    "n": "하이드로플라스크",
+    "a": [
+     "하이드로 플라스크*",
+     "Hydro Flask*"
+    ]
+   },
+   {
+    "n": "오스프리",
+    "a": [
+     "Osprey*",
+     "오스프리*"
+    ]
+   },
+   {
+    "n": "드라이바",
+    "a": [
+     "Drybar*"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "fiskars",
+  "name": "피스카스그룹",
+  "what": "그릇, 주방, 정원",
+  "src": [
+   "https://www.fiskarsgroup.com/brands/"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "피스카스",
+    "a": [
+     "Fiskars*"
+    ]
+   },
+   {
+    "n": "이딸라",
+    "a": [
+     "iittala*",
+     "이딸라*"
+    ]
+   },
+   {
+    "n": "로얄코펜하겐",
+    "a": [
+     "로얄 코펜하겐*",
+     "Royal Copenhagen*"
+    ]
+   },
+   {
+    "n": "웨지우드",
+    "a": [
+     "Wedgwood*",
+     "웨지우드*"
+    ]
+   },
+   {
+    "n": "워터포드",
+    "a": [
+     "Waterford*"
+    ]
+   },
+   {
+    "n": "아라비아핀란드",
+    "a": [
+     "Arabia*"
+    ]
+   },
+   {
+    "n": "로얄덜튼",
+    "a": [
+     "Royal Doulton*"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "zwilling",
+  "name": "즈윌링 그룹",
+  "what": "칼, 냄비",
+  "src": [
+   "https://en.wikipedia.org/wiki/Zwilling_J._A._Henckels"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "즈윌링",
+    "a": [
+     "쯔빌링",
+     "ZWILLING*",
+     "Zwilling J.A. Henckels",
+     "즈윌링*"
+    ]
+   },
+   {
+    "n": "헹켈",
+    "a": [
+     "헨켈스",
+     "Henckels*",
+     "헹켈*"
+    ]
+   },
+   {
+    "n": "스타우브",
+    "a": [
+     "STAUB*",
+     "스타우브*"
+    ]
+   },
+   {
+    "n": "발라리니",
+    "a": [
+     "Ballarini*"
+    ]
+   },
+   {
+    "n": "미야비",
+    "a": [
+     "Miyabi*"
+    ]
+   },
+   {
+    "n": "드마이어",
+    "a": [
+     "Demeyere*",
+     "데메이어"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "portmeirion",
+  "name": "포트메리온 그룹",
+  "what": "그릇",
+  "src": [
+   "https://www.portmeiriongroup.com/our-brands"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "포트메리온",
+    "a": [
+     "Portmeirion*"
+    ]
+   },
+   {
+    "n": "스포드",
+    "a": [
+     "Spode*"
+    ]
+   },
+   {
+    "n": "로얄우스터",
+    "a": [
+     "Royal Worcester*"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "lixil",
+  "name": "릭실",
+  "what": "욕실",
+  "src": [
+   "https://www.lixil.com/en/about/brands.html"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "그로에",
+    "a": [
+     "GROHE*",
+     "그로에*"
+    ]
+   },
+   {
+    "n": "아메리칸 스탠다드",
+    "a": [
+     "아메리칸스탠다드",
+     "American Standard*"
+    ]
+   },
+   {
+    "n": "이낙스",
+    "a": [
+     "INAX*"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "hdgreen",
+  "name": "현대백화점그룹",
+  "what": "가구, 패션",
+  "src": [
+   "https://www.thehandsome.com/",
+   "https://ko.wikipedia.org/wiki/지누스"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "현대리바트",
+    "a": [
+     "리바트",
+     "현대 리바트*"
+    ]
+   },
+   {
+    "n": "지누스",
+    "a": [
+     "ZINUS*",
+     "지누스*"
+    ]
+   },
+   {
+    "n": "타임",
+    "a": [
+     "TIME"
+    ]
+   },
+   {
+    "n": "시스템",
+    "a": [
+     "SYSTEM"
+    ]
+   },
+   {
+    "n": "마인",
+    "a": [
+     "MINE"
+    ]
+   },
+   {
+    "n": "현대홈쇼핑",
+    "a": []
+   },
+   {
+    "n": "현대백화점",
+    "a": []
+   }
+  ]
+ },
+ {
+  "id": "anker",
+  "name": "앤커 이노베이션스",
+  "what": "충전기, 오디오",
+  "src": [
+   "https://en.wikipedia.org/wiki/Anker_Innovations"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "앤커",
+    "a": [
+     "Anker*",
+     "앤커*"
+    ]
+   },
+   {
+    "n": "사운드코어",
+    "a": [
+     "Soundcore*",
+     "사운드코어*"
+    ]
+   },
+   {
+    "n": "유피",
+    "a": [
+     "eufy*",
+     "유피*"
+    ]
+   },
+   {
+    "n": "네뷸라",
+    "a": [
+     "Nebula*"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "xiaomi",
+  "name": "샤오미",
+  "what": "전자기기",
+  "src": [
+   "https://en.wikipedia.org/wiki/Xiaomi"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "샤오미",
+    "a": [
+     "Xiaomi*",
+     "샤오미*"
+    ]
+   },
+   {
+    "n": "레드미",
+    "a": [
+     "Redmi*",
+     "레드미*"
+    ]
+   },
+   {
+    "n": "포코",
+    "a": [
+     "POCO*",
+     "포코*"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "apple",
+  "name": "애플",
+  "what": "전자기기",
+  "src": [
+   "https://en.wikipedia.org/wiki/Beats_Electronics"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "애플",
+    "a": [
+     "Apple*",
+     "애플*",
+     "아이폰*",
+     "iPhone*",
+     "에어팟*",
+     "AirPods*",
+     "아이패드*",
+     "iPad*",
+     "맥북*",
+     "MacBook*",
+     "애플워치*"
+    ]
+   },
+   {
+    "n": "비츠",
+    "a": [
+     "Beats*"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "google",
+  "name": "구글",
+  "what": "검색, 기기",
+  "src": [
+   "https://en.wikipedia.org/wiki/Fitbit",
+   "https://en.wikipedia.org/wiki/Google_Nest"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "구글",
+    "a": [
+     "Google*",
+     "구글*",
+     "Pixel*",
+     "Nest*"
+    ]
+   },
+   {
+    "n": "핏빗",
+    "a": [
+     "Fitbit*"
+    ]
+   },
+   {
+    "n": "유튜브",
+    "a": [
+     "YouTube*",
+     "유튜브*"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "logitech",
+  "name": "로지텍",
+  "what": "컴퓨터 주변기기",
+  "src": [
+   "https://en.wikipedia.org/wiki/Logitech"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "로지텍",
+    "a": [
+     "Logitech*",
+     "로지텍*"
+    ]
+   },
+   {
+    "n": "얼티밋이어스",
+    "a": [
+     "Ultimate Ears*",
+     "얼티밋 이어스*"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "corsair",
+  "name": "커세어",
+  "what": "컴퓨터 주변기기",
+  "src": [
+   "https://en.wikipedia.org/wiki/Corsair_Gaming"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "커세어",
+    "a": [
+     "Corsair*",
+     "커세어*"
+    ]
+   },
+   {
+    "n": "엘가토",
+    "a": [
+     "Elgato*",
+     "엘가토*"
+    ]
+   },
+   {
+    "n": "파나텍",
+    "a": [
+     "Fanatec*"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "hpinc",
+  "name": "HP",
+  "what": "컴퓨터",
+  "src": [
+   "https://en.wikipedia.org/wiki/HP_Inc."
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "HP",
+    "a": [
+     "HP*"
+    ]
+   },
+   {
+    "n": "하이퍼엑스",
+    "a": [
+     "HyperX*",
+     "하이퍼엑스*"
+    ]
+   },
+   {
+    "n": "폴리",
+    "a": [
+     "Poly*"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "dell",
+  "name": "델",
+  "what": "컴퓨터",
+  "src": [
+   "https://en.wikipedia.org/wiki/Dell"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "델",
+    "a": [
+     "Dell*",
+     "델*"
+    ]
+   },
+   {
+    "n": "에일리언웨어",
+    "a": [
+     "Alienware*",
+     "에일리언웨어*"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "lenovo",
+  "name": "레노버",
+  "what": "컴퓨터, 전화",
+  "src": [
+   "https://en.wikipedia.org/wiki/Lenovo"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "레노버",
+    "a": [
+     "Lenovo*",
+     "레노버*"
+    ]
+   },
+   {
+    "n": "모토로라",
+    "a": [
+     "Motorola*",
+     "모토로라*"
+    ]
+   },
+   {
+    "n": "씽크패드",
+    "a": [
+     "ThinkPad*"
+    ]
+   },
+   {
+    "n": "리전",
+    "a": [
+     "Legion*"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "sony",
+  "name": "소니",
+  "what": "전자기기",
+  "src": [
+   "https://en.wikipedia.org/wiki/Sony"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "소니",
+    "a": [
+     "Sony*",
+     "소니*"
+    ]
+   },
+   {
+    "n": "플레이스테이션",
+    "a": [
+     "PlayStation*",
+     "플레이스테이션*"
+    ]
+   },
+   {
+    "n": "인존",
+    "a": [
+     "INZONE*"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "panasonic",
+  "name": "파나소닉",
+  "what": "가전, 카메라",
+  "src": [
+   "https://en.wikipedia.org/wiki/Panasonic"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "파나소닉",
+    "a": [
+     "Panasonic*",
+     "파나소닉*"
+    ]
+   },
+   {
+    "n": "테크닉스",
+    "a": [
+     "Technics*",
+     "테크닉스*"
+    ]
+   },
+   {
+    "n": "루믹스",
+    "a": [
+     "LUMIX*",
+     "루믹스*"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "fuji",
+  "name": "후지필름",
+  "what": "카메라",
+  "src": [
+   "https://en.wikipedia.org/wiki/Fujifilm"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "후지필름",
+    "a": [
+     "Fujifilm*",
+     "후지필름*"
+    ]
+   },
+   {
+    "n": "인스탁스",
+    "a": [
+     "instax*",
+     "인스탁스*"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "henkel",
+  "name": "헨켈",
+  "what": "세제",
+  "src": [
+   "https://en.wikipedia.org/wiki/Henkel"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "퍼실",
+    "a": [
+     "Persil*",
+     "퍼실*"
+    ]
+   },
+   {
+    "n": "프릴",
+    "a": [
+     "Pril*"
+    ]
+   },
+   {
+    "n": "슈바르츠코프",
+    "a": [
+     "Schwarzkopf*",
+     "슈바르츠코프*"
+    ]
+   },
+   {
+    "n": "록타이트",
+    "a": [
+     "Loctite*"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "reckitt",
+  "name": "레킷",
+  "what": "생활용품",
+  "src": [
+   "https://www.reckitt.com/our-brands/"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "데톨",
+    "a": [
+     "Dettol*",
+     "데톨*"
+    ]
+   },
+   {
+    "n": "피니시",
+    "a": [
+     "Finish*",
+     "피니시*"
+    ]
+   },
+   {
+    "n": "스트렙실",
+    "a": [
+     "Strepsils*"
+    ]
+   },
+   {
+    "n": "개비스콘",
+    "a": [
+     "Gaviscon*"
+    ]
+   },
+   {
+    "n": "듀렉스",
+    "a": [
+     "Durex*",
+     "듀렉스*"
+    ]
+   },
+   {
+    "n": "비트 제모",
+    "a": [
+     "Veet*",
+     "Veet"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "scj",
+  "name": "SC존슨",
+  "what": "생활용품",
+  "src": [
+   "https://en.wikipedia.org/wiki/S._C._Johnson_&_Son",
+   "https://en.wikipedia.org/wiki/Ecover"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "지퍼락",
+    "a": [
+     "Ziploc*",
+     "지퍼락*"
+    ]
+   },
+   {
+    "n": "글레이드",
+    "a": [
+     "Glade*",
+     "글레이드*"
+    ]
+   },
+   {
+    "n": "메소드",
+    "a": [
+     "method*",
+     "메소드*"
+    ]
+   },
+   {
+    "n": "윈덱스",
+    "a": [
+     "Windex*"
+    ]
+   },
+   {
+    "n": "에코버",
+    "a": [
+     "Ecover*",
+     "에코버*"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "mmm",
+  "name": "3M",
+  "what": "생활용품",
+  "src": [
+   "https://en.wikipedia.org/wiki/3M",
+   "https://en.wikipedia.org/wiki/Scotch-Brite"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "3M",
+    "a": [
+     "3M*"
+    ]
+   },
+   {
+    "n": "스카치브라이트",
+    "a": [
+     "스카치 브라이트*",
+     "Scotch-Brite*"
+    ]
+   },
+   {
+    "n": "포스트잇",
+    "a": [
+     "Post-it*"
+    ]
+   },
+   {
+    "n": "코맨드",
+    "a": [
+     "Command*"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "fastretail",
+  "name": "패스트리테일링",
+  "what": "옷",
+  "src": [
+   "https://www.fastretailing.com/eng/group/"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "유니클로",
+    "a": [
+     "UNIQLO",
+     "유니클로*"
+    ]
+   },
+   {
+    "n": "GU",
+    "a": [
+     "지유"
+    ]
+   },
+   {
+    "n": "띠어리",
+    "a": [
+     "Theory"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "inditex",
+  "name": "인디텍스",
+  "what": "옷",
+  "src": [
+   "https://www.inditex.com/itxcomweb/en/en/group/brands"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "자라",
+    "a": [
+     "ZARA",
+     "ZARA*"
+    ]
+   },
+   {
+    "n": "마시모두띠",
+    "a": [
+     "마시모 두띠",
+     "Massimo Dutti"
+    ]
+   },
+   {
+    "n": "풀앤베어",
+    "a": [
+     "Pull&Bear"
+    ]
+   },
+   {
+    "n": "버쉬카",
+    "a": [
+     "Bershka"
+    ]
+   },
+   {
+    "n": "자라홈",
+    "a": [
+     "ZARA HOME"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "hm",
+  "name": "H&M 그룹",
+  "what": "옷",
+  "src": [
+   "https://hmgroup.com/brands/"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "H&M",
+    "a": [
+     "에이치앤엠"
+    ]
+   },
+   {
+    "n": "COS",
+    "a": [
+     "코스"
+    ]
+   },
+   {
+    "n": "아르켓",
+    "a": [
+     "ARKET"
+    ]
+   },
+   {
+    "n": "앤아더스토리즈",
+    "a": [
+     "& Other Stories",
+     "앤 아더 스토리즈"
+    ]
+   },
+   {
+    "n": "위크데이",
+    "a": [
+     "Weekday"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "eland",
+  "name": "이랜드",
+  "what": "옷, 주얼리, 외식",
+  "src": [
+   "https://ko.wikipedia.org/wiki/이랜드그룹"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "스파오",
+    "a": [
+     "SPAO"
+    ]
+   },
+   {
+    "n": "미쏘",
+    "a": [
+     "MIXXO"
+    ]
+   },
+   {
+    "n": "후아유",
+    "a": [
+     "WHO.A.U"
+    ]
+   },
+   {
+    "n": "로엠",
+    "a": [
+     "ROEM"
+    ]
+   },
+   {
+    "n": "로이드",
+    "a": [
+     "Lloyd",
+     "LLOYD"
+    ]
+   },
+   {
+    "n": "오에스티",
+    "a": [
+     "OST"
+    ]
+   },
+   {
+    "n": "클루",
+    "a": [
+     "CLUE"
+    ]
+   },
+   {
+    "n": "라템",
+    "a": [
+     "LATEM"
+    ]
+   },
+   {
+    "n": "슈펜",
+    "a": [
+     "SHOOPEN"
+    ]
+   },
+   {
+    "n": "애슐리",
+    "a": [
+     "애슐리퀸즈",
+     "애슐리 퀸즈"
+    ]
+   },
+   {
+    "n": "자연별곡",
+    "a": []
+   },
+   {
+    "n": "뉴코아아울렛",
+    "a": []
+   },
+   {
+    "n": "폴더",
+    "a": [
+     "FOLDER"
+    ]
+   },
+   {
+    "n": "에블린",
+    "a": [
+     "EBLIN"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "shinsung",
+  "name": "신성통상",
+  "what": "옷",
+  "src": [
+   "https://ko.wikipedia.org/wiki/신성통상"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "탑텐",
+    "a": [
+     "TOPTEN10",
+     "탑텐10",
+     "TOPTEN"
+    ]
+   },
+   {
+    "n": "지오지아",
+    "a": [
+     "ZIOZIA"
+    ]
+   },
+   {
+    "n": "앤드지",
+    "a": [
+     "ANDZ"
+    ]
+   },
+   {
+    "n": "올젠",
+    "a": [
+     "OLZEN"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ssfashion",
+  "name": "삼성물산 패션부문",
+  "what": "옷",
+  "src": [
+   "https://www.ssfshop.com/"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "에잇세컨즈",
+    "a": [
+     "8SECONDS",
+     "8 seconds"
+    ]
+   },
+   {
+    "n": "빈폴",
+    "a": [
+     "BEANPOLE",
+     "빈폴*"
+    ]
+   },
+   {
+    "n": "갤럭시 신사복",
+    "a": [
+     "GALAXY LIFESTYLE",
+     "갤럭시 라이프스타일"
+    ]
+   },
+   {
+    "n": "로가디스",
+    "a": [
+     "ROGATIS"
+    ]
+   },
+   {
+    "n": "구호",
+    "a": [
+     "KUHO"
+    ]
+   },
+   {
+    "n": "준지",
+    "a": [
+     "JUUN.J"
+    ]
+   },
+   {
+    "n": "비이커",
+    "a": [
+     "BEAKER"
+    ]
+   },
+   {
+    "n": "르베이지",
+    "a": [
+     "LEBEIGE"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "lf",
+  "name": "LF",
+  "what": "옷",
+  "src": [
+   "https://ko.wikipedia.org/wiki/LF_(기업)"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "헤지스",
+    "a": [
+     "HAZZYS",
+     "헤지스*"
+    ]
+   },
+   {
+    "n": "닥스",
+    "a": [
+     "DAKS",
+     "닥스*"
+    ]
+   },
+   {
+    "n": "마에스트로",
+    "a": [
+     "MAESTRO"
+    ]
+   },
+   {
+    "n": "알레그리",
+    "a": [
+     "allegri"
+    ]
+   },
+   {
+    "n": "질스튜어트뉴욕",
+    "a": [
+     "질스튜어트",
+     "JILL STUART"
+    ]
+   },
+   {
+    "n": "바네사브루노",
+    "a": [
+     "Vanessa Bruno"
+    ]
+   },
+   {
+    "n": "아떼",
+    "a": []
+   },
+   {
+    "n": "던스트",
+    "a": [
+     "Dunst"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "kolon",
+  "name": "코오롱FnC",
+  "what": "옷",
+  "src": [
+   "https://www.kolonmall.com/"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "코오롱스포츠",
+    "a": [
+     "KOLON SPORT",
+     "코오롱스포츠*"
+    ]
+   },
+   {
+    "n": "캠브리지멤버스",
+    "a": [
+     "캠브리지 멤버스"
+    ]
+   },
+   {
+    "n": "시리즈",
+    "a": [
+     "series"
+    ]
+   },
+   {
+    "n": "커스텀멜로우",
+    "a": []
+   },
+   {
+    "n": "럭키슈에뜨",
+    "a": []
+   },
+   {
+    "n": "슈콤마보니",
+    "a": [
+     "SUECOMMA BONNIE"
+    ]
+   },
+   {
+    "n": "쿠론",
+    "a": [
+     "COURONNE"
+    ]
+   },
+   {
+    "n": "골든베어",
+    "a": [
+     "Golden Bear"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "sisun",
+  "name": "시선인터내셔널",
+  "what": "옷",
+  "src": [
+   "https://www.sisun.com/"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "미샤 여성복",
+    "a": [
+     "MICHAA"
+    ]
+   },
+   {
+    "n": "잇미샤",
+    "a": [
+     "it MICHAA",
+     "잇 미샤"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "bava",
+  "name": "바바패션",
+  "what": "옷",
+  "src": [
+   "https://www.babafashion.co.kr/"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "지고트",
+    "a": [
+     "JIGOTT"
+    ]
+   },
+   {
+    "n": "아이잗바바",
+    "a": [
+     "IZZAT BABA"
+    ]
+   },
+   {
+    "n": "더아이잗",
+    "a": [
+     "더 아이잗",
+     "THE IZZAT"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "daehyun",
+  "name": "대현",
+  "what": "옷",
+  "src": [
+   "https://daehyuninside.com/",
+   "https://ko.wikipedia.org/wiki/대현_(기업)"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "모조에스핀",
+    "a": [
+     "MOJO.S.PHINE"
+    ]
+   },
+   {
+    "n": "듀엘",
+    "a": [
+     "DEWL"
+    ]
+   },
+   {
+    "n": "주크",
+    "a": [
+     "ZOOC"
+    ]
+   },
+   {
+    "n": "씨씨콜렉트",
+    "a": [
+     "CC collect"
+    ]
+   },
+   {
+    "n": "블루페페",
+    "a": [
+     "BLUPEPE"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "indongfn",
+  "name": "인동에프엔",
+  "what": "옷",
+  "src": [
+   "https://www.indongfn.com/"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "쉬즈미스",
+    "a": [
+     "SHESMISS"
+    ]
+   },
+   {
+    "n": "리스트",
+    "a": [
+     "LIST"
+    ]
+   },
+   {
+    "n": "시스티나",
+    "a": [
+     "SISTINA"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "crisfc",
+  "name": "크리스에프앤씨",
+  "what": "골프옷",
+  "src": [
+   "http://www.creas.co.kr/"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "파리게이츠",
+    "a": [
+     "PEARLY GATES"
+    ]
+   },
+   {
+    "n": "마스터바니",
+    "a": [
+     "마스터바니 에디션",
+     "MASTER BUNNY EDITION"
+    ]
+   },
+   {
+    "n": "세인트앤드류스",
+    "a": [
+     "ST ANDREWS"
+    ]
+   },
+   {
+    "n": "팬텀",
+    "a": [
+     "FANTOM"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "k2group",
+  "name": "K2그룹",
+  "what": "아웃도어",
+  "src": [
+   "https://www.k2group.co.kr/"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "K2",
+    "a": [
+     "케이투",
+     "K2*"
+    ]
+   },
+   {
+    "n": "아이더",
+    "a": [
+     "EIDER",
+     "아이더*"
+    ]
+   },
+   {
+    "n": "다이나핏",
+    "a": [
+     "DYNAFIT",
+     "다이나핏*"
+    ]
+   },
+   {
+    "n": "노르디스크",
+    "a": [
+     "NORDISK",
+     "노르디스크*"
+    ]
+   },
+   {
+    "n": "와이드앵글",
+    "a": [
+     "WIDE ANGLE",
+     "와이드앵글*"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "youngone",
+  "name": "블랙야크",
+  "what": "아웃도어",
+  "src": [
+   "https://www.blackyak.com/"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "블랙야크",
+    "a": [
+     "BLACKYAK",
+     "블랙야크*"
+    ]
+   },
+   {
+    "n": "나우",
+    "a": [
+     "NAU"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "descente",
+  "name": "데상트코리아",
+  "what": "스포츠 옷",
+  "src": [
+   "https://www.descentekorea.co.kr/"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "데상트",
+    "a": [
+     "DESCENTE",
+     "데상트*",
+     "DESCENTE*"
+    ]
+   },
+   {
+    "n": "르꼬끄 스포르티브",
+    "a": [
+     "르꼬끄",
+     "le coq sportif",
+     "르꼬끄*"
+    ]
+   },
+   {
+    "n": "먼싱웨어",
+    "a": [
+     "MUNSINGWEAR"
+    ]
+   },
+   {
+    "n": "엄브로",
+    "a": [
+     "UMBRO",
+     "엄브로*"
+    ]
+   },
+   {
+    "n": "데상트골프",
+    "a": [
+     "데상트 골프*"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "thenature",
+  "name": "더네이쳐홀딩스",
+  "what": "옷",
+  "src": [
+   "https://ko.wikipedia.org/wiki/더네이쳐홀딩스"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "내셔널지오그래픽",
+    "a": [
+     "내셔널지오그래픽 어패럴",
+     "NATIONAL GEOGRAPHIC",
+     "내셔널지오그래픽*"
+    ]
+   },
+   {
+    "n": "마크곤잘레스",
+    "a": [
+     "마크 곤잘레스",
+     "Mark Gonzales"
+    ]
+   },
+   {
+    "n": "브롬톤 런던",
+    "a": [
+     "BROMPTON LONDON"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "bcave",
+  "name": "비케이브",
+  "what": "옷",
+  "src": [
+   "https://www.bcave.co.kr/"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "커버낫",
+    "a": [
+     "COVERNAT",
+     "커버낫*"
+    ]
+   },
+   {
+    "n": "리",
+    "a": [
+     "Lee",
+     "Lee*"
+    ]
+   },
+   {
+    "n": "와키윌리",
+    "a": [
+     "WACKY WILLY"
+    ]
+   },
+   {
+    "n": "토니호크",
+    "a": [
+     "TONY HAWK"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "asics",
+  "name": "아식스",
+  "what": "신발",
+  "src": [
+   "https://en.wikipedia.org/wiki/Asics"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "아식스",
+    "a": [
+     "ASICS*",
+     "아식스*"
+    ]
+   },
+   {
+    "n": "오니츠카타이거",
+    "a": [
+     "오니츠카 타이거",
+     "Onitsuka Tiger*"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "wolverine",
+  "name": "울버린월드와이드",
+  "what": "신발",
+  "src": [
+   "https://www.wolverineworldwide.com/our-brands/"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "머렐",
+    "a": [
+     "Merrell*",
+     "머렐*"
+    ]
+   },
+   {
+    "n": "써코니",
+    "a": [
+     "Saucony*",
+     "써코니*"
+    ]
+   },
+   {
+    "n": "스웨티베티",
+    "a": [
+     "Sweaty Betty"
+    ]
+   },
+   {
+    "n": "울버린 부츠",
+    "a": [
+     "Wolverine Boots"
+    ]
+   },
+   {
+    "n": "캣 풋웨어",
+    "a": [
+     "CAT FOOTWEAR"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "crocs",
+  "name": "크록스",
+  "what": "신발",
+  "src": [
+   "https://en.wikipedia.org/wiki/Crocs"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "크록스",
+    "a": [
+     "Crocs*",
+     "크록스*"
+    ]
+   },
+   {
+    "n": "헤이듀드",
+    "a": [
+     "HEYDUDE*"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "columbia",
+  "name": "컬럼비아 스포츠웨어",
+  "what": "아웃도어",
+  "src": [
+   "https://en.wikipedia.org/wiki/Columbia_Sportswear"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "컬럼비아",
+    "a": [
+     "Columbia*",
+     "컬럼비아*"
+    ]
+   },
+   {
+    "n": "마운틴하드웨어",
+    "a": [
+     "마운틴 하드웨어",
+     "Mountain Hardwear"
+    ]
+   },
+   {
+    "n": "소렐",
+    "a": [
+     "SOREL*",
+     "소렐*"
+    ]
+   },
+   {
+    "n": "프라나",
+    "a": [
+     "prAna"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "pvh",
+  "name": "PVH",
+  "what": "옷",
+  "src": [
+   "https://www.pvh.com/brands"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "캘빈클라인",
+    "a": [
+     "캘빈 클라인",
+     "Calvin Klein*",
+     "CK",
+     "캘빈클라인*"
+    ]
+   },
+   {
+    "n": "타미힐피거",
+    "a": [
+     "타미 힐피거",
+     "Tommy Hilfiger*",
+     "타미힐피거*"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "moncler",
+  "name": "몽클레르 그룹",
+  "what": "옷",
+  "src": [
+   "https://en.wikipedia.org/wiki/Moncler"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "몽클레르",
+    "a": [
+     "몽클레어",
+     "Moncler*"
+    ]
+   },
+   {
+    "n": "스톤아일랜드",
+    "a": [
+     "스톤 아일랜드",
+     "Stone Island*"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "otb",
+  "name": "OTB 그룹",
+  "what": "옷",
+  "src": [
+   "https://en.wikipedia.org/wiki/OTB_Group"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "메종마르지엘라",
+    "a": [
+     "메종 마르지엘라",
+     "Maison Margiela*"
+    ]
+   },
+   {
+    "n": "질샌더",
+    "a": [
+     "질 샌더",
+     "Jil Sander"
+    ]
+   },
+   {
+    "n": "마르니",
+    "a": [
+     "Marni"
+    ]
+   },
+   {
+    "n": "디젤",
+    "a": [
+     "Diesel"
+    ]
+   },
+   {
+    "n": "빅터앤롤프",
+    "a": [
+     "빅터 앤 롤프",
+     "Viktor&Rolf"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "smcp",
+  "name": "SMCP",
+  "what": "옷",
+  "src": [
+   "https://www.smcp.com/en/brands/"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "산드로",
+    "a": [
+     "Sandro"
+    ]
+   },
+   {
+    "n": "마쥬",
+    "a": [
+     "Maje"
+    ]
+   },
+   {
+    "n": "끌로디피에로",
+    "a": [
+     "끌로디 피에로",
+     "Claudie Pierlot"
+    ]
+   },
+   {
+    "n": "퓨잡",
+    "a": [
+     "Fursac"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "capri",
+  "name": "카프리홀딩스",
+  "what": "가방",
+  "src": [
+   "https://www.capriholdings.com/"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "마이클코어스",
+    "a": [
+     "마이클 코어스",
+     "Michael Kors*",
+     "마이클코어스*"
+    ]
+   },
+   {
+    "n": "지미추",
+    "a": [
+     "지미 추",
+     "Jimmy Choo*"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "rolex",
+  "name": "롤렉스",
+  "what": "시계",
+  "src": [
+   "https://en.wikipedia.org/wiki/Rolex"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "롤렉스",
+    "a": [
+     "Rolex*"
+    ]
+   },
+   {
+    "n": "튜더",
+    "a": [
+     "Tudor*",
+     "튜더*"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "citizen",
+  "name": "시티즌",
+  "what": "시계",
+  "src": [
+   "https://en.wikipedia.org/wiki/Citizen_Watch"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "시티즌",
+    "a": [
+     "Citizen*",
+     "시티즌*"
+    ]
+   },
+   {
+    "n": "부로바",
+    "a": [
+     "불로바",
+     "Bulova*"
+    ]
+   },
+   {
+    "n": "프레드릭콘스탄트",
+    "a": [
+     "프레드릭 콘스탄트",
+     "Frederique Constant*"
+    ]
+   },
+   {
+    "n": "알피나",
+    "a": [
+     "Alpina"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "seiko",
+  "name": "세이코그룹",
+  "what": "시계",
+  "src": [
+   "https://en.wikipedia.org/wiki/Seiko"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "세이코",
+    "a": [
+     "Seiko*",
+     "세이코*"
+    ]
+   },
+   {
+    "n": "그랜드세이코",
+    "a": [
+     "그랜드 세이코",
+     "Grand Seiko*"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "casio",
+  "name": "카시오",
+  "what": "시계, 악기",
+  "src": [
+   "https://en.wikipedia.org/wiki/Casio"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "카시오",
+    "a": [
+     "CASIO*",
+     "카시오*"
+    ]
+   },
+   {
+    "n": "지샥",
+    "a": [
+     "G-SHOCK",
+     "지샥*",
+     "G-SHOCK*",
+     "카시오 지샥*"
+    ]
+   },
+   {
+    "n": "베이비지",
+    "a": [
+     "Baby-G"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "fossil",
+  "name": "파슬그룹",
+  "what": "시계",
+  "src": [
+   "https://en.wikipedia.org/wiki/Fossil_Group"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "파슬",
+    "a": [
+     "Fossil*"
+    ]
+   },
+   {
+    "n": "스카겐",
+    "a": [
+     "Skagen*"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "safilo",
+  "name": "사필로",
+  "what": "안경",
+  "src": [
+   "https://en.wikipedia.org/wiki/Safilo"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "카레라",
+    "a": [
+     "Carrera"
+    ]
+   },
+   {
+    "n": "폴라로이드 아이웨어",
+    "a": [
+     "Polaroid"
+    ]
+   },
+   {
+    "n": "스미스",
+    "a": [
+     "Smith*"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "geely",
+  "name": "지리홀딩그룹",
+  "what": "자동차",
+  "src": [
+   "https://en.wikipedia.org/wiki/Geely_Holding"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "볼보",
+    "a": [
+     "볼보자동차",
+     "Volvo*",
+     "볼보*"
+    ]
+   },
+   {
+    "n": "폴스타",
+    "a": [
+     "Polestar*",
+     "폴스타*"
+    ]
+   },
+   {
+    "n": "지커",
+    "a": [
+     "ZEEKR*",
+     "지커*"
+    ]
+   },
+   {
+    "n": "로터스 자동차",
+    "a": [
+     "Lotus Cars"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "toyota",
+  "name": "토요타그룹",
+  "what": "자동차",
+  "src": [
+   "https://en.wikipedia.org/wiki/Toyota"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "토요타",
+    "a": [
+     "Toyota*",
+     "도요타",
+     "토요타*"
+    ]
+   },
+   {
+    "n": "렉서스",
+    "a": [
+     "Lexus*",
+     "렉서스*"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "stellantis",
+  "name": "스텔란티스",
+  "what": "자동차",
+  "src": [
+   "https://en.wikipedia.org/wiki/Stellantis"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "지프",
+    "a": [
+     "Jeep*",
+     "지프*"
+    ]
+   },
+   {
+    "n": "푸조",
+    "a": [
+     "Peugeot*",
+     "푸조*"
+    ]
+   },
+   {
+    "n": "시트로엥",
+    "a": [
+     "Citroën*"
+    ]
+   },
+   {
+    "n": "피아트",
+    "a": [
+     "FIAT*"
+    ]
+   },
+   {
+    "n": "마세라티",
+    "a": [
+     "Maserati*",
+     "마세라티*"
+    ]
+   },
+   {
+    "n": "알파로메오",
+    "a": [
+     "Alfa Romeo*"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "gm",
+  "name": "GM",
+  "what": "자동차",
+  "src": [
+   "https://en.wikipedia.org/wiki/General_Motors"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "쉐보레",
+    "a": [
+     "Chevrolet*",
+     "쉐보레*"
+    ]
+   },
+   {
+    "n": "캐딜락",
+    "a": [
+     "Cadillac*",
+     "캐딜락*"
+    ]
+   },
+   {
+    "n": "GMC",
+    "a": [
+     "GMC*"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "jlr",
+  "name": "타타자동차",
+  "what": "자동차",
+  "src": [
+   "https://en.wikipedia.org/wiki/Tata_Motors"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "랜드로버",
+    "a": [
+     "Land Rover*",
+     "랜드로버*",
+     "레인지로버*"
+    ]
+   },
+   {
+    "n": "재규어",
+    "a": [
+     "Jaguar*",
+     "재규어*"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "benz",
+  "name": "메르세데스-벤츠 그룹",
+  "what": "자동차",
+  "src": [
+   "https://en.wikipedia.org/wiki/Mercedes-Benz_Group"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "메르세데스-벤츠",
+    "a": [
+     "벤츠",
+     "메르세데스 벤츠",
+     "Mercedes-Benz*",
+     "메르세데스-벤츠*",
+     "벤츠*"
+    ]
+   },
+   {
+    "n": "마이바흐",
+    "a": [
+     "메르세데스-마이바흐",
+     "Maybach"
+    ]
+   },
+   {
+    "n": "메르세데스-AMG",
+    "a": [
+     "AMG"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "michelin",
+  "name": "미쉐린",
+  "what": "타이어",
+  "src": [
+   "https://en.wikipedia.org/wiki/Michelin"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "미쉐린",
+    "a": [
+     "Michelin*",
+     "미쉐린*"
+    ]
+   },
+   {
+    "n": "BF굿리치",
+    "a": [
+     "BFGoodrich*"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "bridgestone",
+  "name": "브리지스톤",
+  "what": "타이어",
+  "src": [
+   "https://en.wikipedia.org/wiki/Bridgestone"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "브리지스톤",
+    "a": [
+     "Bridgestone*",
+     "브리지스톤*"
+    ]
+   },
+   {
+    "n": "파이어스톤",
+    "a": [
+     "Firestone*"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "hankook",
+  "name": "한국앤컴퍼니그룹",
+  "what": "타이어, 자동차 부품",
+  "src": [
+   "https://ko.wikipedia.org/wiki/한국타이어앤테크놀로지",
+   "https://ko.wikipedia.org/wiki/한국앤컴퍼니",
+   "https://en.wikipedia.org/wiki/Hankook_Tire"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "한국타이어",
+    "a": [
+     "한국타이어앤테크놀로지",
+     "Hankook*",
+     "한국타이어*",
+     "한국 벤투스*",
+     "한국 키너지*"
+    ]
+   },
+   {
+    "n": "라우펜",
+    "a": [
+     "Laufenn*",
+     "라우펜*"
+    ]
+   },
+   {
+    "n": "한국아트라스비엑스",
+    "a": [
+     "아트라스비엑스",
+     "아트라스BX",
+     "한국 배터리"
+    ]
+   },
+   {
+    "n": "한온시스템",
+    "a": []
+   }
+  ]
+ },
+ {
+  "id": "eastman",
+  "name": "이스트만",
+  "what": "썬팅 필름",
+  "src": [
+   "https://www.eastman.com/en/products/brands"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "루마",
+    "a": [
+     "LLumar*",
+     "루마*",
+     "루마썬팅"
+    ]
+   },
+   {
+    "n": "브이쿨",
+    "a": [
+     "V-KOOL*",
+     "브이쿨*",
+     "VKOOL"
+    ]
+   },
+   {
+    "n": "후퍼옵틱",
+    "a": [
+     "Huper Optik*",
+     "후퍼옵틱*"
+    ]
+   },
+   {
+    "n": "썬텍",
+    "a": [
+     "SunTek*",
+     "선텍"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "clarios",
+  "name": "클라리오스",
+  "what": "배터리",
+  "src": [
+   "https://www.clarios.com/brands"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "바르타",
+    "a": [
+     "VARTA*"
+    ]
+   },
+   {
+    "n": "옵티마 배터리",
+    "a": [
+     "Optima Batteries"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "callaway",
+  "name": "캘러웨이",
+  "what": "골프",
+  "src": [
+   "https://en.wikipedia.org/wiki/Callaway_Golf_Company"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "캘러웨이",
+    "a": [
+     "Callaway*",
+     "캘러웨이*"
+    ]
+   },
+   {
+    "n": "오디세이 퍼터",
+    "a": [
+     "Odyssey Golf",
+     "오디세이 골프"
+    ]
+   },
+   {
+    "n": "트래비스매튜",
+    "a": [
+     "TravisMathew"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "head",
+  "name": "헤드",
+  "what": "라켓, 스키",
+  "src": [
+   "https://en.wikipedia.org/wiki/Head_(company)"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "헤드",
+    "a": [
+     "HEAD*",
+     "Head*",
+     "헤드*"
+    ]
+   },
+   {
+    "n": "티롤리아",
+    "a": [
+     "Tyrolia*"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "giant",
+  "name": "자이언트그룹",
+  "what": "자전거",
+  "src": [
+   "https://www.giantgroup-cycling.com/en"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "자이언트",
+    "a": [
+     "Giant*",
+     "자이언트*"
+    ]
+   },
+   {
+    "n": "리브",
+    "a": [
+     "Liv*"
+    ]
+   },
+   {
+    "n": "카덱스",
+    "a": [
+     "CADEX*"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "mattel",
+  "name": "마텔",
+  "what": "장난감",
+  "src": [
+   "https://en.wikipedia.org/wiki/Mattel"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "바비",
+    "a": [
+     "Barbie*",
+     "바비*"
+    ]
+   },
+   {
+    "n": "핫휠",
+    "a": [
+     "Hot Wheels*",
+     "핫휠*"
+    ]
+   },
+   {
+    "n": "피셔프라이스",
+    "a": [
+     "Fisher-Price*",
+     "피셔프라이스*"
+    ]
+   },
+   {
+    "n": "메가블럭",
+    "a": [
+     "MEGA*"
+    ]
+   },
+   {
+    "n": "우노",
+    "a": [
+     "UNO"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "hasbro",
+  "name": "해즈브로",
+  "what": "장난감",
+  "src": [
+   "https://en.wikipedia.org/wiki/Hasbro"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "플레이도",
+    "a": [
+     "Play-Doh*",
+     "플레이도*"
+    ]
+   },
+   {
+    "n": "너프",
+    "a": [
+     "NERF*",
+     "너프*"
+    ]
+   },
+   {
+    "n": "트랜스포머",
+    "a": [
+     "Transformers*"
+    ]
+   },
+   {
+    "n": "모노폴리",
+    "a": [
+     "Monopoly*"
+    ]
+   },
+   {
+    "n": "젠가",
+    "a": [
+     "Jenga"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "spinmaster",
+  "name": "스핀마스터",
+  "what": "장난감",
+  "src": [
+   "https://www.spinmaster.com/en-US/brands"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "퍼피구조대",
+    "a": [
+     "PAW Patrol*"
+    ]
+   },
+   {
+    "n": "멜리사앤더그",
+    "a": [
+     "멜리사 앤 더그",
+     "Melissa & Doug*"
+    ]
+   },
+   {
+    "n": "키네틱샌드",
+    "a": [
+     "Kinetic Sand*"
+    ]
+   },
+   {
+    "n": "루빅스큐브",
+    "a": [
+     "Rubik's*"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "britax",
+  "name": "브라이택스",
+  "what": "유아용품",
+  "src": [
+   "https://en.wikipedia.org/wiki/Britax"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "브라이택스",
+    "a": [
+     "Britax*",
+     "브라이택스*"
+    ]
+   },
+   {
+    "n": "봅",
+    "a": [
+     "BOB Gear"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "gen",
+  "name": "젠디지털",
+  "what": "보안",
+  "src": [
+   "https://www.gendigital.com/us/en/"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "노턴",
+    "a": [
+     "Norton*",
+     "노턴 360",
+     "노턴*"
+    ]
+   },
+   {
+    "n": "어베스트",
+    "a": [
+     "Avast*",
+     "아바스트",
+     "어베스트*"
+    ]
+   },
+   {
+    "n": "아비라",
+    "a": [
+     "Avira*",
+     "아비라*"
+    ]
+   },
+   {
+    "n": "AVG",
+    "a": [
+     "AVG*"
+    ]
+   },
+   {
+    "n": "씨클리너",
+    "a": [
+     "CCleaner*"
+    ]
+   },
+   {
+    "n": "라이프락",
+    "a": [
+     "LifeLock"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "kape",
+  "name": "케이프테크놀로지스",
+  "what": "VPN",
+  "src": [
+   "https://en.wikipedia.org/wiki/Kape_Technologies"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "익스프레스VPN",
+    "a": [
+     "ExpressVPN*"
+    ]
+   },
+   {
+    "n": "사이버고스트",
+    "a": [
+     "CyberGhost*",
+     "사이버고스트 VPN"
+    ]
+   },
+   {
+    "n": "프라이빗 인터넷 액세스",
+    "a": [
+     "Private Internet Access*",
+     "PIA",
+     "PIA VPN"
+    ]
+   },
+   {
+    "n": "젠메이트",
+    "a": [
+     "ZenMate"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "nord",
+  "name": "노드시큐리티",
+  "what": "VPN",
+  "src": [
+   "https://nordsecurity.com/",
+   "https://en.wikipedia.org/wiki/Nord_Security"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "노드VPN",
+    "a": [
+     "NordVPN*"
+    ]
+   },
+   {
+    "n": "서프샤크",
+    "a": [
+     "Surfshark*",
+     "서프샤크 VPN"
+    ]
+   },
+   {
+    "n": "노드패스",
+    "a": [
+     "NordPass*"
+    ]
+   },
+   {
+    "n": "노드락커",
+    "a": [
+     "NordLocker"
+    ]
+   },
+   {
+    "n": "노드레이어",
+    "a": [
+     "NordLayer"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "adobe",
+  "name": "어도비",
+  "what": "그림, 영상",
+  "src": [
+   "https://en.wikipedia.org/wiki/Adobe_Inc."
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "어도비",
+    "a": [
+     "Adobe*",
+     "어도비*"
+    ]
+   },
+   {
+    "n": "포토샵",
+    "a": [
+     "Photoshop*",
+     "포토샵*"
+    ]
+   },
+   {
+    "n": "일러스트레이터",
+    "a": [
+     "Illustrator*"
+    ]
+   },
+   {
+    "n": "프리미어 프로",
+    "a": [
+     "프리미어프로",
+     "Premiere*"
+    ]
+   },
+   {
+    "n": "라이트룸",
+    "a": [
+     "Lightroom*",
+     "라이트룸*"
+    ]
+   },
+   {
+    "n": "파이어플라이",
+    "a": [
+     "Firefly"
+    ]
+   },
+   {
+    "n": "비핸스",
+    "a": [
+     "Behance"
+    ]
+   },
+   {
+    "n": "프레임아이오",
+    "a": [
+     "Frame.io"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "microsoft",
+  "name": "마이크로소프트",
+  "what": "업무, 게임",
+  "src": [
+   "https://en.wikipedia.org/wiki/List_of_Microsoft_software"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "마이크로소프트",
+    "a": [
+     "Microsoft*",
+     "마이크로소프트*",
+     "MS*"
+    ]
+   },
+   {
+    "n": "링크드인",
+    "a": [
+     "LinkedIn*"
+    ]
+   },
+   {
+    "n": "깃허브",
+    "a": [
+     "GitHub*"
+    ]
+   },
+   {
+    "n": "엑스박스",
+    "a": [
+     "Xbox*"
+    ]
+   },
+   {
+    "n": "마인크래프트",
+    "a": [
+     "Minecraft*"
+    ]
+   },
+   {
+    "n": "원노트",
+    "a": [
+     "OneNote"
+    ]
+   },
+   {
+    "n": "원드라이브",
+    "a": [
+     "OneDrive"
+    ]
+   },
+   {
+    "n": "팀즈",
+    "a": [
+     "Teams"
+    ]
+   },
+   {
+    "n": "아웃룩",
+    "a": [
+     "Outlook"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "salesforce",
+  "name": "세일즈포스",
+  "what": "업무",
+  "src": [
+   "https://en.wikipedia.org/wiki/Salesforce"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "세일즈포스",
+    "a": [
+     "Salesforce*"
+    ]
+   },
+   {
+    "n": "슬랙",
+    "a": [
+     "Slack*"
+    ]
+   },
+   {
+    "n": "태블로",
+    "a": [
+     "Tableau*"
+    ]
+   },
+   {
+    "n": "뮬소프트",
+    "a": [
+     "MuleSoft"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "atlassian",
+  "name": "아틀라시안",
+  "what": "업무",
+  "src": [
+   "https://en.wikipedia.org/wiki/Atlassian"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "지라",
+    "a": [
+     "Jira*"
+    ]
+   },
+   {
+    "n": "컨플루언스",
+    "a": [
+     "Confluence*"
+    ]
+   },
+   {
+    "n": "트렐로",
+    "a": [
+     "Trello*"
+    ]
+   },
+   {
+    "n": "로움",
+    "a": [
+     "Loom*"
+    ]
+   },
+   {
+    "n": "비트버킷",
+    "a": [
+     "Bitbucket"
+    ]
+   },
+   {
+    "n": "아크",
+    "a": [
+     "Arc",
+     "아크 브라우저"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "bending",
+  "name": "벤딩스푼스",
+  "what": "앱",
+  "src": [
+   "https://bendingspoons.com/"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "에버노트",
+    "a": [
+     "Evernote*"
+    ]
+   },
+   {
+    "n": "위트랜스퍼",
+    "a": [
+     "WeTransfer*"
+    ]
+   },
+   {
+    "n": "비메오",
+    "a": [
+     "Vimeo*"
+    ]
+   },
+   {
+    "n": "밋업",
+    "a": [
+     "Meetup"
+    ]
+   },
+   {
+    "n": "코무트",
+    "a": [
+     "Komoot*"
+    ]
+   },
+   {
+    "n": "리미니",
+    "a": [
+     "Remini*"
+    ]
+   },
+   {
+    "n": "스트림야드",
+    "a": [
+     "StreamYard"
+    ]
+   },
+   {
+    "n": "이벤트브라이트",
+    "a": [
+     "Eventbrite"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "bytedance",
+  "name": "바이트댄스",
+  "what": "영상, 업무",
+  "src": [
+   "https://en.wikipedia.org/wiki/ByteDance"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "틱톡",
+    "a": [
+     "TikTok*"
+    ]
+   },
+   {
+    "n": "캡컷",
+    "a": [
+     "CapCut*"
+    ]
+   },
+   {
+    "n": "레몬8",
+    "a": [
+     "Lemon8"
+    ]
+   },
+   {
+    "n": "라크",
+    "a": [
+     "Lark*"
+    ]
+   },
+   {
+    "n": "두바오",
+    "a": [
+     "Doubao"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "meta",
+  "name": "메타",
+  "what": "소셜",
+  "src": [
+   "https://en.wikipedia.org/wiki/Meta_Platforms"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "인스타그램",
+    "a": [
+     "Instagram*"
+    ]
+   },
+   {
+    "n": "페이스북",
+    "a": [
+     "Facebook*"
+    ]
+   },
+   {
+    "n": "스레드",
+    "a": [
+     "Threads"
+    ]
+   },
+   {
+    "n": "왓츠앱",
+    "a": [
+     "WhatsApp*"
+    ]
+   },
+   {
+    "n": "메타 퀘스트",
+    "a": [
+     "Meta Quest*",
+     "퀘스트*"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "canva",
+  "name": "캔바",
+  "what": "그림",
+  "src": [
+   "https://en.wikipedia.org/wiki/Canva"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "캔바",
+    "a": [
+     "Canva*"
+    ]
+   },
+   {
+    "n": "어피니티",
+    "a": [
+     "Affinity*"
+    ]
+   },
+   {
+    "n": "레오나르도AI",
+    "a": [
+     "Leonardo.Ai*"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "estsoft",
+  "name": "이스트소프트",
+  "what": "프로그램",
+  "src": [
+   "https://ko.wikipedia.org/wiki/이스트소프트"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "알약",
+    "a": [
+     "ALYac"
+    ]
+   },
+   {
+    "n": "알집",
+    "a": [
+     "ALZip"
+    ]
+   },
+   {
+    "n": "알캡처",
+    "a": []
+   },
+   {
+    "n": "알씨",
+    "a": []
+   },
+   {
+    "n": "이스트시큐리티",
+    "a": []
+   },
+   {
+    "n": "앨런",
+    "a": [
+     "Alan"
+    ]
+   },
+   {
+    "n": "줌닷컴",
+    "a": [
+     "zum"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "mediawill",
+  "name": "미디어윌",
+  "what": "생활정보, 채용, 부동산",
+  "src": [
+   "https://www.ddaily.co.kr/page/view/2026011215151574713"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "알바천국",
+    "a": []
+   },
+   {
+    "n": "벼룩시장",
+    "a": [
+     "벼룩시장 구인구직",
+     "벼룩시장부동산"
+    ]
+   },
+   {
+    "n": "다방",
+    "a": []
+   }
+  ]
+ },
+ {
+  "id": "remember",
+  "name": "리멤버앤컴퍼니",
+  "what": "채용",
+  "src": [
+   "https://wowtale.net/2022/07/28/44121/"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "리멤버",
+    "a": [
+     "Remember"
+    ]
+   },
+   {
+    "n": "자소설닷컴",
+    "a": []
+   },
+   {
+    "n": "슈퍼루키",
+    "a": [
+     "superookie"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "megastudy",
+  "name": "메가스터디교육",
+  "what": "교육",
+  "src": [
+   "https://ko.wikipedia.org/wiki/메가스터디교육",
+   "https://ko.wikipedia.org/wiki/메가스터디"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "메가스터디",
+    "a": [
+     "메가스터디교육"
+    ]
+   },
+   {
+    "n": "엠베스트",
+    "a": []
+   },
+   {
+    "n": "엘리하이",
+    "a": [
+     "엘리하이 키즈"
+    ]
+   },
+   {
+    "n": "메가공무원",
+    "a": [
+     "넥스트공무원"
+    ]
+   },
+   {
+    "n": "메가엠디",
+    "a": [
+     "메가MD"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "daesungedu",
+  "name": "디지털대성",
+  "what": "교육",
+  "src": [
+   "https://www.mt.co.kr/article/2026030613283354336"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "대성마이맥",
+    "a": [
+     "마이맥"
+    ]
+   },
+   {
+    "n": "한우리",
+    "a": [
+     "한우리독서토론논술",
+     "한우리 독서토론논술"
+    ]
+   },
+   {
+    "n": "이감",
+    "a": [
+     "이감국어"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "dayone",
+  "name": "데이원컴퍼니",
+  "what": "교육",
+  "src": [
+   "https://ko.wikipedia.org/wiki/데이원컴퍼니"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "패스트캠퍼스",
+    "a": [
+     "Fast Campus"
+    ]
+   },
+   {
+    "n": "콜로소",
+    "a": [
+     "Coloso"
+    ]
+   },
+   {
+    "n": "레모네이드",
+    "a": []
+   },
+   {
+    "n": "스노우볼",
+    "a": []
+   }
+  ]
+ },
+ {
+  "id": "daekyo",
+  "name": "대교",
+  "what": "교육",
+  "src": [
+   "https://www.daekyo.com/"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "눈높이",
+    "a": [
+     "대교 눈높이",
+     "눈높이*"
+    ]
+   },
+   {
+    "n": "차이홍",
+    "a": []
+   },
+   {
+    "n": "솔루니",
+    "a": []
+   },
+   {
+    "n": "대교 써밋",
+    "a": [
+     "써밋"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "chunjae",
+  "name": "천재교육",
+  "what": "교육",
+  "src": [
+   "https://www.chunjae.co.kr/"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "밀크T",
+    "a": [
+     "천재교육 밀크T",
+     "밀크T*"
+    ]
+   },
+   {
+    "n": "셀파",
+    "a": []
+   },
+   {
+    "n": "해법수학",
+    "a": [
+     "해법*"
+    ]
+   },
+   {
+    "n": "우등생",
+    "a": []
+   }
+  ]
+ },
+ {
+  "id": "visang",
+  "name": "비상교육",
+  "what": "교육",
+  "src": [
+   "https://ko.wikipedia.org/wiki/비상교육",
+   "https://www.visang.com/"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "온리원",
+    "a": [
+     "비상교육 온리원"
+    ]
+   },
+   {
+    "n": "와이즈캠프",
+    "a": [
+     "비상교육 와이즈캠프"
+    ]
+   },
+   {
+    "n": "완자",
+    "a": []
+   },
+   {
+    "n": "오투",
+    "a": []
+   }
+  ]
+ },
+ {
+  "id": "bonif",
+  "name": "본아이에프",
+  "what": "외식",
+  "src": [
+   "https://www.bonif.co.kr/"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "본죽",
+    "a": [
+     "본죽&비빔밥",
+     "본죽앤비빔밥"
+    ]
+   },
+   {
+    "n": "본도시락",
+    "a": []
+   },
+   {
+    "n": "본설",
+    "a": [
+     "본설렁탕"
+    ]
+   },
+   {
+    "n": "멘지",
+    "a": []
+   }
+  ]
+ },
+ {
+  "id": "genesis",
+  "name": "제너시스BBQ",
+  "what": "외식",
+  "src": [
+   "https://www.genesiskorea.co.kr/"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "BBQ",
+    "a": [
+     "비비큐",
+     "BBQ치킨",
+     "제너시스BBQ"
+    ]
+   },
+   {
+    "n": "닭익는마을",
+    "a": []
+   },
+   {
+    "n": "우쿠야",
+    "a": []
+   }
+  ]
+ },
+ {
+  "id": "bkr",
+  "name": "비케이알",
+  "what": "외식",
+  "src": [
+   "https://ko.wikipedia.org/wiki/비케이알"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "버거킹",
+    "a": [
+     "Burger King",
+     "버거킹*"
+    ]
+   },
+   {
+    "n": "팀홀튼",
+    "a": [
+     "팀홀튼스",
+     "Tim Hortons"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "sonofamily",
+  "name": "소노트리니티그룹",
+  "what": "리조트, 항공, 상조",
+  "src": [
+   "https://ko.wikipedia.org/wiki/대명소노그룹",
+   "https://www.newsis.com/view/NISX20260806_0003739080"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "트리니티항공",
+    "a": [
+     "티웨이항공",
+     "T'way Air",
+     "티웨이"
+    ]
+   },
+   {
+    "n": "소노캄",
+    "a": [
+     "소노캄*"
+    ]
+   },
+   {
+    "n": "소노벨",
+    "a": [
+     "소노벨*"
+    ]
+   },
+   {
+    "n": "쏠비치",
+    "a": [
+     "쏠비치*"
+    ]
+   },
+   {
+    "n": "비발디파크",
+    "a": [
+     "비발디파크*"
+    ]
+   },
+   {
+    "n": "소노펠리체",
+    "a": [
+     "소노펠리체*"
+    ]
+   },
+   {
+    "n": "델피노",
+    "a": [
+     "델피노*"
+    ]
+   },
+   {
+    "n": "소노펫",
+    "a": [
+     "소노펫*"
+    ]
+   },
+   {
+    "n": "소노아임레디",
+    "a": [
+     "대명아임레디",
+     "대명스테이션",
+     "소노스테이션"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "kc",
+  "name": "킴벌리클라크",
+  "what": "생활용품",
+  "src": [
+   "https://en.wikipedia.org/wiki/Kenvue",
+   "https://www.yuhan-kimberly.co.kr/"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "하기스",
+    "a": [
+     "HUGGIES*",
+     "하기스*"
+    ]
+   },
+   {
+    "n": "크리넥스",
+    "a": [
+     "Kleenex*",
+     "크리넥스*"
+    ]
+   },
+   {
+    "n": "좋은느낌",
+    "a": [
+     "좋은느낌*"
+    ]
+   },
+   {
+    "n": "화이트",
+    "a": []
+   },
+   {
+    "n": "그린핑거",
+    "a": [
+     "그린핑거*"
+    ]
+   },
+   {
+    "n": "디펜드",
+    "a": [
+     "Depend*",
+     "디펜드*"
+    ]
+   },
+   {
+    "n": "스카트",
+    "a": [
+     "Scott*",
+     "스카트*"
+    ]
+   },
+   {
+    "n": "뉴트로지나",
+    "a": [
+     "Neutrogena*",
+     "뉴트로지나*"
+    ]
+   },
+   {
+    "n": "아비노",
+    "a": [
+     "Aveeno*",
+     "아비노*"
+    ]
+   },
+   {
+    "n": "리스테린",
+    "a": [
+     "Listerine*",
+     "리스테린*"
+    ]
+   },
+   {
+    "n": "존슨즈베이비",
+    "a": [
+     "존슨즈 베이비*",
+     "존슨즈*",
+     "Johnson's Baby*"
+    ]
+   },
+   {
+    "n": "타이레놀",
+    "a": [
+     "Tylenol*"
+    ]
+   },
+   {
+    "n": "니코레트",
+    "a": [
+     "Nicorette*"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "musinsa",
+  "name": "무신사",
+  "what": "패션 앱",
+  "src": [
+   "https://ko.wikipedia.org/wiki/무신사"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "무신사",
+    "a": [
+     "MUSINSA",
+     "무신사 스토어"
+    ]
+   },
+   {
+    "n": "무신사 스탠다드",
+    "a": [
+     "MUSINSA STANDARD",
+     "무신사스탠다드*"
+    ]
+   },
+   {
+    "n": "29CM",
+    "a": [
+     "이십구센티미터"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "kt",
+  "name": "KT",
+  "what": "알뜰폰, 콘텐츠",
+  "src": [
+   "https://ko.wikipedia.org/wiki/KT",
+   "https://www.remarkvill.com/"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "KT M모바일",
+    "a": [
+     "KT엠모바일",
+     "케이티엠모바일",
+     "M모바일"
+    ]
+   },
+   {
+    "n": "KT스카이라이프",
+    "a": [
+     "스카이라이프모바일",
+     "스카이라이프 모바일",
+     "skylife모바일",
+     "스카이라이프",
+     "skylife"
+    ]
+   },
+   {
+    "n": "지니뮤직",
+    "a": [
+     "지니",
+     "genie"
+    ]
+   },
+   {
+    "n": "밀리의서재",
+    "a": [
+     "밀리의 서재"
+    ]
+   },
+   {
+    "n": "케이뱅크",
+    "a": [
+     "Kbank",
+     "K뱅크"
+    ]
+   },
+   {
+    "n": "KT",
+    "a": [
+     "KT*",
+     "케이티"
+    ]
+   },
+   {
+    "n": "지니TV",
+    "a": [
+     "지니 TV",
+     "올레TV"
+    ]
+   },
+   {
+    "n": "리마크빌",
+    "a": [
+     "REMARK VILL*",
+     "리마크빌*"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "neopharm",
+  "name": "네오팜",
+  "what": "화장품",
+  "src": [
+   "https://www.neopharm.co.kr/"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "제로이드",
+    "a": [
+     "ZEROID*",
+     "제로이드*"
+    ]
+   },
+   {
+    "n": "아토팜",
+    "a": [
+     "ATOPALM*",
+     "아토팜*"
+    ]
+   },
+   {
+    "n": "더마비",
+    "a": [
+     "Derma:B*",
+     "더마비*"
+    ]
+   },
+   {
+    "n": "리얼베리어",
+    "a": [
+     "Real Barrier*",
+     "리얼베리어*"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "donga",
+  "name": "동아제약",
+  "what": "의약품, 생활",
+  "src": [
+   "https://ko.wikipedia.org/wiki/동아제약"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "박카스",
+    "a": [
+     "박카스*"
+    ]
+   },
+   {
+    "n": "가그린",
+    "a": [
+     "가그린*"
+    ]
+   },
+   {
+    "n": "파티온",
+    "a": [
+     "FATION*",
+     "파티온*"
+    ]
+   },
+   {
+    "n": "템포",
+    "a": [
+     "템포*"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "dongkook",
+  "name": "동국제약",
+  "what": "의약품, 화장품",
+  "src": [
+   "https://ko.wikipedia.org/wiki/동국제약"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "센텔리안24",
+    "a": [
+     "Centellian24*",
+     "센텔리안24*",
+     "동국제약 센텔리안24*"
+    ]
+   },
+   {
+    "n": "마데카솔",
+    "a": [
+     "마데카솔*"
+    ]
+   },
+   {
+    "n": "인사돌",
+    "a": [
+     "인사돌*"
+    ]
+   },
+   {
+    "n": "동국제약",
+    "a": [
+     "동국제약*"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "bbia",
+  "name": "삐아",
+  "what": "화장품",
+  "src": [
+   "https://www.bbia.co.kr/"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "삐아",
+    "a": [
+     "BBIA*",
+     "삐아*"
+    ]
+   },
+   {
+    "n": "이글립스",
+    "a": [
+     "eglips*",
+     "이글립스*"
+    ]
+   },
+   {
+    "n": "에딧비",
+    "a": [
+     "edit.b*",
+     "에딧비*"
+    ]
+   },
+   {
+    "n": "어바웃톤",
+    "a": [
+     "About Tone*",
+     "어바웃톤*"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "kkn",
+  "name": "깨끗한나라",
+  "what": "생활용품",
+  "src": [
+   "https://www.kleannara.com/"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "깨끗한나라",
+    "a": [
+     "깨끗한나라*"
+    ]
+   },
+   {
+    "n": "순수한면",
+    "a": [
+     "순수한면*"
+    ]
+   },
+   {
+    "n": "보솜이",
+    "a": [
+     "보솜이*"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "nutrione",
+  "name": "뉴트리원",
+  "what": "건강식품",
+  "src": [
+   "https://nutrione.co.kr/"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "뉴트리원",
+    "a": [
+     "뉴트리원*"
+    ]
+   },
+   {
+    "n": "비비랩",
+    "a": [
+     "비비랩*",
+     "BB LAB*"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "oa",
+  "name": "오아",
+  "what": "생활가전",
+  "src": [
+   "https://www.newswire.co.kr/newsRead.php?no=1048365"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "오아",
+    "a": [
+     "OA*",
+     "오아*"
+    ]
+   },
+   {
+    "n": "보아르",
+    "a": [
+     "VOAR*",
+     "보아르*"
+    ]
+   },
+   {
+    "n": "삼대오백",
+    "a": [
+     "삼대오백*"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "locknlock",
+  "name": "락앤락",
+  "what": "주방용품",
+  "src": [
+   "https://ko.wikipedia.org/wiki/락앤락"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "락앤락",
+    "a": [
+     "LocknLock*",
+     "락앤락*",
+     "LOCK&LOCK*"
+    ]
+   },
+   {
+    "n": "제니퍼룸",
+    "a": [
+     "JENNIFEROOM*",
+     "제니퍼룸*"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "sempio",
+  "name": "샘표",
+  "what": "식품",
+  "src": [
+   "https://ko.wikipedia.org/wiki/샘표"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "샘표",
+    "a": [
+     "샘표*"
+    ]
+   },
+   {
+    "n": "폰타나",
+    "a": [
+     "폰타나*",
+     "Fontana*"
+    ]
+   },
+   {
+    "n": "질러",
+    "a": [
+     "질러*"
+    ]
+   },
+   {
+    "n": "티아시아",
+    "a": [
+     "티아시아*"
+    ]
+   },
+   {
+    "n": "연두",
+    "a": []
+   }
+  ]
+ },
+ {
+  "id": "dongaotsuka",
+  "name": "동아오츠카",
+  "what": "음료",
+  "src": [
+   "https://ko.wikipedia.org/wiki/동아오츠카",
+   "https://www.donga-otsuka.co.kr/"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "포카리스웨트",
+    "a": [
+     "포카리스웨트*",
+     "포카리*"
+    ]
+   },
+   {
+    "n": "라인바싸",
+    "a": [
+     "라인바싸*"
+    ]
+   },
+   {
+    "n": "나랑드사이다",
+    "a": [
+     "나랑드사이다*",
+     "나랑드 사이다*"
+    ]
+   },
+   {
+    "n": "오로나민C",
+    "a": [
+     "오로나민C*"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "sbd",
+  "name": "스탠리블랙앤데커",
+  "what": "공구",
+  "src": [
+   "https://en.wikipedia.org/wiki/Stanley_Black_%26_Decker"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "스탠리 공구",
+    "a": []
+   },
+   {
+    "n": "디월트",
+    "a": [
+     "DEWALT*",
+     "디월트*",
+     "DeWALT*"
+    ]
+   },
+   {
+    "n": "블랙앤데커",
+    "a": [
+     "Black & Decker*",
+     "Black+Decker*",
+     "블랙앤데커*"
+    ]
+   },
+   {
+    "n": "크래프츠맨",
+    "a": [
+     "Craftsman*",
+     "크래프츠맨*"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "millerknoll",
+  "name": "밀러놀",
+  "what": "가구",
+  "src": [
+   "https://en.wikipedia.org/wiki/MillerKnoll"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "허먼밀러",
+    "a": [
+     "Herman Miller*",
+     "허먼밀러*",
+     "허먼 밀러*"
+    ]
+   },
+   {
+    "n": "헤이",
+    "a": [
+     "HAY"
+    ]
+   },
+   {
+    "n": "놀 가구",
+    "a": [
+     "Knoll*"
+    ]
+   },
+   {
+    "n": "무토",
+    "a": [
+     "Muuto*",
+     "무토*"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "riedel",
+  "name": "리델",
+  "what": "와인잔",
+  "src": [
+   "https://en.wikipedia.org/wiki/Riedel_(glass_manufacturer)",
+   "https://www.derstandard.at/story/1798517/riedel-uebernimmt-nachtmann-und-spiegelau"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "리델",
+    "a": [
+     "Riedel*",
+     "리델*"
+    ]
+   },
+   {
+    "n": "슈피겔라우",
+    "a": [
+     "Spiegelau*",
+     "슈피겔라우*"
+    ]
+   },
+   {
+    "n": "나흐트만",
+    "a": [
+     "Nachtmann*",
+     "나흐트만*"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "lactalis",
+  "name": "락탈리스",
+  "what": "유제품",
+  "src": [
+   "https://www.fonterra.com/nz/en/our-stories/media/fonterra-completes-sale-of-mainland-group-to-lactalis.html",
+   "https://en.wikipedia.org/wiki/Lactalis"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "앵커 버터",
+    "a": [
+     "Anchor",
+     "앵커버터"
+    ]
+   },
+   {
+    "n": "프레지덩",
+    "a": [
+     "Président*",
+     "프레지덩*",
+     "프레지던트*"
+    ]
+   },
+   {
+    "n": "갈바니",
+    "a": [
+     "Galbani*",
+     "갈바니*"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v3",
+  "name": "V3 고메",
+  "what": "차, 커피",
+  "src": [
+   "https://www.v3gourmet.com/"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "TWG",
+    "a": [
+     "TWG Tea*",
+     "TWG티*",
+     "TWG*"
+    ]
+   },
+   {
+    "n": "바샤커피",
+    "a": [
+     "Bacha Coffee*",
+     "바샤커피*"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "sazerac",
+  "name": "사제락",
+  "what": "술",
+  "src": [
+   "https://en.wikipedia.org/wiki/Sazerac_Company"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "버팔로 트레이스",
+    "a": [
+     "Buffalo Trace*",
+     "버팔로 트레이스*",
+     "버팔로트레이스*"
+    ]
+   },
+   {
+    "n": "이글레어",
+    "a": [
+     "Eagle Rare*",
+     "이글레어*"
+    ]
+   },
+   {
+    "n": "블랑톤",
+    "a": [
+     "Blanton's*",
+     "블랑톤*",
+     "블랑톤스*"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "heavenhill",
+  "name": "헤븐힐",
+  "what": "술",
+  "src": [
+   "https://en.wikipedia.org/wiki/Heaven_Hill"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "에반 윌리엄스",
+    "a": [
+     "Evan Williams*",
+     "에반 윌리엄스*",
+     "에반윌리엄스*"
+    ]
+   },
+   {
+    "n": "엘라이저 크레이그",
+    "a": [
+     "Elijah Craig*",
+     "엘라이저 크레이그*",
+     "일라이저 크레이그*"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "puma",
+  "name": "푸마",
+  "what": "스포츠",
+  "src": [
+   "https://en.wikipedia.org/wiki/Puma_(brand)"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "푸마",
+    "a": [
+     "Puma*",
+     "푸마*",
+     "PUMA*"
+    ]
+   },
+   {
+    "n": "코브라 골프",
+    "a": [
+     "Cobra Golf*",
+     "코브라",
+     "Cobra*"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "elevate",
+  "name": "엘리베이트 아웃도어 컬렉티브",
+  "what": "스키",
+  "src": [
+   "https://elevateoutdoorcollective.com/"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "K2 스키",
+    "a": [
+     "K2 Sports*",
+     "K2 Skis",
+     "K2스키"
+    ]
+   },
+   {
+    "n": "볼클",
+    "a": [
+     "Völkl*",
+     "볼클*",
+     "뵐클*"
+    ]
+   },
+   {
+    "n": "마커",
+    "a": [
+     "Marker"
+    ]
+   },
+   {
+    "n": "라이드 스노보드",
+    "a": [
+     "RIDE Snowboards",
+     "Ride"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "authentic",
+  "name": "어센틱 브랜즈 그룹",
+  "what": "패션",
+  "src": [
+   "https://en.wikipedia.org/wiki/Authentic_Brands_Group"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "브룩스브라더스",
+    "a": [
+     "Brooks Brothers*",
+     "브룩스브라더스*",
+     "브룩스 브라더스*"
+    ]
+   },
+   {
+    "n": "리복",
+    "a": [
+     "Reebok*",
+     "리복*"
+    ]
+   },
+   {
+    "n": "챔피온",
+    "a": [
+     "Champion*",
+     "챔피온*"
+    ]
+   },
+   {
+    "n": "락포트",
+    "a": [
+     "Rockport*",
+     "락포트*"
+    ]
+   },
+   {
+    "n": "퀵실버",
+    "a": [
+     "Quiksilver*",
+     "퀵실버*"
+    ]
+   },
+   {
+    "n": "빌라봉",
+    "a": [
+     "Billabong*",
+     "빌라봉*"
+    ]
+   },
+   {
+    "n": "스파이더",
+    "a": [
+     "Spyder*",
+     "스파이더*"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "fnf",
+  "name": "F&F",
+  "what": "패션",
+  "src": [
+   "https://v.daum.net/v/20250508101209813",
+   "https://www.jobplanet.co.kr/contents/news-6441",
+   "https://viva100.com/article/20260813501311"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "MLB",
+    "a": []
+   },
+   {
+    "n": "디스커버리 익스페디션",
+    "a": [
+     "디스커버리",
+     "디스커버리*",
+     "Discovery Expedition*"
+    ]
+   },
+   {
+    "n": "바닐라코",
+    "a": [
+     "바닐라코*",
+     "BANILA CO*",
+     "바닐라 코*"
+    ]
+   },
+   {
+    "n": "듀베티카",
+    "a": [
+     "DUVETICA*",
+     "듀베티카*"
+    ]
+   },
+   {
+    "n": "세르지오타키니",
+    "a": [
+     "SERGIO TACCHINI*",
+     "세르지오타키니*",
+     "세르지오 타키니*"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "shinwon",
+  "name": "신원",
+  "what": "옷",
+  "src": [
+   "https://www.sw.co.kr/"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "지이크",
+    "a": [
+     "SIEG*",
+     "지이크*"
+    ]
+   },
+   {
+    "n": "베스띠벨리",
+    "a": [
+     "BESTI BELLI*",
+     "베스띠벨리*"
+    ]
+   },
+   {
+    "n": "씨 (여성복)",
+    "a": [
+     "SI"
+    ]
+   },
+   {
+    "n": "이사베이",
+    "a": [
+     "ISABEY*",
+     "이사베이*"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "sejung",
+  "name": "세정",
+  "what": "옷",
+  "src": [
+   "https://economist.co.kr/article/view/ecn202607010037",
+   "https://dealsite.co.kr/articles/137199"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "디디에두보",
+    "a": [
+     "DIDIER DUBOT*",
+     "디디에두보*",
+     "디디에 두보*",
+     "Didier Dubot*"
+    ]
+   },
+   {
+    "n": "올리비아로렌",
+    "a": [
+     "올리비아로렌*"
+    ]
+   },
+   {
+    "n": "웰메이드",
+    "a": [
+     "웰메이드*"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "samchuly",
+  "name": "삼천리자전거",
+  "what": "자전거",
+  "src": [
+   "https://ko.wikipedia.org/wiki/삼천리자전거"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "삼천리자전거",
+    "a": [
+     "삼천리*"
+    ]
+   },
+   {
+    "n": "첼로",
+    "a": [
+     "CELLO*",
+     "첼로*"
+    ]
+   },
+   {
+    "n": "레스포",
+    "a": [
+     "레스포*"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "assa",
+  "name": "아사아블로이",
+  "what": "도어락",
+  "src": [
+   "https://en.wikipedia.org/wiki/Assa_Abloy",
+   "https://www.boannews.com/media/view.asp?idx=119131"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "게이트맨",
+    "a": [
+     "게이트맨*",
+     "Gateman*"
+    ]
+   },
+   {
+    "n": "예일 도어락",
+    "a": [
+     "Yale",
+     "Yale Assure Lock*"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "jollibee",
+  "name": "졸리비",
+  "what": "커피, 식당",
+  "src": [
+   "https://www.ddaily.co.kr/page/view/2026021909181352395",
+   "https://www.wikitree.co.kr/articles/1186235"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "컴포즈커피",
+    "a": [
+     "컴포즈 커피*",
+     "컴포즈커피*"
+    ]
+   },
+   {
+    "n": "샤브올데이",
+    "a": [
+     "샤브올데이*"
+    ]
+   },
+   {
+    "n": "커피빈",
+    "a": [
+     "커피빈*",
+     "Coffee Bean*"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "work24",
+  "name": "고용노동부",
+  "what": "일자리",
+  "src": [
+   "https://m.work24.go.kr/cm/c/d/0110/retrieveSiteItcn.do",
+   "https://www.korea.kr/news/policyNewsView.do?newsId=148931296"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "고용24",
+    "a": [
+     "고용24*",
+     "고용이십사"
+    ]
+   },
+   {
+    "n": "워크넷",
+    "a": [
+     "워크넷*"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "costco",
+  "name": "코스트코",
+  "what": "쇼핑",
+  "src": [
+   "https://ko.wikipedia.org/wiki/코스트코"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "코스트코",
+    "a": [
+     "Costco*",
+     "코스트코*"
+    ]
+   },
+   {
+    "n": "커클랜드",
+    "a": [
+     "코스트코 커클랜드*",
+     "Kirkland*",
+     "커클랜드*"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "churchdwight",
+  "name": "처치앤드와이트",
+  "what": "생활용품",
+  "src": [
+   "https://en.wikipedia.org/wiki/Church_%26_Dwight"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "테라브레스",
+    "a": [
+     "TheraBreath*",
+     "테라브레스*"
+    ]
+   },
+   {
+    "n": "워터픽",
+    "a": [
+     "Waterpik*",
+     "워터픽*"
+    ]
+   },
+   {
+    "n": "바티스트",
+    "a": [
+     "Batiste*",
+     "바티스트*"
+    ]
+   },
+   {
+    "n": "암앤해머",
+    "a": [
+     "Arm & Hammer*",
+     "암앤해머*"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "kwangjuyo",
+  "name": "광주요그룹",
+  "what": "그릇, 술",
+  "src": [
+   "https://ko.wikipedia.org/wiki/광주요"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "광주요",
+    "a": [
+     "광주요*"
+    ]
+   },
+   {
+    "n": "화요",
+    "a": [
+     "화요*"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "dreame",
+  "name": "드리미",
+  "what": "생활가전",
+  "src": [
+   "https://en.wikipedia.org/wiki/Dreame_Technology"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "드리미",
+    "a": [
+     "Dreame*",
+     "드리미*"
+    ]
+   },
+   {
+    "n": "모바",
+    "a": [
+     "MOVA*",
+     "모바*"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "harim",
+  "name": "하림그룹",
+  "what": "식품, 쇼핑",
+  "src": [
+   "https://ko.wikipedia.org/wiki/하림그룹",
+   "https://www.insight.co.kr/news/454577"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "하림",
+    "a": [
+     "하림*"
+    ]
+   },
+   {
+    "n": "더미식",
+    "a": [
+     "더미식*",
+     "The미식*"
+    ]
+   },
+   {
+    "n": "NS홈쇼핑",
+    "a": [
+     "NS홈쇼핑*"
+    ]
+   },
+   {
+    "n": "푸디버디",
+    "a": [
+     "푸디버디*"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "lion",
+  "name": "라이온코리아",
+  "what": "생활용품",
+  "src": [
+   "https://www.lionkorea.co.kr/"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "시스테마",
+    "a": [
+     "시스테마*",
+     "Systema*"
+    ]
+   },
+   {
+    "n": "비트 세제",
+    "a": []
+   },
+   {
+    "n": "참그린",
+    "a": [
+     "참그린*"
+    ]
+   },
+   {
+    "n": "아이깨끗해",
+    "a": [
+     "아이! 깨끗해*",
+     "아이깨끗해*"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "mandom",
+  "name": "맨담",
+  "what": "화장품",
+  "src": [
+   "https://en.wikipedia.org/wiki/Mandom"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "갸스비",
+    "a": [
+     "Gatsby*",
+     "갸스비*"
+    ]
+   },
+   {
+    "n": "비페스타",
+    "a": [
+     "Bifesta*",
+     "비페스타*"
+    ]
+   },
+   {
+    "n": "루시도엘",
+    "a": [
+     "Lucido-L*",
+     "루시도엘*"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "magnum",
+  "name": "매그넘 아이스크림 컴퍼니",
+  "what": "아이스크림",
+  "src": [
+   "https://en.wikipedia.org/wiki/The_Magnum_Ice_Cream_Company"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "벤앤제리스",
+    "a": [
+     "Ben & Jerry's*",
+     "벤앤제리스*"
+    ]
+   },
+   {
+    "n": "매그넘",
+    "a": [
+     "Magnum*",
+     "매그넘*"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "epson",
+  "name": "세이코엡손",
+  "what": "프린터, 시계",
+  "src": [
+   "https://en.wikipedia.org/wiki/Seiko_Epson"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "엡손",
+    "a": [
+     "Epson*",
+     "엡손*",
+     "EPSON*"
+    ]
+   },
+   {
+    "n": "오리엔트 시계",
+    "a": [
+     "Orient",
+     "오리엔트*",
+     "오리엔트스타*",
+     "Orient*"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "brandx",
+  "name": "브랜드엑스코퍼레이션",
+  "what": "패션",
+  "src": [
+   "https://www.brandxcorp.com/"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "젝시믹스",
+    "a": [
+     "XEXYMIX*",
+     "젝시믹스*"
+    ]
+   },
+   {
+    "n": "젤라또팩토리",
+    "a": [
+     "젤라또팩토리*"
+    ]
+   },
+   {
+    "n": "휘아",
+    "a": [
+     "휘아*"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "tbh",
+  "name": "TBH글로벌",
+  "what": "옷",
+  "src": [
+   "https://ko.wikipedia.org/wiki/TBH글로벌"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "마인드브릿지",
+    "a": [
+     "MIND BRIDGE*",
+     "마인드브릿지*"
+    ]
+   },
+   {
+    "n": "베이직하우스",
+    "a": [
+     "BASIC HOUSE*",
+     "베이직하우스*"
+    ]
+   },
+   {
+    "n": "쥬시쥬디",
+    "a": [
+     "JUCY JUDY*",
+     "쥬시쥬디*"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "continental",
+  "name": "콘티넨탈",
+  "what": "타이어",
+  "src": [
+   "https://en.wikipedia.org/wiki/Continental_AG"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "콘티넨탈",
+    "a": [
+     "Continental*",
+     "콘티넨탈*"
+    ]
+   },
+   {
+    "n": "제너럴타이어",
+    "a": [
+     "General Tire*",
+     "제너럴타이어*"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "purefishing",
+  "name": "퓨어피싱",
+  "what": "낚시",
+  "src": [
+   "https://en.wikipedia.org/wiki/Pure_Fishing"
+  ],
+  "checked": "2026-12-28",
+  "members": [
+   {
+    "n": "아부가르시아",
+    "a": [
+     "Abu Garcia*",
+     "아부가르시아*"
+    ]
+   },
+   {
+    "n": "버클리 낚시",
+    "a": [
+     "Berkley"
+    ]
+   },
+   {
+    "n": "펜 낚시",
+    "a": [
+     "Penn"
+    ]
+   },
+   {
+    "n": "플루거",
+    "a": [
+     "Pflueger*",
+     "플루거*"
+    ]
+   }
+  ]
+ }
+]

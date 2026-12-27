@@ -1,0 +1,259 @@
+# 회사 표(owners.txt)에 없는 상표의 다른 표기. 대표 이름 = 다른 표기 = ... 별표는 제품 이름 앞에 붙은 것도 묶는다
+샤넬=샤넬*=Chanel*=CHANEL*=Bleu de Chanel=블루 드 샤넬*=코코 마드모아젤*=Coco Mademoiselle*
+에르메스=Hermès*=Hermes*=에르메스*
+버버리=Burberry*
+페라가모=Ferragamo*=살바토레 페라가모
+폴로 랄프 로렌=폴로랄프로렌=폴로 랄프로렌*=Polo Ralph Lauren*=랄프로렌*=랄프 로렌*
+제이린드버그=제이 린드버그*=J.Lindeberg*=J. Lindeberg*
+PXG=PXG 어패럴*=PXG Apparel*
+아디다스=adidas*=Adidas*=아디다스*
+뉴발란스=New Balance*=뉴발란스*
+언더아머=언더 아머*=Under Armour*
+스케쳐스=스케쳐스*=Skechers*
+룰루레몬=lululemon*=Lululemon*
+알로=알로 요가*=Alo Yoga*=Alo
+파타고니아=Patagonia*
+뉴에라=New Era*
+리바이스=Levi's*=Levis*
+메종키츠네=메종 키츠네*=Maison Kitsuné*=Maison Kitsune*
+아크네스튜디오=아크네 스튜디오*=Acne Studios*
+파텍필립=파텍 필립=Patek Philippe*
+오데마피게=오데마 피게=Audemars Piguet*
+리차드밀=리차드 밀=Richard Mille*
+스톤헨지=Stone Henge*=STONEHENGE
+골든듀=Golden Dew*
+제이에스티나=J.Estina*=J.ESTINA*
+판도라=Pandora*
+스와로브스키=Swarovski*
+가민=Garmin*=가민*
+캐논=Canon*=캐논*
+니콘=Nikon*=니콘*
+브라더=Brother*=브라더*
+DJI=DJI*
+오디오테크니카=Audio-Technica*=오디오테크니카*=AT-LP60X*=AT LP60XBT*
+젠하이저=Sennheiser*=젠하이저*
+보스=Bose*=보스*
+마샬=Marshall*=마샬*
+샥즈=Shokz*=샥즈*
+제네바=Geneva*
+에이수스=ASUS*=아수스*=에이수스*=ROG*=TUF*
+에이서=Acer*=에이서*
+벤큐=BenQ*=벤큐*
+기가바이트=GIGABYTE*=기가바이트*
+TP-Link=티피링크*=TP-Link*=TP Link*
+아카라=Aqara*=아카라*
+오우라=Oura*=오우라*
+어메이즈핏=Amazfit*=어메이즈핏*
+화웨이=Huawei*=화웨이*
+유그린=UGREEN*=유그린*
+벨킨=Belkin*=벨킨*
+케이스티파이=CASETiFY*=케이스티파이*
+슈피겐=Spigen*=슈피겐*
+키크론=Keychron*=키크론*
+인텔=Intel*=인텔*
+AMD=AMD*=라이젠*=Ryzen*=Radeon*
+엔비디아=NVIDIA*=GeForce*
+시게이트=Seagate*=씨게이트*
+웨스턴디지털=WD*=Western Digital*
+샌디스크=SanDisk*=샌디스크*
+시놀로지=Synology*=시놀로지*
+다이슨=Dyson*=다이슨*
+로보락=Roborock*=로보락*
+나르왈=Narwal*=나르왈*
+다이킨=Daikin*
+발뮤다=BALMUDA*=발뮤다*
+브리타=BRITA*=브리타*
+쿠쿠=쿠쿠전자*=Cuckoo*=CUCKOO*=쿠쿠*=쿠쿠홈시스*
+코웨이=Coway*=코웨이*
+위닉스=WINIX*=위닉스*
+청호나이스=청호나이스*
+세라젬=CERAGEM*=세라젬*
+경동나비엔=나비엔*=경동나비엔*
+귀뚜라미=귀뚜라미*
+이케아=IKEA*=이케아*
+한샘=Hanssem*=한샘*
+에이스침대=에이스 침대*
+시몬스=SIMMONS*=시몬스*
+르크루제=Le Creuset*=르크루제*=르 크루제*
+휘슬러=Fissler*=휘슬러*
+스탠리=Stanley*=STANLEY*=스탠리*
+써모스=THERMOS*=써모스*
+예티=YETI*
+레더맨=Leatherman*
+웨버=Weber*
+마키타=Makita*=마끼다*=마키타*
+밀워키=Milwaukee*
+한스그로에=hansgrohe*=Hansgrohe*
+노르딕웨어=Nordic Ware*=노르딕웨어*
+러쉬=LUSH*=러쉬*
+딥디크=딥티크*=Diptyque*=딥디크*
+논픽션=NONFICTION*=논픽션*
+산타마리아노벨라=산타 마리아 노벨라*=Santa Maria Novella*
+록시땅=L'Occitane*=록시땅*
+달바=d'Alba*=달바*
+메디힐=Mediheal*=MEDIHEAL*=메디힐*
+토리든=Torriden*=토리든*
+마녀공장=ma:nyo*=manyo*=마녀공장*
+아비브=Abib*=아비브*
+비플레인=beplain*=비플레인*
+에스네이처=S.NATURE*=에스네이처*
+아로마티카=AROMATICA*=아로마티카*
+파파레서피=Papa Recipe*=파파레서피*
+메이크프렘=make p:rem*=메이크프렘*
+브이티=VT*=VT 코스메틱스*
+데이지크=dasique*=데이지크*
+투쿨포스쿨=too cool for school*
+쏘내추럴=So Natural*=쏘내추럴*
+정샘물=JUNG SAEM MOOL*=정샘물*
+쿤달=KUNDAL*=쿤달*
+유리아쥬=URIAGE*=유리아쥬*
+도루코=DORCO*=도루코*
+오호라=Ohora*=ohora*
+나우푸드=NOW Foods*=나우푸드*
+기린이치방=기린 이치방*=Kirin Ichiban*=기린*
+파울라너=Paulaner*=파울라너*
+몬스터에너지=몬스터 에너지*=Monster Energy*=몬스터*
+레드불=Red Bull*=레드불*
+트와이닝=트와이닝스*=Twinings*
+일리=illy*=일리*
+라바짜=Lavazza*=라바짜*
+하리보=HARIBO*=하리보*
+제주삼다수=삼다수*=제주 삼다수*
+싱하=Singha*=싱하*
+몬테스=Montes*=몬테스*
+지평막걸리=지평 생막걸리*=지평*=지평생막걸리*
+장수막걸리=서울 장수 생막걸리*=장수 생막걸리*=서울장수*=장수막걸리*
+해창막걸리=해창 막걸리*=해창*
+송명섭막걸리=송명섭 막걸리*=송명섭*
+느린마을막걸리=느린마을 막걸리*=느린마을*
+복순도가=복순도가 손막걸리*=복순도가*
+테슬라=Tesla*=테슬라*
+BYD=BYD*=비야디*
+혼다=Honda*=혼다*
+야마하=Yamaha*=야마하*
+스즈키=Suzuki*=스즈키*
+가와사키=Kawasaki*=가와사키*
+로얄엔필드=Royal Enfield*=로얄엔필드*=로얄 엔필드*
+르노=르노코리아*=Renault*=르노*
+금호타이어=금호*=Kumho*
+넥센타이어=넥센*=Nexen*
+핑=Ping*=PING*=핑*
+미즈노=MIZUNO*=Mizuno*=미즈노*
+요넥스=YONEX*=Yonex*=요넥스*
+빅터=Victor*=VICTOR*=빅터*
+바볼랏=Babolat*=바볼랏*
+리닝=Li-Ning*=리닝*
+시마노=Shimano*=SHIMANO*=시마노*
+다이와=Daiwa*=DAIWA*=다이와*
+스피도=Speedo*=스피도*
+아레나=arena*=Arena*=ARENA*=아레나*
+버튼=Burton*=버튼*
+데카트론=Decathlon*=데카트론*=Quechua*
+몰텐=molten*=Molten*=몰텐*
+스팔딩=Spalding*=스팔딩*
+헬리녹스=Helinox*=헬리녹스*
+스노우피크=스노우 피크*=Snow Peak*
+스페셜라이즈드=Specialized*=스페셜라이즈드*
+메리다=Merida*=메리다*
+카타르항공=Qatar Airways*=카타르 항공
+에미레이트항공=Emirates*=에미레이트 항공
+ANA항공=ANA*=전일본공수=ANA All Nippon Airways
+캐세이퍼시픽=Cathay Pacific*=캐세이퍼시픽항공
+에바항공=EVA Air*=에바 항공
+클룩=Klook*
+겟유어가이드=GetYourGuide*
+식스트=Sixt*=식스트 렌터카
+카페24=Cafe24*=카페24*
+쇼피파이=Shopify*
+윅스=Wix*
+플렉스=flex*=플렉스*
+테무=Temu*
+쉬인=SHEIN*
+아마존=Amazon*
+현대해상=현대해상화재보험*
+LG전자=LG=LG*=LG Electronics=LG전자*=엘지*=휘센*=디오스*=스타일러*
+오뚜기=오뚜기*=Ottogi*=진라면*=컵누들*=오뚜기밥*=참깨라면*=열라면*=진짬뽕*=진비빔면*
+농심=농심*=Nongshim*=신라면*=짜파게티*=너구리=안성탕면*=새우깡*=배홍동*=백산수*=먹태깡*=포테토칩*=바나나킥*=메론킥*
+삼양식품=삼양*=Samyang*=불닭*=불닭볶음면*=까르보불닭*=삼양라면*=맵탱*=맛있는라면*=탱글*
+오리온=오리온*=Orion*=포카칩*=꼬북칩*=초코파이=닥터유*=마켓오*=촉촉한초코칩*
+풀무원=풀무원*=풀무원샘물=올가홀푸드*
+남양유업=남양*=맛있는우유GT*=불가리스*=초코에몽*=테이크핏*=프렌치카페*
+종근당건강=종근당건강*=종근당=종근당*=락토핏*=프로메가*=아이클리어*
+테일러메이드=TaylorMade*=테일러메이드*
+서울우유=서울우유*
+화웨이=Huawei*
+브룩스=Brooks*=브룩스 러닝*
+레이노=RAYNO*=레이노*
+@home 필립스 생활가전=필립스*=Philips*
+@travel 버짓 렌터카=버짓=Budget*
+@travel 달러 렌터카=달러=Dollar*
+@travel 내셔널 렌터카=내셔널=National*
+@fashion 갤럭시 신사복=갤럭시=GALAXY
+@fashion 시티즌=Citizen
+@fashion 미샤 여성복=미샤=MICHAA*
+@sports 오디세이 퍼터=오디세이*=Odyssey*
+@food 윌킨슨=윌킨슨 탄산수*=Wilkinson*
+@home 유레카=Eureka*=유레카*
+현대카드=현대카드*=대한항공카드*
+티피링크=Tapo*=타포*
+닌텐도 스위치=Nintendo Switch*=닌텐도 스위치*=Switch 2=스위치 2
+레노버=샤오신패드*
+로지텍=Lift
+ipTIME=아이피타임*=ipTIME*
+필립스=Philips*=필립스*
+CU=포켓CU=CU*
+세타필=Cetaphil*=세타필*
+우버=Uber*=우버*
+더샘=The Saem*=더샘*=쌔뮤
+@#cordless-drill 스탠리 공구=스탠리*=Stanley*
+@#winter-best K2 스키=K2*
+@#winter-best 라이드 스노보드=라이드*=RIDE*
+@#hair-removal 비트 제모=비트*
+@#cleaning-best 비트 세제=비트*
+@fashion 예일 의류=YALE*=예일*
+@food 롯데웰푸드=롯데
+@vehicles 현대자동차=코나*=캐스퍼*=쏘나타*=그랜저*=아반떼*=싼타페*=투싼*=팰리세이드*=아이오닉*=베뉴*=스타리아*=넥쏘*=Hyundai*
+@vehicles 기아=니로*=EV3*=EV4*=EV5*=EV6*=EV9*=K5*=K8*=쏘렌토*=스포티지*=카니발*=셀토스*=레이*=모닝*=타스만*=PV5*=Kia*
+@vehicles 제네시스=G80*=G90*=G70*=GV60*=GV70*=GV80*=Genesis*
+@vehicles 르노=그랑 콜레오스*=그랑콜레오스*=아르카나*
+@vehicles KG모빌리티=토레스*=액티언*=무쏘*=티볼리*=렉스턴*
+@vehicles 테슬라=모델 Y*=모델 3*=모델Y*=모델3*
+@beauty 톰포드=톰 포드*
+@beauty 입생로랑 뷰티=입생로랑*=YSL*=생로랑*
+@food 도리토스=롯데 도리토스*
+@#ecommerce- 인터파크쇼핑=인터파크
+더반찬&=더반찬*
+@vehicles 테슬라=슈퍼차저*
+@vehicles 토요타=캠리*=프리우스*=RAV4*=라브4*=하이랜더*=시에나*=크라운*
+안티프리즈=안티프리즈*
+맥켈란=맥켈란*=맥캘란*=Macallan*
+에스트라=아토베리어*
+페로니=페로니*=Peroni*
+벨르랑코=벨르랑코*
+모로칸오일=모로칸오일*=Moroccanoil*
+플랑플랑=플랑플랑*
+스위스밀리터리=스위스밀리터리*=스위스 밀리터리*
+아크네스=아크네스*
+레이어랩=레이어랩*
+건국유업=건국유업*=건국우유*
+밤켈=밤켈*
+프리티케어=프리티케어*
+엑스디디자인=엑스디디자인*=XD Design*
+SARTU=SARTU*
+토리든=밸런스풀*
+GUM=GUM*
+폴라초이스=리지스트*=Paula's Choice*=폴라초이스*
+헬리오케어=헬리오케어*=Heliocare*
+오르테=오르테*
+루디프로젝트=루디프로젝트*=Rudy Project*
+앰플엔=앰플엔*
+티머니GO=티머니GO*=티머니고*=T-money GO*
+마일드랩=마일드랩*
+포렌코즈=포렌코즈*=FORENCOS*
+굿스푼=굿스푼*
+로바=레니게이드*=LOWA*=로바*
+@#gum-care 죽염=죽염*
+@travel G car=그린카*=G카*=롯데렌터카 G car*
+@travel 투루카=피플카*=TURUCAR*=투루카*
+@travel 우버=우티*=UT
+컬리=마켓컬리*=컬리*=뷰티컬리*

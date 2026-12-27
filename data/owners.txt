@@ -1,0 +1,277 @@
+# 번호 | 회사 | 무엇 | 근거 주소(빈칸으로 셋까지) | 이름=다른 표기=... ; ...   별표로 끝나는 표기는 제품 이름 앞에 붙은 것도 찾는다
+booking | 부킹홀딩스 | 여행 예약 | https://www.bookingholdings.com/media-room/ | 부킹닷컴=Booking.com ; 아고다=Agoda ; 카약=KAYAK ; 프라이스라인=Priceline ; 호텔스컴바인=HotelsCombined ; 오픈테이블=OpenTable
+expedia | 익스피디아 그룹 | 여행 예약 | https://www.expediagroup.com/brands | 익스피디아=Expedia ; 호텔스닷컴=Hotels.com ; 버보=Vrbo
+trip | 트립닷컴 그룹 | 여행 예약 | https://group.trip.com/brands | 트립닷컴=Trip.com ; 스카이스캐너=Skyscanner ; 씨트립=Ctrip
+nol | 놀유니버스 | 여행, 공연 예약 | https://zdnet.co.kr/view/?no=20260917164659 | NOL=놀=야놀자=놀 (야놀자)=NOL(야놀자) ; 놀 인터파크=인터파크=인터파크투어=NOL 인터파크투어=인터파크 투어 ; 놀 티켓=인터파크 티켓=NOL 티켓=NOL티켓 ; 트리플=Triple
+worx | 웍스피어 | 채용 | https://zdnet.co.kr/view/?no=20260129093004 | 잡코리아=JobKorea ; 알바몬=Albamon ; 잡플래닛=Jobplanet ; 나인하이어=Ninehire
+fursys | 퍼시스그룹 | 가구 | https://design.co.kr/article/29824 | 퍼시스=FURSYS=퍼시스*=FURSYS* ; 시디즈=SIDIZ=시디즈*=SIDIZ* ; 일룸=iloom=일룸*=iloom* ; 데스커=DESKER=데스커*=DESKER* ; 알로소=ALLOSO=알로소*=ALLOSO* ; 슬로우베드=슬로우=SLOU=슬로우베드*=슬로우*=SLOU*
+goodai | 구다이글로벌 | 화장품 | https://biz.newdaily.co.kr/site/data/html/2026/04/13/2026041300310.html | 조선미녀=Beauty of Joseon=조선미녀*=Beauty of Joseon* ; 티르티르=TIRTIR=티르티르*=TIRTIR* ; 스킨1004=SKIN1004=스킨1004*=SKIN1004* ; 라운드랩=ROUND LAB=라운드랩*=ROUND LAB* ; 스킨푸드=SKINFOOD=스킨푸드*=SKINFOOD*
+amore | 아모레퍼시픽그룹 | 화장품, 생활용품 | https://www.apgroup.com/int/ko/brands/brands.html | 설화수=Sulwhasoo=설화수*=Sulwhasoo* ; 라네즈=LANEIGE=라네즈*=LANEIGE* ; 헤라=HERA=헤라*=HERA* ; 이니스프리=innisfree=이니스프리*=innisfree* ; 에뛰드=ETUDE=에뛰드*=ETUDE*=에뛰드하우스*=에뛰드 하우스* ; 마몽드=Mamonde=마몽드*=Mamonde* ; 아이오페=IOPE=아이오페*=IOPE* ; 한율=HANYUL=HANYUL* ; 프리메라=primera=프리메라*=primera* ; 에스트라=AESTURA=에스트라*=AESTURA* ; 일리윤=ILLIYOON=일리윤*=ILLIYOON* ; 코스알엑스=COSRX=코스알엑스*=COSRX* ; 려=RYO=RYO* ; 미쟝센=mise en scène=mise en scene=미쟝센*=mise en scène*=mise en scene* ; 에스쁘아=espoir=에스쁘아*=espoir* ; 메디안=MEDIAN=메디안*=MEDIAN* ; 해피바스=HAPPY BATH=해피바스*=HAPPY BATH* ; 라보에이치=LABO-H=라보에이치*=LABO-H* ; 오설록=오설록*=OSULLOC* ; 바이탈뷰티=바이탈뷰티*=VITALBEAUTIE* ; 메이크온=메이크온*=makeON* ; 비레디=비레디*=BeREADY* ; 롱테이크=롱테이크*=LONGTAKE* ; 오딧세이=오딧세이*=ODYSSEY*
+lghnh | LG생활건강 | 화장품, 생활용품 | https://www.lghnh.com/ https://www.lg.co.kr/media/release/26817 | 더후=더 히스토리 오브 후=The Whoo=더후*=더 히스토리 오브 후*=The Whoo*=The History of Whoo* ; 오휘=OHUI=오휘*=OHUI* ; 숨37°=숨37=su:m37=숨37°*=숨37*=su:m37* ; 빌리프=belif=빌리프*=belif* ; CNP=CNP차앤박=차앤박=CNP*=CNP차앤박*=차앤박* ; 피지오겔=Physiogel=피지오겔*=Physiogel* ; 닥터그루트=Dr.Groot=닥터그루트*=Dr.Groot* ; 엘라스틴=ELASTINE=엘라스틴*=ELASTINE* ; 페리오=PERIOE=페리오*=PERIOE* ; 죽염 ; 샤프란=SAFFRON=샤프란*=SAFFRON* ; 테크=TECH ; 비욘드=BEYOND=비욘드*=BEYOND* ; 더페이스샵=THE FACE SHOP=더페이스샵*=THE FACE SHOP* ; 홈스타=홈스타* ; 자연퐁=자연퐁* ; 힌스=hince*=힌스* ; VDL=VDL* ; 유시몰=유시몰*=EUTHYMOL* ; 글린트=글린트*=Glint* ; 프레시안=프레시안*=freshian* ; 슈퍼타이=슈퍼타이*=수퍼타이*
+loreal | 로레알그룹 | 화장품 | https://www.loreal.com/ko-kr/korea/ https://www.cosmeticsbusiness.com/lor%C3%A9al-finalises-4-billion-acquisition-of-kering-beaute https://www.loreal.com/en/our-global-brands-portfolio/ | 랑콤=Lancôme=Lancome=랑콤*=Lancôme*=Lancome* ; 키엘=Kiehl's=키엘*=Kiehl's* ; 비오템=Biotherm=비오템*=Biotherm* ; 라로슈포제=La Roche-Posay=라로슈포제*=La Roche-Posay* ; 세라비=CeraVe=세라비*=CeraVe* ; 비쉬=VICHY=비쉬*=VICHY* ; 3CE=쓰리씨이=3CE*=쓰리씨이* ; 닥터지=Dr.G=닥터지*=Dr.G* ; 입생로랑 뷰티=YSL Beauty=YSL 뷰티=입생로랑 뷰티*=YSL Beauty*=YSL 뷰티* ; 슈에무라=shu uemura=슈에무라*=shu uemura* ; 케라스타즈=Kérastase=케라스타즈*=Kérastase* ; 스킨수티컬즈=SkinCeuticals=스킨수티컬즈*=SkinCeuticals* ; 크리드=Creed* ; 이솝=Aesop* ; 메이블린=Maybelline*=메이블린* ; 로레알파리=로레알 파리*=L'Oréal Paris* ; 어반디케이=Urban Decay*=어반디케이* ; 닉스=NYX*=닉스* ; 잇코스메틱스=IT Cosmetics*=잇코스메틱*
+estee | 에스티로더 컴퍼니즈 | 화장품, 향수 | https://www.elcompanies.com/en/our-brands | 에스티로더=Estée Lauder=Estee Lauder=에스티로더*=Estée Lauder*=Estee Lauder* ; 맥=MAC=M·A·C=M.A.C=M·A·C*=M.A.C* ; 클리닉=Clinique=크리니크=클리닉*=Clinique*=크리니크* ; 바비브라운=바비 브라운=Bobbi Brown=바비브라운*=바비 브라운*=Bobbi Brown* ; 조말론=조 말론 런던=조말론 런던=Jo Malone London=조말론*=조 말론 런던*=조말론 런던*=Jo Malone London* ; 르라보=르 라보=Le Labo=르라보*=르 라보*=Le Labo* ; 톰포드=톰포드 뷰티=TOM FORD=톰 포드=톰포드 뷰티*=톰포드*=TOM FORD*=톰 포드* ; 라메르=라 메르=La Mer=라메르*=라 메르*=La Mer* ; 아베다=Aveda=아베다*=Aveda* ; 디오디너리=디 오디너리=The Ordinary=디오디너리*=디 오디너리*=The Ordinary* ; 닥터자르트=Dr.Jart+*=닥터자르트*=닥터 자르트* ; 프레데릭 말=Editions de Parfums Frédéric Malle*=프레데릭말*=Frédéric Malle*=Frederic Malle*=프레데릭 말*=Editions de Parfums Frederic Malle=Portrait of a Lady ; 킬리안=KILIAN PARIS*=킬리안*=Kilian* ; 투페이스드=Too Faced*=투페이스드*
+puig | 푸이그 | 향수 | https://www.puig.com/en/brands/ | 바이레도=Byredo=바이레도*=Byredo* ; 펜할리곤스=Penhaligon's=펜할리곤스*=Penhaligon's* ; 라티잔 파퓨머=L'Artisan Parfumeur=라티잔 파퓨머*=L'Artisan Parfumeur* ; 샬롯틸버리=Charlotte Tilbury=샬롯틸버리*=Charlotte Tilbury* ; 캐롤리나 헤레라=Carolina Herrera=캐롤리나 헤레라*=Carolina Herrera* ; 장폴고티에=Jean Paul Gaultier=장폴고티에*=Jean Paul Gaultier*
+swatch | 스와치 그룹 | 시계 | https://en.wikipedia.org/wiki/The_Swatch_Group | 오메가=Omega ; 론진=Longines=론진*=Longines* ; 티쏘=Tissot=티쏘*=Tissot* ; 해밀턴=Hamilton ; 미도=Mido ; 라도=Rado ; 스와치=Swatch=스와치*=Swatch* ; 브레게=Breguet=브레게*=Breguet* ; 블랑팡=Blancpain=블랑팡*=Blancpain* ; 세르티나=Certina=세르티나*=Certina*
+richemont | 리치몬트 | 시계, 보석 | https://www.richemont.com/our-maisons/ | 까르띠에=Cartier=까르띠에*=Cartier* ; IWC=IWC 샤프하우젠=IWC Schaffhausen=IWC*=IWC 샤프하우젠*=IWC Schaffhausen* ; 예거르쿨트르=예거 르쿨트르=Jaeger-LeCoultre=예거르쿨트르*=예거 르쿨트르*=Jaeger-LeCoultre* ; 파네라이=Panerai=파네라이*=Panerai* ; 피아제=Piaget=피아제*=Piaget* ; 바쉐론 콘스탄틴=Vacheron Constantin=바쉐론 콘스탄틴*=Vacheron Constantin* ; 반클리프 아펠=반클리프앤아펠=Van Cleef & Arpels=반클리프 아펠*=반클리프앤아펠*=Van Cleef & Arpels* ; 몽블랑=Montblanc=몽블랑*=Montblanc* ; 지포어=G/FORE*=지포어* ; 랑에 운트 죄네=A. Lange & Söhne*=랑에운트죄네*=랑에 운트 죄네* ; 피터밀러=Peter Millar*=피터밀러* ; 끌로에=Chloé*=끌로에*
+lvmh | LVMH | 패션, 시계, 술 | https://en.wikipedia.org/wiki/LVMH https://www.lvmh.com/en/our-maisons | 루이비통=루이 비통=Louis Vuitton=루이비통*=루이 비통*=Louis Vuitton* ; 디올=크리스챤 디올=Christian Dior=Dior=디올*=크리스챤 디올*=Christian Dior*=Dior* ; 셀린느=셀린=Celine=셀린느*=셀린*=Celine* ; 펜디=Fendi=펜디*=Fendi* ; 로에베=Loewe=로에베*=Loewe* ; 지방시=Givenchy=지방시*=Givenchy* ; 불가리=Bulgari=Bvlgari=불가리*=Bulgari*=Bvlgari* ; 티파니=티파니앤코=Tiffany & Co.=티파니*=티파니앤코*=Tiffany & Co.* ; 태그호이어=TAG Heuer=태그호이어*=TAG Heuer* ; 위블로=Hublot=위블로*=Hublot* ; 제니스=Zenith ; 리모와=Rimowa=리모와*=Rimowa* ; 글렌모렌지=Glenmorangie=글렌모렌지*=Glenmorangie* ; 아드벡=Ardbeg=아드벡*=Ardbeg* ; 헤네시=Hennessy=헤네시*=Hennessy* ; 모엣샹동=모엣 샹동=Moët & Chandon=모엣샹동*=모엣 샹동*=Moët & Chandon* ; 세포라=Sephora=세포라*=Sephora* ; 베네피트=Benefit Cosmetics*=베네피트*=Benefit* ; 겔랑=Guerlain*=겔랑* ; 메이크업포에버=Make Up For Ever*=메이크업 포에버* ; 메종 프란시스 커정=Maison Francis Kurkdjian*=메종 프란시스 커정*=Baccarat Rouge 540*=바카라 루쥬 540* ; 아쿠아 디 파르마=Acqua di Parma*=아쿠아 디 파르마* ; 쇼메=Chaumet*=쇼메* ; 프레드=Fred Joaillier=프레드* ; 로로피아나=Loro Piana*=로로피아나* ; 클라우디 베이=Cloudy Bay*=클라우디 베이* ; 돔페리뇽=Dom Pérignon*=돔 페리뇽*=돔페리뇽* ; 뵈브클리코=Veuve Clicquot*=뵈브 클리코*=뵈브클리코* ; 벨루티=Berluti*=벨루티*
+kering | 케링 | 패션 | https://www.kering.com/en/houses/ https://www.keringeyewear.com/ | 구찌=Gucci=구찌*=Gucci* ; 생로랑=Saint Laurent=생로랑*=Saint Laurent* ; 보테가베네타=보테가 베네타=Bottega Veneta=보테가베네타*=보테가 베네타*=Bottega Veneta* ; 발렌시아가=Balenciaga=발렌시아가*=Balenciaga* ; 알렉산더맥퀸=McQueen=Alexander McQueen=알렉산더맥퀸*=McQueen*=Alexander McQueen* ; 부쉐론=Boucheron=부쉐론*=Boucheron* ; 린드버그=LINDBERG*=린드버그* ; 마우이짐=Maui Jim*=마우이짐*
+mars | 마즈 | 과자, 시리얼, 반려동물 사료 | https://www.mars.com/our-brands https://www.koreatimes.co.kr/business/companies/20260916/mars-korea-consolidates-kellogg-pringles-to-expand-snack-pet-care-portfolio | 로얄캐닌=Royal Canin=ROYAL CANIN ; 오리젠=ORIJEN=Orijen ; 아카나=ACANA=Acana ; 그리니즈=Greenies=GREENIES ; 시저=Cesar=CESAR ; 쉐바=Sheba=SHEBA ; 위스카스=Whiskas=WHISKAS ; 페디그리=Pedigree=PEDIGREE ; 뉴트로=Nutro=NUTRO ; 템테이션=Temptations=TEMPTATIONS ; 프링글스=Pringles* ; 스니커즈 초코바=Snickers* ; 엠앤엠즈=M&M's*=M&M's=엠앤엠* ; 켈로그=Kellogg=Kellogg's*=켈로그*=Kellogg*=농심켈로그*
+somni | 솜니그룹 | 침대 | https://somnigroup.com/our-portfolio/tempur-sealy/default.aspx | 템퍼=TEMPUR=Tempur=Tempur-Pedic=템퍼*=TEMPUR*=Tempur*=Tempur-Pedic* ; 씰리=Sealy=씰리침대=씰리코리아=씰리*=Sealy*=씰리침대*=씰리코리아* ; 스턴스앤포스터=Stearns & Foster=스턴스앤포스터*=Stearns & Foster*
+stokke | 스토케 | 아기용품 | https://www.prnewswire.com/news-releases/stokke-acquires-world-renowned-brand-babyzen-and-its-iconic-yoyo-stroller-301440219.html | 스토케=Stokke=스토케* ; 요요=베이비젠 요요=BABYZEN=YOYO=베이비젠=스토케 요요=요요*=베이비젠 요요*=BABYZEN*=YOYO*=베이비젠*=스토케 요요*
+goodbaby | 굿베이비 | 카시트, 유모차 | https://www.gbinternational.com.hk/ | 싸이벡스=CYBEX=Cybex=사이벡스=싸이벡스*=CYBEX*=Cybex*=사이벡스* ; gb=지비 ; 이븐플로=Evenflo=이븐플로*=Evenflo*
+ecovacs | 에코백스 그룹 | 청소가전 | https://www.ecovacs.com/global/newsroom/official-news/70 | 에코백스=ECOVACS=Ecovacs=에코백스*=ECOVACS*=Ecovacs* ; 티네코=TINECO=Tineco=티네코*=TINECO*=Tineco*
+sharkninja | 샤크닌자 | 가전 | https://www.sharkninja.com/ | 샤크=Shark=샤크* ; 닌자=Ninja=닌자*
+seb | 세브그룹 | 주방용품 | https://www.groupeseb.com/en | 테팔=Tefal=테팔*=Tefal* ; WMF=더블유엠에프=WMF*=더블유엠에프* ; 크룹스=Krups=크룹스*=Krups* ; 로벤타=Rowenta=로벤타*=Rowenta* ; 물리넥스=Moulinex=물리넥스*=Moulinex* ; 올클래드=올 클래드=All-Clad=올클래드*=올 클래드*=All-Clad*
+delonghi | 드롱기그룹 | 커피머신, 주방가전 | https://en.wikipedia.org/wiki/De'Longhi | 드롱기=De'Longhi=De’Longhi=DeLonghi=드롱기*=De'Longhi*=De’Longhi*=DeLonghi* ; 라마르조코=라 마르조코=La Marzocco=라마르조코*=라 마르조코*=La Marzocco*
+versuni | 버수니 | 커피머신, 주방가전 | https://www.versuni.com/ | 필립스 생활가전=필립스 가전=Philips Domestic Appliances ; 세코=Saeco=세코*=Saeco* ; 가찌아=가지아=Gaggia=가찌아*=가지아*=Gaggia*
+samsonite | 샘소나이트 | 여행 가방 | https://corporate.samsonite.com/en/home.html | 샘소나이트=쌤소나이트=Samsonite=샘소나이트*=쌤소나이트*=Samsonite* ; 투미=TUMI=Tumi=투미*=TUMI*=Tumi* ; 아메리칸투어리스터=아메리칸 투어리스터=American Tourister=아메리칸투어리스터*=아메리칸 투어리스터*=American Tourister*=아메리칸투어리스트*=아메리칸 투어리스트* ; 그레고리=Gregory=그레고리*=Gregory* ; 하이시에라=High Sierra=하이시에라*=High Sierra* ; 리포=Lipault=리포*=Lipault*
+deckers | 데커스 | 신발 | https://en.wikipedia.org/wiki/Deckers_Brands | 호카=HOKA=호카오네오네=호카*=HOKA*=호카오네오네* ; 어그=UGG=어그*=UGG* ; 테바=Teva=테바*=Teva*
+amer | 아머스포츠 | 아웃도어 | https://www.amersports.com/ | 아크테릭스=Arc'teryx=Arc’teryx=아크테릭스*=Arc'teryx*=Arc’teryx* ; 살로몬=Salomon=살로몬*=Salomon* ; 윌슨=Wilson=윌슨*=Wilson* ; 아토믹=Atomic=아토믹*=Atomic*
+vf | VF코퍼레이션 | 아웃도어, 신발 | https://www.vfc.com/brands | 노스페이스=The North Face=THE NORTH FACE=노스페이스*=The North Face*=THE NORTH FACE* ; 반스=Vans=반스*=Vans* ; 팀버랜드=Timberland=팀버랜드*=Timberland* ; 알트라=Altra=알트라*=Altra* ; 스마트울=Smartwool=스마트울*=Smartwool* ; 잔스포츠=JanSport*=잔스포츠*=잔스포트* ; 이스트팩=Eastpak*=이스트팩* ; 키플링=Kipling*=키플링* ; 아이스브레이커=icebreaker*=아이스브레이커*
+nike | 나이키 | 신발, 의류 | https://about.nike.com/en/company | 나이키=NIKE=Nike=나이키*=NIKE*=Nike* ; 조던=Jordan=에어조던=조던*=Jordan*=에어조던* ; 컨버스=Converse=컨버스*=Converse*
+pg | P&G | 생활용품 | https://www.pg.co.kr/brands/ | 질레트=Gillette=질레트*=Gillette* ; 오랄비=오랄-비=Oral-B=오랄비*=오랄-비*=Oral-B* ; 다우니=Downy=다우니*=Downy* ; 팬틴=Pantene=팬틴*=Pantene* ; 헤드앤숄더=헤드 앤 숄더=Head & Shoulders=헤드앤숄더*=헤드 앤 숄더*=Head & Shoulders* ; 페브리즈=Febreze=페브리즈*=Febreze* ; 팸퍼스=Pampers=팸퍼스*=Pampers* ; 브라운=Braun=브라운*=Braun* ; SK-II=에스케이투=SK-II*=에스케이투*
+haleon | 헤일리온 | 건강용품 | https://en.wikipedia.org/wiki/Haleon | 센트룸=Centrum=센트룸*=Centrum* ; 센소다인=Sensodyne=센소다인*=Sensodyne* ; 파로돈탁스=parodontax=Parodontax=파로돈탁스*=parodontax*=Parodontax* ; 폴리덴트=Polident=폴리덴트*=Polident* ; 애드빌=Advil=애드빌*=Advil* ; 볼타렌=Voltaren=볼타렌*=Voltaren*
+diageo | 디아지오 | 술 | https://www.diageo.com/en/our-brands/brand-explorer | 조니워커=조니 워커=Johnnie Walker=조니워커*=조니 워커*=Johnnie Walker* ; 싱글톤=더 싱글톤=The Singleton=싱글톤*=더 싱글톤*=The Singleton* ; 탈리스커=Talisker=탈리스커*=Talisker* ; 라가불린=Lagavulin=라가불린*=Lagavulin* ; 기네스=Guinness=기네스*=Guinness* ; 스미노프=Smirnoff=스미노프*=Smirnoff* ; 베일리스=Baileys=베일리스*=Baileys* ; 돈훌리오=돈 훌리오=Don Julio=돈훌리오*=돈 훌리오*=Don Julio* ; 불렛=Bulleit=불렛*=Bulleit* ; 텐커레이=탱커레이=Tanqueray=텐커레이*=탱커레이*=Tanqueray*
+pernod | 페르노리카 | 술 | https://www.pernod-ricard.com/en/brands | 발렌타인=Ballantine's=Ballantine’s=발렌타인*=Ballantine's*=Ballantine’s* ; 시바스리갈=시바스 리갈=Chivas Regal=시바스리갈*=시바스 리갈*=Chivas Regal* ; 글렌리벳=더 글렌리벳=The Glenlivet=글렌리벳*=더 글렌리벳*=The Glenlivet* ; 제임슨=Jameson=제임슨*=Jameson* ; 로얄살루트=로얄 살루트=Royal Salute=로얄살루트*=로얄 살루트*=Royal Salute* ; 앱솔루트=Absolut=앱솔루트*=Absolut* ; 아벨라워=Aberlour=아벨라워*=Aberlour* ; 비피터=Beefeater=비피터*=Beefeater*
+wgrant | 윌리엄그랜트앤선즈 | 술 | https://en.wikipedia.org/wiki/William_Grant_&_Sons | 글렌피딕=Glenfiddich=글렌피딕*=Glenfiddich* ; 발베니=더 발베니=The Balvenie=Balvenie=발베니*=더 발베니*=The Balvenie*=Balvenie* ; 몽키숄더=몽키 숄더=Monkey Shoulder=몽키숄더*=몽키 숄더*=Monkey Shoulder* ; 헨드릭스=Hendrick's=Hendrick’s=헨드릭스*=Hendrick's*=Hendrick’s* ; 그란츠=Grant's=Grant’s=그란츠*=Grant's*=Grant’s*
+suntory | 산토리글로벌스피리츠 | 술 | https://en.wikipedia.org/wiki/Suntory_Global_Spirits | 짐빔=짐 빔=Jim Beam=짐빔*=짐 빔*=Jim Beam* ; 메이커스마크=메이커스 마크=Maker's Mark=Maker’s Mark=메이커스마크*=메이커스 마크*=Maker's Mark*=Maker’s Mark* ; 야마자키=Yamazaki=야마자키*=Yamazaki* ; 히비키=Hibiki=히비키*=Hibiki* ; 하쿠슈=Hakushu=하쿠슈*=Hakushu* ; 라프로익=Laphroaig=라프로익*=Laphroaig* ; 보모어=Bowmore=보모어*=Bowmore* ; 가쿠빈=산토리 가쿠빈=Kakubin=가쿠빈*=산토리 가쿠빈*=Kakubin*
+kyowon | 교원그룹 | 교육, 생활가전 | https://www.kyowon.co.kr/ | 구몬학습=구몬=교원구몬 ; 빨간펜=교원 빨간펜=교원빨간펜 ; 웰스=교원웰스=교원 웰스 ; 여행이지=교원투어
+zigbang | 직방 | 부동산 앱 | https://byline.network/2018/04/12-10/ | 직방=Zigbang ; 호갱노노
+ably | 에이블리코퍼레이션 | 패션 앱 | https://ko.wikipedia.org/wiki/에이블리 https://lady.khan.co.kr/fashion/article/202403281811001 https://www.mt.co.kr/future/2025/03/26/2025032609345532220 | 에이블리=ABLY=ably ; 4910=사구일공 ; 아무드=amood
+iic | 아이아이컴바인드 | 안경, 향수 | https://ko.wikipedia.org/wiki/젠틀몬스터 | 젠틀몬스터=GENTLE MONSTER=Gentle Monster=젠틀몬스터*=GENTLE MONSTER*=Gentle Monster* ; 탬버린즈=TAMBURINS=Tamburins=탬버린즈*=TAMBURINS*=Tamburins* ; 누데이크=NUDAKE=Nudake=누데이크*=NUDAKE*=Nudake*
+luxottica | 에실로룩소티카 | 안경 | https://www.essilorluxottica.com/en/brands/eyewear/ | 레이밴=Ray-Ban=레이밴*=Ray-Ban*=레이벤* ; 오클리=Oakley=오클리*=Oakley* ; 올리버피플스=올리버 피플스=Oliver Peoples=올리버피플스*=올리버 피플스*=Oliver Peoples* ; 페르솔=Persol=페르솔*=Persol*
+match | 매치그룹 | 데이팅 앱 | https://mtch.com/ourcompany/ https://en.wikipedia.org/wiki/Match_Group | 틴더=Tinder ; 힌지=Hinge ; 아자르=Azar ; 오케이큐피드=OkCupid ; 페어즈=Pairs
+hyundai | 현대자동차그룹 | 자동차 | https://www.hyundai.co.kr/ | 현대자동차=현대차=현대=Hyundai*=현대*=현대자동차* ; 기아=Kia*=기아* ; 제네시스=Genesis*=제네시스*
+vw | 폭스바겐그룹 | 자동차 | https://www.volkswagen-group.com/en/brands-and-brand-groups-15811 | 폭스바겐=Volkswagen=폭스바겐*=Volkswagen* ; 아우디=Audi=아우디*=Audi* ; 포르쉐=Porsche=포르쉐*=Porsche* ; 벤틀리=Bentley=벤틀리*=Bentley* ; 람보르기니=Lamborghini=람보르기니*=Lamborghini* ; 스코다=Škoda=Skoda=스코다*=Škoda*=Skoda*
+bmw | BMW그룹 | 자동차 | https://www.bmwgroup.com/en/company.html | BMW=비엠더블유=BMW*=비엠더블유* ; 미니=MINI ; 롤스로이스=Rolls-Royce=롤스로이스*=Rolls-Royce*
+theborn | 더본코리아 | 음식점 | https://ko.wikipedia.org/wiki/더본코리아 | 빽다방=PAIK'S COFFEE ; 홍콩반점=홍콩반점0410 ; 새마을식당 ; 한신포차 ; 역전우동=역전우동0410 ; 본가
+dining | 다이닝브랜즈그룹 | 음식점 | https://career.rememberapp.co.kr/job/company/354477 | bhc=BHC=bhc치킨=BHC치킨 ; 아웃백=아웃백 스테이크하우스=아웃백스테이크하우스 ; 창고43 ; 큰맘할매순대국
+lgu | LG유플러스 | 알뜰폰 | https://ko.wikipedia.org/wiki/LG유플러스 https://ko.wikipedia.org/wiki/LG헬로비전 | U+유모바일=유모바일=U+ 유모바일=미디어로그 ; 헬로모바일=LG헬로모바일=LG헬로비전=LG 헬로모바일 ; LG유플러스=LG U+*=LG유플러스*=U+모바일원 ; LG헬로비전=헬로비전=헬로tv
+nestle | 네슬레 | 커피, 반려동물 사료 | https://en.wikipedia.org/wiki/List_of_Nestlé_brands | 네스프레소=Nespresso=네스프레소*=Nespresso* ; 돌체구스토=네스카페 돌체구스토=네스카페돌체구스토=Dolce Gusto=NESCAFÉ Dolce Gusto=돌체구스토*=네스카페 돌체구스토*=네스카페돌체구스토*=Dolce Gusto*=NESCAFÉ Dolce Gusto* ; 네스카페=Nescafé=Nescafe=네스카페*=Nescafé*=Nescafe* ; 퓨리나=Purina=퓨리나*=Purina* ; 프로플랜=퓨리나 프로플랜=Pro Plan=프로플랜*=퓨리나 프로플랜*=Pro Plan* ; 팬시피스트=Fancy Feast=팬시피스트*=Fancy Feast* ; 킷캣=KitKat=킷캣*=KitKat* ; 페리에=Perrier*=페리에* ; 산펠레그리노=S.Pellegrino*=산펠레그리노*=San Pellegrino*
+prada | 프라다 그룹 | 패션 | https://en.wikipedia.org/wiki/Prada | 프라다=Prada=프라다*=Prada* ; 미우미우=Miu Miu=미우미우*=Miu Miu* ; 베르사체=Versace=베르사체*=Versace* ; 처치스=Church's=처치스*
+tapestry | 태피스트리 | 패션 | https://www.tapestry.com/ | 코치=Coach ; 케이트스페이드=케이트 스페이드=kate spade=Kate Spade=케이트스페이드*=케이트 스페이드*=kate spade*=Kate Spade*
+acushnet | 아쿠쉬네트 | 골프 | https://en.wikipedia.org/wiki/Acushnet_Company | 타이틀리스트=Titleist=타이틀리스트*=Titleist* ; 풋조이=FootJoy=풋조이*=FootJoy* ; 스카티카메론=스카티 카메론=Scotty Cameron=스카티카메론*=스카티 카메론*=Scotty Cameron*
+dunlop | 스미토모고무 | 골프, 타이어 | https://en.wikipedia.org/wiki/Srixon https://en.wikipedia.org/wiki/Sumitomo_Rubber_Industries https://en.wikipedia.org/wiki/Dunlop_Sport | 스릭슨=SRIXON=Srixon=스릭슨*=SRIXON*=Srixon* ; 클리브랜드=Cleveland Golf=클리블랜드=클리브랜드*=클리블랜드* ; 젝시오=XXIO*=젝시오* ; 던롭=Dunlop*=던롭*
+ob | 오비맥주 | 맥주 | https://ko.wikipedia.org/wiki/오비맥주 | 카스=Cass=카스*=Cass* ; 한맥=HANMAC=한맥*=HANMAC* ; 버드와이저=Budweiser=버드와이저*=Budweiser* ; 호가든=Hoegaarden=호가든*=Hoegaarden* ; 스텔라아르투아=스텔라 아르투아=Stella Artois=스텔라아르투아*=스텔라 아르투아*=Stella Artois*=스텔라=스텔라*=Stella* ; 코로나=Corona=코로나 엑스트라*
+hitejinro | 하이트진로 | 맥주, 소주 | https://ko.wikipedia.org/wiki/하이트진로 | 테라=TERRA ; 켈리=Kelly=켈리* ; 하이트=Hite=하이트*=Hite* ; 참이슬=참이슬* ; 진로=진로이즈백=진로이즈백*
+lunicharm | LG유니참 | 생활용품 | https://ko.wikipedia.org/wiki/LG유니참 | 쏘피=소피=SOFY=쏘피*=소피*=SOFY* ; 바디피트=바디 피트=바디피트*=바디 피트* ; 마미포코=MamyPoko=마미포코*=MamyPoko*
+bsh | 보쉬지멘스가전 | 가전 | https://en.wikipedia.org/wiki/BSH_Hausgeräte | 보쉬=Bosch=보쉬*=Bosch* ; 지멘스=Siemens=지멘스*=Siemens* ; 가게나우=Gaggenau=가게나우*=Gaggenau*
+electrolux | 일렉트로룩스 그룹 | 가전 | https://www.electroluxgroup.com/en/ | 일렉트로룩스=Electrolux=일렉트로룩스*=Electrolux* ; AEG=아에게=AEG*=아에게*
+breville | 브레빌 그룹 | 커피머신 | https://en.wikipedia.org/wiki/Breville | 브레빌=Breville=브레빌*=Breville* ; 바라짜=Baratza=바라짜*=Baratza* ; 레릿=렐릿=Lelit=레릿*=렐릿*=Lelit*
+spc | SPC그룹 | 음식점 | https://ko.wikipedia.org/wiki/SPC그룹 | 파리바게뜨=파리바게트 ; 배스킨라빈스=배스킨라빈스31 ; 던킨=던킨도너츠 ; 파스쿠찌 ; 쉐이크쉑=쉑쉑버거 ; 파리크라상
+hanjin | 한진그룹 | 항공, 택배 | https://ko.wikipedia.org/wiki/한진그룹 | 대한항공=Korean Air*=대한항공* ; 아시아나항공=Asiana Airlines=아시아나=아시아나항공* ; 진에어=Jin Air ; 에어부산=Air Busan ; 에어서울=Air Seoul ; 한진택배=한진
+lufthansa | 루프트한자 그룹 | 항공 | https://en.wikipedia.org/wiki/Lufthansa_Group | 루프트한자=Lufthansa* ; 스위스항공=SWISS=Swiss International Air Lines ; 오스트리아항공=Austrian Airlines ; 유로윙스=Eurowings
+afklm | 에어프랑스-KLM | 항공 | https://en.wikipedia.org/wiki/Air_France–KLM | 에어프랑스=Air France* ; KLM=KLM 네덜란드항공 ; 트랜사비아=Transavia
+siagroup | 싱가포르항공 그룹 | 항공 | https://en.wikipedia.org/wiki/Singapore_Airlines | 싱가포르항공=Singapore Airlines* ; 스쿠트=Scoot=스쿠트항공
+avis | 에이비스버짓그룹 | 렌터카 | https://en.wikipedia.org/wiki/Avis_Budget_Group | 에이비스=Avis=AVIS=에이비스 렌터카 ; 버짓 렌터카=Budget Rent a Car=~Budget ; 집카=Zipcar
+hertz | 허츠 | 렌터카 | https://ir.hertz.com/ | 허츠=Hertz=허츠 렌터카 ; 달러 렌터카=Dollar Rent A Car=~Dollar ; 스리프티=Thrifty=스리프티 렌터카
+ehi | 엔터프라이즈 모빌리티 | 렌터카 | https://en.wikipedia.org/wiki/Enterprise_Mobility | 엔터프라이즈=Enterprise=엔터프라이즈 렌터카=Enterprise Rent-A-Car ; 내셔널 렌터카=National Car Rental=~National ; 알라모=Alamo=알라모 렌터카
+tripad | 트립어드바이저 그룹 | 여행 | https://en.wikipedia.org/wiki/Tripadvisor | 트립어드바이저=Tripadvisor ; 비아터=Viator ; 더포크=TheFork
+kakao | 카카오 | 메신저, 금융, 이동, 쇼핑 | https://www.kakaocorp.com/page/service/service https://ko.wikipedia.org/wiki/카카오엔터테인먼트 https://kakaostyle.com/ https://ko.wikipedia.org/wiki/카카오모빌리티 | 카카오톡=KakaoTalk ; 카카오뱅크=kakaobank* ; 카카오페이=kakaopay*=카카오페이* ; 카카오톡 선물하기=카카오톡선물하기=카카오 선물하기 ; 멜론=Melon ; 카카오페이지=KakaoPage ; 카카오웹툰 ; 지그재그=ZIGZAG ; 포스티=Posty ; 카카오맵 ; 카카오T=카카오 T*=카카오T*=카카오택시
+naver | 네이버 | 쇼핑, 부동산, 콘텐츠 | https://ko.wikipedia.org/wiki/네이버 https://www.navercorp.com/service | 네이버=NAVER ; 네이버 부동산=네이버부동산=네이버페이 부동산 ; 네이버 쇼핑=네이버쇼핑=네이버 가격비교=네이버플러스 스토어=네이버플러스스토어=스마트스토어=네이버 스마트스토어=네이버스마트스토어=네이버 쇼핑라이브=네이버 라이브 쇼핑=네이버쇼핑라이브=네이버 플러스 스토어=쇼핑라이브 ; 네이버페이=네이버 페이=Naver Pay ; 네이버 지도=네이버지도=네이버 예약 ; KREAM=네이버 크림=~크림 ; 네이버웹툰=네이버 웹툰 ; 스노우=SNOW ; 네이버 밴드=BAND
+toss | 토스 | 금융, 이동 | https://ko.wikipedia.org/wiki/비바리퍼블리카 https://news.mtn.co.kr/news-detail/2025052214113135542 https://tossmobile.co.kr/ | 토스=Toss ; 토스뱅크=Toss Bank ; 토스증권 ; 토스페이먼츠 ; 토스페이 ; 타다=TADA*=타다* ; 토스모바일
+grandopus | 신세계와 알리바바 합작회사 | 온라인 쇼핑 | https://news.bizwatch.co.kr/article/consumer/2026/11/13/0043 https://ko.wikipedia.org/wiki/G마켓 | G마켓=지마켓=Gmarket ; 옥션=Auction ; 알리익스프레스=AliExpress=알리
+connectwave | 커넥트웨이브 | 가격 비교, 쇼핑몰 | https://www.connectwave.co.kr/ | 다나와=Danawa ; 에누리=에누리닷컴 ; 플레이오토=PLAYAUTO ; 메이크샵=MakeShop ; 몰테일
+daou | 다우키움그룹 | 증권, 채용, 쇼핑몰 관리, 웹툰 | https://ko.wikipedia.org/wiki/다우기술 https://ko.wikipedia.org/wiki/키다리스튜디오 https://ko.wikipedia.org/wiki/사람인 https://jumpit.saramin.co.kr/ | 키움증권=키움 ; 사람인=Saramin ; 사방넷 ; 다우오피스 ; 뿌리오 ; 레진코믹스=레진=Lezhin ; 봄툰=Bomtoon ; 점핏=점핏*=Jumpit*
+shinsegae | 신세계그룹 | 유통, 커피, 패션 | https://www.shinsegaegroupnewsroom.com/ https://ko.wikipedia.org/wiki/이마트 https://ko.wikipedia.org/wiki/신세계인터내셔날 https://www.ibtomato.com/ExternalView.aspx?no=15827&type=1 https://www.sikorea.co.kr/ | 이마트=emart ; SSG닷컴=SSG.COM=쓱닷컴 ; W컨셉=W Concept=더블유컨셉 ; 스타벅스=Starbucks* ; 이마트24=emart24 ; 트레이더스 ; 노브랜드 ; 까사미아=신세계까사 ; 자주=JAJU ; 신세계백화점 ; 피코크=피코크*=PEACOCK* ; 비디비치=비디비치*=VIDIVICI* ; 연작=연작* ; 어뮤즈=어뮤즈*=AMUSE* ; 스튜디오 톰보이=스튜디오톰보이*=톰보이*=STUDIO TOMBOY*
+coupang | 쿠팡 | 온라인 쇼핑, 배달 | https://ko.wikipedia.org/wiki/쿠팡 https://zdnet.co.kr/view/?no=20260918171355 https://news.mtn.co.kr/news-detail/2026091815034364971 | 쿠팡=Coupang ; 쿠팡이츠=Coupang Eats ; 쿠팡플레이=Coupang Play ; 쿠팡 로켓프레시=로켓프레시=쿠팡로켓프레시 ; 파페치=Farfetch ; 코멧=코멧*=COMET* ; 탐사=탐사* ; 곰곰=곰곰* ; 홈플래닛=홈플래닛*
+sk | SK그룹 | 통신, 가전, 쇼핑 | https://ko.wikipedia.org/wiki/SK그룹 | SK텔레콤=SKT=SK Telecom ; SK브로드밴드=SK B tv=B tv=SK broadband* ; SK 7모바일=세븐모바일=SK세븐모바일=SK텔링크=SK 세븐모바일 ; 11번가=11st ; SK매직=SK인텔릭스=SK magic*=SK매직*=SK 매직* ; 스피드메이트 ; 티맵=T맵=TMAP=티맵 대리운전 서비스=티맵 대리=티맵대리
+sec | 삼성전자 | 가전, 오디오 | https://www.citybiz.co/article/749028/harman-completes-sound-united-acquisition/ | 삼성전자=삼성=Samsung=Samsung Electronics=삼성*=Samsung*=비스포크*=BESPOKE*=갤럭시*=Galaxy*=스마트싱스=SmartThings=갤럭시탭*=갤럭시북*=갤럭시버즈*=갤럭시워치*=갤럭시폴드*=갤럭시플립*=Z 폴드*=Z 플립*=Z폴드*=Z플립* ; 하만카돈=하만 카돈*=Harman Kardon* ; JBL=제이비엘=JBL* ; AKG=에이케이지=AKG* ; 바워스앤윌킨스=B&W=Bowers & Wilkins*=바워스 앤 윌킨스* ; 데논=Denon*=데논* ; 마란츠=Marantz*=마란츠* ; 폴크오디오=폴크 오디오=Polk Audio*=Polk
+samfin | 삼성생명 계열 | 보험, 증권, 카드 | https://ko.wikipedia.org/wiki/삼성그룹 | 삼성생명 ; 삼성화재=삼성화재해상보험 ; 삼성증권 ; 삼성카드=삼성카드* ; 삼성자산운용=KODEX*
+mirae | 미래에셋그룹 | 증권, 보험 | https://ko.wikipedia.org/wiki/미래에셋그룹 https://news.mtn.co.kr/news-detail/2026072317153153394 | 미래에셋증권 ; 미래에셋자산운용=TIGER* ; 미래에셋생명 ; 디지털엑스=코빗=Korbit
+hantu | 한국투자금융그룹 | 증권 | https://ko.wikipedia.org/wiki/한국투자금융지주 | 한국투자증권 ; 한국투자신탁운용=ACE* ; 한국투자저축은행
+kb | KB금융그룹 | 은행, 보험, 부동산 | https://ko.wikipedia.org/wiki/KB금융그룹 https://www.liivm.com/ | KB금융=KB금융지주 ; KB국민은행=국민은행=KB국민은행* ; KB증권 ; KB손해보험=KB손보 ; KB국민카드=KB국민카드* ; KB자산운용 ; KB라이프=KB라이프생명 ; KB부동산=KB 부동산 ; KB캐피탈 ; KB리브모바일=KB 리브모바일=리브모바일=리브엠=KB Liiv M
+shinhan | 신한금융그룹 | 은행, 카드 | https://ko.wikipedia.org/wiki/신한금융그룹 https://ko.wikipedia.org/wiki/신한은행 | 신한금융=신한금융지주 ; 신한은행 ; 신한카드=신한카드* ; 신한투자증권 ; 신한라이프 ; 신한자산운용=SOL ETF ; 제주은행 ; 땡겨요
+hana | 하나금융그룹 | 은행, 카드 | https://ko.wikipedia.org/wiki/하나금융그룹 https://ko.wikipedia.org/wiki/하나카드 | 하나금융지주=하나금융=하나금융그룹 ; 하나은행 ; 하나카드=하나카드* ; 하나증권 ; 트래블로그=하나 트래블로그=트래블로그 체크카드=하나카드 트래블로그=트래블로그*
+woori | 우리금융그룹 | 은행, 카드, 보험 | https://ko.wikipedia.org/wiki/우리금융그룹 https://www.wooriwonmobile.com/ | 우리금융지주=우리금융=우리금융그룹 ; 우리은행 ; 우리카드=우리카드*=우리 카드의정석*=카드의정석* ; 우리투자증권 ; 동양생명 ; ABL생명 ; 우리WON모바일=우리WON모바일*=우리원모바일
+nh | 농협 | 은행, 증권, 마트 | https://ko.wikipedia.org/wiki/NH농협금융지주 | NH농협은행=농협은행=NH농협 ; NH투자증권 ; NH농협금융지주=NH농협금융 ; NH농협카드=NH농협카드* ; NH농협생명 ; NH농협손해보험=NH농협손보
+hanwha | 한화그룹 | 보험, 외식 | https://ko.wikipedia.org/wiki/한화그룹 https://ko.wikipedia.org/wiki/아워홈 | 한화생명 ; 한화손해보험=한화손보 ; 캐롯=캐롯손해보험=캐롯손보 ; 한화투자증권 ; 한화자산운용 ; 아워홈 ; 한화리조트
+dbfin | DB그룹 | 보험, 증권 | https://ko.wikipedia.org/wiki/DB그룹 | DB손해보험=DB손보 ; DB생명 ; DB증권=DB금융투자
+meritz | 메리츠금융그룹 | 보험, 증권 | https://ko.wikipedia.org/wiki/메리츠금융지주 | 메리츠화재 ; 메리츠증권 ; 메리츠금융지주
+kyobo | 교보생명 | 보험, 서점 | https://ko.wikipedia.org/wiki/교보생명 | 교보생명 ; 교보증권 ; 교보라이프플래닛=교보라이프플래닛생명 ; 교보문고
+nhn | NHN | 결제, 쇼핑몰 | https://ko.wikipedia.org/wiki/NHN | NHN KCP=KCP ; 페이코=PAYCO ; 고도몰=고도몰5=NHN커머스 ; 샵바이=shop by ; 두레이=Dooray!=NHN두레이
+kg | KG그룹 | 결제, 자동차, 커피 | https://www.kggroup.co.kr/ | KG이니시스 ; KG모빌리티=KGM=KG모빌리티 토레스=KG모빌리티*=KGM* ; 할리스=HOLLYS=할리스커피
+binance | 바이낸스 | 가상자산 | https://www.khan.co.kr/article/202510161512001 | 바이낸스=Binance ; 고팍스=GOPAX
+lotte | 롯데그룹 = 롯데칠성 | 유통, 식음료, 호텔 | https://ko.wikipedia.org/wiki/롯데칠성음료 https://ko.wikipedia.org/wiki/롯데그룹 https://ko.wikipedia.org/wiki/롯데웰푸드 https://www.ceoscoredaily.com/page/view/2026042712260803604 https://news.bizwatch.co.kr/article/consumer/2026/04/27/0008 https://ko.wikipedia.org/wiki/호텔롯데 | 롯데온=롯데ON ; 롯데하이마트=하이마트 ; 롯데마트 ; 롯데홈쇼핑 ; 세븐일레븐=7-Eleven ; 롯데리아 ; 크리스피크림=크리스피크림도넛 ; 롯데호텔=롯데호텔* ; 칠성사이다 ; 아이시스=아이시스 8.0=아이시스8.0 ; 트레비 ; 핫식스=핫식스* ; 레쓰비 ; 칸타타 ; 밀키스 ; 클라우드 맥주=~클라우드=클라우드 생드래프트=클라우드 생 드래프트=클라우드 논알콜릭* ; 처음처럼 ; 새로 소주=처음처럼 새로=새로 살구 ; 빼빼로 ; 가나초콜릿=가나* ; 몽쉘 ; 꼬깔콘 ; 월드콘 ; 자일리톨 ; 시그니엘=시그니엘*=Signiel* ; 롯데리조트=롯데리조트* ; 빈츠=빈츠* ; 마가렛트=마가렛트* ; 칙촉=칙촉* ; 드림카카오=드림카카오*=드림 카카오* ; 나뚜루=나뚜루* ; 파스퇴르=파스퇴르* ; 롯데웰푸드=롯데제과=롯데웰푸드*=롯데푸드 ; 롯데칠성음료=롯데칠성=롯데칠성*
+cj | CJ그룹 | 식품, 외식, 쇼핑, 콘텐츠 | https://ko.wikipedia.org/wiki/CJ그룹 https://ko.wikipedia.org/wiki/CJ제일제당 https://ko.wikipedia.org/wiki/CJ푸드빌 https://dealsite.co.kr/articles/144887 https://view.asiae.co.kr/article/2026020423034312609 https://www.theguru.co.kr/news/article.html?no=89448 https://view.asiae.co.kr/en/article/2021032908300123413 https://cjnews.cj.net/?p=22711 | CJ제일제당=CJ=CJ*=CJ제일제당*=햇반* ; 비비고=비비고*=CJ 비비고* ; 고메=고메* ; 백설=백설*=CJ 백설* ; 해찬들=해찬들* ; 다시다 ; 올리브영=CJ올리브영 ; CJ온스타일 ; 티빙=TVING ; CGV ; CJ대한통운 ; 뚜레쥬르 ; 빕스=VIPS ; 더플레이스=더 플레이스 ; 제일제면소 ; 웨이크메이크=WAKEMAKE*=웨이크메이크* ; 바이오힐보=바이오힐 보*=바이오힐보*=BIOHEAL BOH* ; 브링그린=브링그린*=Bring Green* ; 아이디얼포맨=아이디얼 포 맨*=아이디얼포맨* ; 컬러그램=컬러그램*=colorgram* ; 오덴세=오덴세*=ODENSE*
+gs | GS그룹 | 편의점, 홈쇼핑 | https://ko.wikipedia.org/wiki/GS리테일 | GS25 ; GS더프레시=GS THE FRESH ; GS샵=GS SHOP
+dongwon | 동원그룹 | 식품 | https://www.dongwonfnb.com/ https://ko.wikipedia.org/wiki/동원홈푸드 | 동원F&B=동원=동원*=동원참치*=동원샘물* ; 양반=양반* ; 덴마크 우유=~덴마크=덴마크 요거트*=덴마크 드링킹*=덴마크 하이* ; 리챔 ; 비비드키친=비비드키친* ; 쎈쿡=쎈쿡*
+daesang | 대상 | 식품 | https://ko.wikipedia.org/wiki/대상_(기업) https://www.seoul.co.kr/news/2010/07/16/20100716049008 https://m.jobkorea.co.kr/company/43415476 | 청정원=대상=청정원*=순창=대상* ; 종가=종가집=종가* ; 미원 ; 복음자리=복음자리*
+maeil | 매일유업 | 유제품, 커피 | https://www.maeil.com/ | 매일유업=매일유업*=소화가잘되는우유=소화가 잘되는 우유*=바리스타룰스*=앱솔루트 분유=매일바이오=매일 바이오*=어메이징오트=어메이징 오트* ; 상하목장=상하목장* ; 폴바셋=Paul Bassett*
+binggrae | 빙그레 | 유제품, 빙과 | https://ko.wikipedia.org/wiki/빙그레 | 빙그레=빙그레*=바나나맛우유=투게더=메로나=닥터캡슐 ; 요플레=요플레* ; 부라보콘=해태아이스
+hy | hy | 발효유, 라면 | https://ko.wikipedia.org/wiki/팔도_(기업) | hy=한국야쿠르트=hy*=야쿠르트 ; 팔도=팔도*=팔도비빔면=비빔면=왕뚜껑*=틈새라면*=비락식혜
+dongsuh | 동서식품 | 커피, 시리얼 | https://ko.wikipedia.org/wiki/동서식품 | 맥심=Maxim*=맥심* ; 카누=KANU*=카누* ; 맥스웰하우스=맥스웰 하우스* ; 포스트 시리얼=포스트 그래놀라*=포스트 콘푸라이트*=포스트 오곡코코볼*=포스트 오곡*=Post Cereals ; 동서보리차=동서 보리차*
+coke | 코카콜라 | 음료 | https://www.coca-cola.com/kr/ko/brands | 코카콜라=Coca-Cola=코카콜라 제로* ; 스프라이트=Sprite* ; 씨그램=Seagram=씨그램* ; 토레타=토레타!* ; 파워에이드=Powerade* ; 조지아 커피=~Georgia=조지아 크래프트*=Georgia Coffee ; 환타 ; 미닛메이드
+danone | 다논 | 물, 분유, 요거트 | https://en.wikipedia.org/wiki/Danone | 에비앙=Evian* ; 볼빅=Volvic* ; 액티비아=Activia* ; 압타밀=Aptamil* ; 알프로=Alpro*
+pepsico | 펩시코 | 음료, 과자 | https://en.wikipedia.org/wiki/PepsiCo | 펩시=Pepsi* ; 게토레이=Gatorade* ; 도리토스=Doritos* ; 레이즈=Lay's* ; 치토스=Cheetos* ; 퀘이커=Quaker*=퀘이커*
+mondelez | 몬델리즈 | 과자 | https://www.mondelezinternational.com/our-brands/ | 오레오=Oreo* ; 리츠 크래커=~Ritz=Ritz Crackers*=리츠 크래커* ; 토블론=Toblerone* ; 밀카=Milka* ; 캐드버리=Cadbury* ; 벨비타=belVita*
+ferrero | 페레로 | 초콜릿, 시리얼 | https://www.ferrero.com/int/en/our-brands | 페레로로쉐=페레로 로쉐*=Ferrero Rocher* ; 누텔라=Nutella* ; 킨더=Kinder*=킨더* ; 틱택=Tic Tac*
+lindt | 린트그룹 | 초콜릿 | https://www.lindt-spruengli.com/about-us/brands | 린트=Lindt*=린트* ; 기라델리=Ghirardelli*=기라델리*
+genmills | 제너럴밀스 | 아이스크림, 시리얼 | https://en.wikipedia.org/wiki/General_Mills | 하겐다즈=Häagen-Dazs*=하겐다즈* ; 네이처밸리=네이처 밸리*=Nature Valley* ; 치리오스=Cheerios*
+crownhaitai | 크라운해태 | 과자 | https://ko.wikipedia.org/wiki/크라운해태홀딩스 | 크라운제과=크라운=쵸코하임*=초코하임*=쿠크다스*=크라운산도=버터와플=참쌀선과=빅파이 ; 해태제과=해태=해태*=홈런볼*=허니버터칩*=오예스*=맛동산=자유시간
+woongjin | 웅진그룹 | 교육, 상조 | https://ko.wikipedia.org/wiki/웅진씽크빅 https://ko.wikipedia.org/wiki/웅진그룹 | 웅진씽크빅=웅진 씽크빅 ; 웅진스마트올=스마트올 ; 프리드라이프=웅진프리드라이프 ; 북클럽=웅진북클럽
+heineken | 하이네켄 그룹 | 맥주 | https://www.theheinekencompany.com/our-brands | 하이네켄=Heineken* ; 타이거 맥주=Tiger Beer=타이거 라들러* ; 에델바이스=Edelweiss* ; 데스페라도스=Desperados*
+asahi | 아사히그룹 | 맥주 | https://www.asahigroup-holdings.com/en/brands/ | 아사히=Asahi*=아사히*=아사히 슈퍼 드라이* ; 필스너 우르켈=필스너우르켈=Pilsner Urquell* ; 코젤=Kozel*=코젤* ; 페로니=Peroni* ; 그롤쉬=Grolsch*
+carlsberg | 칼스버그 그룹 | 맥주 | https://www.carlsberggroup.com/products/ | 칼스버그=Carlsberg* ; 1664 블랑=크로넨버그 1664 블랑=1664 Blanc=크로넨버그 1664*=1664* ; 서머스비=Somersby* ; 그림버겐=Grimbergen*
+brownforman | 브라운포맨 | 위스키 | https://www.brown-forman.com/brands | 잭다니엘=잭 다니엘=Jack Daniel's*=잭다니엘스*=잭 다니엘스* ; 우드포드리저브=우드포드 리저브=Woodford Reserve* ; 글렌드로낙=Glendronach*=The GlenDronach*=글렌드로낙* ; 벤리악=Benriach*=벤리악*
+campari | 캄파리그룹 | 술 | https://en.wikipedia.org/wiki/Campari_Group | 캄파리=Campari* ; 아페롤=Aperol* ; 와일드터키=와일드 터키*=Wild Turkey*=와일드터키* ; 글렌그란트=글렌 그란트*=Glen Grant*=글렌그란트*
+remy | 레미코인트로 | 술 | https://www.remy-cointreau.com/en/brands/ | 레미마르탱=레미 마르탱=Rémy Martin* ; 코인트로=쿠앵트로=Cointreau* ; 브룩라디=Bruichladdich*
+conchaytoro | 콘차이토로 | 와인 | https://en.wikipedia.org/wiki/Concha_y_Toro | 디아블로=카시예로 델 디아블로=Casillero del Diablo* ; 돈멜초=돈 멜초*=Don Melchor* ; 트리벤토=Trivento*
+clio | 클리오 | 화장품 | https://www.cliocosmetic.com/ | 클리오=CLIO=클리오*=CLIO* ; 페리페라=peripera*=페리페라* ; 구달=goodal*=구달* ; 더마토리=더마토리*
+apr | 에이피알 | 화장품, 기기 | https://www.apr-in.com/ | 메디큐브=Medicube*=메디큐브* ; 에이프릴스킨=APRILSKIN*=에이프릴스킨* ; 포맨트=FORMENT*=포맨트* ; 글램디바이오
+aekyung | 애경산업 | 화장품, 세제 | https://ko.wikipedia.org/wiki/애경산업 | 에이지투웨니스=AGE 20's*=AGE20'S* ; 루나=LUNA=루나* ; 케라시스=Kerasys*=케라시스* ; 2080=2080* ; 트리오 ; 스파크 ; 리큐=LiQ* ; 울샴푸=울샴푸*
+able | 에이블씨엔씨 | 화장품 | https://www.able-cnc.com/ | 미샤=MISSHA*=미샤* ; 어퓨=A'PIEU*=어퓨* ; 초공진 ; 셀라피=셀라피*
+benow | 비나우 | 화장품 | https://benow.co.kr/ | 넘버즈인=numbuzin*=넘버즈인* ; 퓌=fwee*=퓌* ; 라이아=Lyia
+founders | 더파운더즈 | 화장품 | https://thefounders.kr/ | 아누아=Anua*=아누아* ; 프롬랩스=fromlabs* ; 프로젝트21
+ifamily | 아이패밀리에스씨 | 화장품 | https://ko.wikipedia.org/wiki/아이패밀리SC | 롬앤=rom&nd=Romand=롬앤*=Romand* ; 누즈=nuse*
+beiersdorf | 바이어스도르프 | 화장품 | https://en.wikipedia.org/wiki/Beiersdorf | 니베아=NIVEA*=니베아* ; 유세린=Eucerin*=유세린* ; 라프레리=La Prairie*
+naos | 나오스 | 화장품 | https://naos.com/en/our-brands/ | 바이오더마=Bioderma*=바이오더마* ; 인스티튜트에스테덤=에스테덤=Institut Esthederm*
+pfabre | 피에르파브르 | 화장품 | https://www.pierre-fabre.com/en/our-brands | 아벤느=Avène*=아벤느*=Avene* ; 듀크레이=Ducray* ; 클로란=Klorane* ; 르네휘테르=르네 휘테르=Rene Furterer*=René Furterer*=르네휘테르* ; 아더마=A-Derma*
+unilever | 유니레버 | 생활용품 | https://en.wikipedia.org/wiki/List_of_Unilever_brands https://en.wikipedia.org/wiki/Unilever https://unilever-ahc.career.greetinghr.com/o/166473 | 도브=Dove*=도브* ; 바세린=Vaseline*=바세린* ; 폰즈=Pond's* ; 더말로지카=Dermalogica* ; 폴라초이스=Paula's Choice*=폴라초이스* ; AHC=AHC*=카버코리아=A.H.C*
+edgewell | 에지웰 | 면도, 선케어 | https://edgewell.com/pages/our-brands | 쉬크=Schick*=쉬크* ; 윌킨슨 소드=Wilkinson Sword* ; 바나나보트=바나나 보트*=Banana Boat*
+kao | 가오 | 화장품, 생활용품 | https://en.wikipedia.org/wiki/Kao_Corporation | 비오레=Biore*=비오레*=Bioré* ; 큐렐=Curél*=Curel*=큐렐* ; 메리즈=Merries*=메리즈* ; 존프리다=John Frieda* ; 몰튼브라운=몰튼 브라운*=Molton Brown*
+shiseido | 시세이도 그룹 | 화장품 | https://corp.shiseido.com/en/brands/ | 시세이도=SHISEIDO*=시세이도* ; 나스=NARS*=나스* ; 끌레드뽀=끌레드뽀 보떼=Clé de Peau Beauté* ; 아네사=ANESSA*=아네사* ; 드렁크엘리펀트=Drunk Elephant*=드렁크 엘리펀트*
+bagofbaby | 도렐 | 유아용품 | https://en.wikipedia.org/wiki/Dorel_Industries | 맥시코시=Maxi-Cosi*=맥시코시* ; 퀴니=Quinny* ; 티니러브=Tiny Love*=티니러브* ; 세이프티퍼스트=Safety 1st*
+haier | 하이얼 스마트홈 | 가전 | https://en.wikipedia.org/wiki/Haier | 하이얼=Haier* ; GE어플라이언스=GE Appliances* ; 캔디=Candy ; 후버=Hoover*
+whirlpool | 월풀 | 가전 | https://en.wikipedia.org/wiki/Whirlpool_Corporation | 월풀=Whirlpool* ; 키친에이드=KitchenAid*=키친에이드* ; 메이태그=Maytag*
+newell | 뉴웰브랜즈 | 캠핑, 유아, 향초 | https://www.newellbrands.com/our-brands | 양키캔들=Yankee Candle* ; 우드윅=WoodWick* ; 콜맨=Coleman*=콜맨* ; 그라코=Graco*=그라코* ; 누크=NUK*=누크* ; 러버메이드=Rubbermaid* ; 샤피=Sharpie* ; 파카=Parker*=파카* ; 워터맨=Waterman*=워터맨* ; 컨티고=Contigo*=콘티고
+helen | 헬렌오브트로이 | 텀블러, 배낭, 주방 | https://www.helenoftroy.com/our-brands/ | 옥소=OXO*=옥소* ; 하이드로플라스크=하이드로 플라스크*=Hydro Flask* ; 오스프리=Osprey*=오스프리* ; 드라이바=Drybar*
+fiskars | 피스카스그룹 | 그릇, 주방, 정원 | https://www.fiskarsgroup.com/brands/ | 피스카스=Fiskars* ; 이딸라=iittala*=이딸라* ; 로얄코펜하겐=로얄 코펜하겐*=Royal Copenhagen* ; 웨지우드=Wedgwood*=웨지우드* ; 워터포드=Waterford* ; 아라비아핀란드=Arabia* ; 로얄덜튼=Royal Doulton*
+zwilling | 즈윌링 그룹 | 칼, 냄비 | https://en.wikipedia.org/wiki/Zwilling_J._A._Henckels | 즈윌링=쯔빌링=ZWILLING*=Zwilling J.A. Henckels=즈윌링* ; 헹켈=헨켈스=Henckels*=헹켈* ; 스타우브=STAUB*=스타우브* ; 발라리니=Ballarini* ; 미야비=Miyabi* ; 드마이어=Demeyere*=데메이어
+portmeirion | 포트메리온 그룹 | 그릇 | https://www.portmeiriongroup.com/our-brands | 포트메리온=Portmeirion* ; 스포드=Spode* ; 로얄우스터=Royal Worcester*
+lixil | 릭실 | 욕실 | https://www.lixil.com/en/about/brands.html | 그로에=GROHE*=그로에* ; 아메리칸 스탠다드=아메리칸스탠다드=American Standard* ; 이낙스=INAX*
+hdgreen | 현대백화점그룹 | 가구, 패션 | https://www.thehandsome.com/ https://ko.wikipedia.org/wiki/지누스 | 현대리바트=리바트=현대 리바트* ; 지누스=ZINUS*=지누스* ; 타임=TIME ; 시스템=SYSTEM ; 마인=MINE ; 현대홈쇼핑 ; 현대백화점
+anker | 앤커 이노베이션스 | 충전기, 오디오 | https://en.wikipedia.org/wiki/Anker_Innovations | 앤커=Anker*=앤커* ; 사운드코어=Soundcore*=사운드코어* ; 유피=eufy*=유피* ; 네뷸라=Nebula*
+xiaomi | 샤오미 | 전자기기 | https://en.wikipedia.org/wiki/Xiaomi | 샤오미=Xiaomi*=샤오미* ; 레드미=Redmi*=레드미* ; 포코=POCO*=포코*
+apple | 애플 | 전자기기 | https://en.wikipedia.org/wiki/Beats_Electronics | 애플=Apple*=애플*=아이폰*=iPhone*=에어팟*=AirPods*=아이패드*=iPad*=맥북*=MacBook*=애플워치* ; 비츠=Beats*
+google | 구글 | 검색, 기기 | https://en.wikipedia.org/wiki/Fitbit https://en.wikipedia.org/wiki/Google_Nest | 구글=Google*=구글*=Pixel*=Nest* ; 핏빗=Fitbit* ; 유튜브=YouTube*=유튜브*
+logitech | 로지텍 | 컴퓨터 주변기기 | https://en.wikipedia.org/wiki/Logitech | 로지텍=Logitech*=로지텍* ; 얼티밋이어스=Ultimate Ears*=얼티밋 이어스*
+corsair | 커세어 | 컴퓨터 주변기기 | https://en.wikipedia.org/wiki/Corsair_Gaming | 커세어=Corsair*=커세어* ; 엘가토=Elgato*=엘가토* ; 파나텍=Fanatec*
+hpinc | HP | 컴퓨터 | https://en.wikipedia.org/wiki/HP_Inc. | HP=HP* ; 하이퍼엑스=HyperX*=하이퍼엑스* ; 폴리=Poly*
+dell | 델 | 컴퓨터 | https://en.wikipedia.org/wiki/Dell | 델=Dell*=델* ; 에일리언웨어=Alienware*=에일리언웨어*
+lenovo | 레노버 | 컴퓨터, 전화 | https://en.wikipedia.org/wiki/Lenovo | 레노버=Lenovo*=레노버* ; 모토로라=Motorola*=모토로라* ; 씽크패드=ThinkPad* ; 리전=Legion*
+sony | 소니 | 전자기기 | https://en.wikipedia.org/wiki/Sony | 소니=Sony*=소니* ; 플레이스테이션=PlayStation*=플레이스테이션* ; 인존=INZONE*
+panasonic | 파나소닉 | 가전, 카메라 | https://en.wikipedia.org/wiki/Panasonic | 파나소닉=Panasonic*=파나소닉* ; 테크닉스=Technics*=테크닉스* ; 루믹스=LUMIX*=루믹스*
+fuji | 후지필름 | 카메라 | https://en.wikipedia.org/wiki/Fujifilm | 후지필름=Fujifilm*=후지필름* ; 인스탁스=instax*=인스탁스*
+henkel | 헨켈 | 세제 | https://en.wikipedia.org/wiki/Henkel | 퍼실=Persil*=퍼실* ; 프릴=Pril* ; 슈바르츠코프=Schwarzkopf*=슈바르츠코프* ; 록타이트=Loctite*
+reckitt | 레킷 | 생활용품 | https://www.reckitt.com/our-brands/ | 데톨=Dettol*=데톨* ; 피니시=Finish*=피니시* ; 스트렙실=Strepsils* ; 개비스콘=Gaviscon* ; 듀렉스=Durex*=듀렉스* ; 비트 제모=Veet*=Veet
+scj | SC존슨 | 생활용품 | https://en.wikipedia.org/wiki/S._C._Johnson_&_Son https://en.wikipedia.org/wiki/Ecover | 지퍼락=Ziploc*=지퍼락* ; 글레이드=Glade*=글레이드* ; 메소드=method*=메소드* ; 윈덱스=Windex* ; 에코버=Ecover*=에코버*
+mmm | 3M | 생활용품 | https://en.wikipedia.org/wiki/3M https://en.wikipedia.org/wiki/Scotch-Brite | 3M=3M* ; 스카치브라이트=스카치 브라이트*=Scotch-Brite* ; 포스트잇=Post-it* ; 코맨드=Command*
+fastretail | 패스트리테일링 | 옷 | https://www.fastretailing.com/eng/group/ | 유니클로=UNIQLO=유니클로* ; GU=지유 ; 띠어리=Theory
+inditex | 인디텍스 | 옷 | https://www.inditex.com/itxcomweb/en/en/group/brands | 자라=ZARA=ZARA* ; 마시모두띠=마시모 두띠=Massimo Dutti ; 풀앤베어=Pull&Bear ; 버쉬카=Bershka ; 자라홈=ZARA HOME
+hm | H&M 그룹 | 옷 | https://hmgroup.com/brands/ | H&M=에이치앤엠 ; COS=코스 ; 아르켓=ARKET ; 앤아더스토리즈=& Other Stories=앤 아더 스토리즈 ; 위크데이=Weekday
+eland | 이랜드 | 옷, 주얼리, 외식 | https://ko.wikipedia.org/wiki/이랜드그룹 | 스파오=SPAO ; 미쏘=MIXXO ; 후아유=WHO.A.U ; 로엠=ROEM ; 로이드=Lloyd=LLOYD ; 오에스티=OST ; 클루=CLUE ; 라템=LATEM ; 슈펜=SHOOPEN ; 애슐리=애슐리퀸즈=애슐리 퀸즈 ; 자연별곡 ; 뉴코아아울렛 ; 폴더=FOLDER ; 에블린=EBLIN
+shinsung | 신성통상 | 옷 | https://ko.wikipedia.org/wiki/신성통상 | 탑텐=TOPTEN10=탑텐10=TOPTEN ; 지오지아=ZIOZIA ; 앤드지=ANDZ ; 올젠=OLZEN
+ssfashion | 삼성물산 패션부문 | 옷 | https://www.ssfshop.com/ | 에잇세컨즈=8SECONDS=8 seconds ; 빈폴=BEANPOLE=빈폴* ; 갤럭시 신사복=GALAXY LIFESTYLE=갤럭시 라이프스타일 ; 로가디스=ROGATIS ; 구호=KUHO ; 준지=JUUN.J ; 비이커=BEAKER ; 르베이지=LEBEIGE
+lf | LF | 옷 | https://ko.wikipedia.org/wiki/LF_(기업) | 헤지스=HAZZYS=헤지스* ; 닥스=DAKS=닥스* ; 마에스트로=MAESTRO ; 알레그리=allegri ; 질스튜어트뉴욕=질스튜어트=JILL STUART ; 바네사브루노=Vanessa Bruno ; 아떼 ; 던스트=Dunst
+kolon | 코오롱FnC | 옷 | https://www.kolonmall.com/ | 코오롱스포츠=KOLON SPORT=코오롱스포츠* ; 캠브리지멤버스=캠브리지 멤버스 ; 시리즈=series ; 커스텀멜로우 ; 럭키슈에뜨 ; 슈콤마보니=SUECOMMA BONNIE ; 쿠론=COURONNE ; 골든베어=Golden Bear
+sisun | 시선인터내셔널 | 옷 | https://www.sisun.com/ | 미샤 여성복=MICHAA ; 잇미샤=it MICHAA=잇 미샤
+bava | 바바패션 | 옷 | https://www.babafashion.co.kr/ | 지고트=JIGOTT ; 아이잗바바=IZZAT BABA ; 더아이잗=더 아이잗=THE IZZAT
+daehyun | 대현 | 옷 | https://daehyuninside.com/ https://ko.wikipedia.org/wiki/대현_(기업) | 모조에스핀=MOJO.S.PHINE ; 듀엘=DEWL ; 주크=ZOOC ; 씨씨콜렉트=CC collect ; 블루페페=BLUPEPE
+indongfn | 인동에프엔 | 옷 | https://www.indongfn.com/ | 쉬즈미스=SHESMISS ; 리스트=LIST ; 시스티나=SISTINA
+crisfc | 크리스에프앤씨 | 골프옷 | http://www.creas.co.kr/ | 파리게이츠=PEARLY GATES ; 마스터바니=마스터바니 에디션=MASTER BUNNY EDITION ; 세인트앤드류스=ST ANDREWS ; 팬텀=FANTOM
+k2group | K2그룹 | 아웃도어 | https://www.k2group.co.kr/ | K2=케이투=K2* ; 아이더=EIDER=아이더* ; 다이나핏=DYNAFIT=다이나핏* ; 노르디스크=NORDISK=노르디스크* ; 와이드앵글=WIDE ANGLE=와이드앵글*
+youngone | 블랙야크 | 아웃도어 | https://www.blackyak.com/ | 블랙야크=BLACKYAK=블랙야크* ; 나우=NAU
+descente | 데상트코리아 | 스포츠 옷 | https://www.descentekorea.co.kr/ | 데상트=DESCENTE=데상트*=DESCENTE* ; 르꼬끄 스포르티브=르꼬끄=le coq sportif=르꼬끄* ; 먼싱웨어=MUNSINGWEAR ; 엄브로=UMBRO=엄브로* ; 데상트골프=데상트 골프*
+thenature | 더네이쳐홀딩스 | 옷 | https://ko.wikipedia.org/wiki/더네이쳐홀딩스 | 내셔널지오그래픽=내셔널지오그래픽 어패럴=NATIONAL GEOGRAPHIC=내셔널지오그래픽* ; 마크곤잘레스=마크 곤잘레스=Mark Gonzales ; 브롬톤 런던=BROMPTON LONDON
+bcave | 비케이브 | 옷 | https://www.bcave.co.kr/ | 커버낫=COVERNAT=커버낫* ; 리=Lee=Lee* ; 와키윌리=WACKY WILLY ; 토니호크=TONY HAWK
+asics | 아식스 | 신발 | https://en.wikipedia.org/wiki/Asics | 아식스=ASICS*=아식스* ; 오니츠카타이거=오니츠카 타이거=Onitsuka Tiger*
+wolverine | 울버린월드와이드 | 신발 | https://www.wolverineworldwide.com/our-brands/ | 머렐=Merrell*=머렐* ; 써코니=Saucony*=써코니* ; 스웨티베티=Sweaty Betty ; 울버린 부츠=~Wolverine=Wolverine Boots ; 캣 풋웨어=CAT FOOTWEAR
+crocs | 크록스 | 신발 | https://en.wikipedia.org/wiki/Crocs | 크록스=Crocs*=크록스* ; 헤이듀드=HEYDUDE*
+columbia | 컬럼비아 스포츠웨어 | 아웃도어 | https://en.wikipedia.org/wiki/Columbia_Sportswear | 컬럼비아=Columbia*=컬럼비아* ; 마운틴하드웨어=마운틴 하드웨어=Mountain Hardwear ; 소렐=SOREL*=소렐* ; 프라나=prAna
+pvh | PVH | 옷 | https://www.pvh.com/brands | 캘빈클라인=캘빈 클라인=Calvin Klein*=CK=캘빈클라인* ; 타미힐피거=타미 힐피거=Tommy Hilfiger*=타미힐피거*
+moncler | 몽클레르 그룹 | 옷 | https://en.wikipedia.org/wiki/Moncler | 몽클레르=몽클레어=Moncler* ; 스톤아일랜드=스톤 아일랜드=Stone Island*
+otb | OTB 그룹 | 옷 | https://en.wikipedia.org/wiki/OTB_Group | 메종마르지엘라=메종 마르지엘라=Maison Margiela* ; 질샌더=질 샌더=Jil Sander ; 마르니=Marni ; 디젤=Diesel ; 빅터앤롤프=빅터 앤 롤프=Viktor&Rolf
+smcp | SMCP | 옷 | https://www.smcp.com/en/brands/ | 산드로=Sandro ; 마쥬=Maje ; 끌로디피에로=끌로디 피에로=Claudie Pierlot ; 퓨잡=Fursac
+capri | 카프리홀딩스 | 가방 | https://www.capriholdings.com/ | 마이클코어스=마이클 코어스=Michael Kors*=마이클코어스* ; 지미추=지미 추=Jimmy Choo*
+rolex | 롤렉스 | 시계 | https://en.wikipedia.org/wiki/Rolex | 롤렉스=Rolex* ; 튜더=Tudor*=튜더*
+citizen | 시티즌 | 시계 | https://en.wikipedia.org/wiki/Citizen_Watch | 시티즌=Citizen*=시티즌* ; 부로바=불로바=Bulova* ; 프레드릭콘스탄트=프레드릭 콘스탄트=Frederique Constant* ; 알피나=Alpina
+seiko | 세이코그룹 | 시계 | https://en.wikipedia.org/wiki/Seiko | 세이코=Seiko*=세이코* ; 그랜드세이코=그랜드 세이코=Grand Seiko*
+casio | 카시오 | 시계, 악기 | https://en.wikipedia.org/wiki/Casio | 카시오=CASIO*=카시오* ; 지샥=G-SHOCK=지샥*=G-SHOCK*=카시오 지샥* ; 베이비지=Baby-G
+fossil | 파슬그룹 | 시계 | https://en.wikipedia.org/wiki/Fossil_Group | 파슬=Fossil* ; 스카겐=Skagen*
+safilo | 사필로 | 안경 | https://en.wikipedia.org/wiki/Safilo | 카레라=Carrera ; 폴라로이드 아이웨어=Polaroid ; 스미스=Smith*
+geely | 지리홀딩그룹 | 자동차 | https://en.wikipedia.org/wiki/Geely_Holding | 볼보=볼보자동차=Volvo*=볼보* ; 폴스타=Polestar*=폴스타* ; 지커=ZEEKR*=지커* ; 로터스 자동차=Lotus Cars
+toyota | 토요타그룹 | 자동차 | https://en.wikipedia.org/wiki/Toyota | 토요타=Toyota*=도요타=토요타* ; 렉서스=Lexus*=렉서스*
+stellantis | 스텔란티스 | 자동차 | https://en.wikipedia.org/wiki/Stellantis | 지프=Jeep*=지프* ; 푸조=Peugeot*=푸조* ; 시트로엥=Citroën* ; 피아트=FIAT* ; 마세라티=Maserati*=마세라티* ; 알파로메오=Alfa Romeo*
+gm | GM | 자동차 | https://en.wikipedia.org/wiki/General_Motors | 쉐보레=Chevrolet*=쉐보레* ; 캐딜락=Cadillac*=캐딜락* ; GMC=GMC*
+jlr | 타타자동차 | 자동차 | https://en.wikipedia.org/wiki/Tata_Motors | 랜드로버=Land Rover*=랜드로버*=레인지로버* ; 재규어=Jaguar*=재규어*
+benz | 메르세데스-벤츠 그룹 | 자동차 | https://en.wikipedia.org/wiki/Mercedes-Benz_Group | 메르세데스-벤츠=벤츠=메르세데스 벤츠=Mercedes-Benz*=메르세데스-벤츠*=벤츠* ; 마이바흐=메르세데스-마이바흐=Maybach ; 메르세데스-AMG=AMG
+michelin | 미쉐린 | 타이어 | https://en.wikipedia.org/wiki/Michelin | 미쉐린=Michelin*=미쉐린* ; BF굿리치=BFGoodrich*
+bridgestone | 브리지스톤 | 타이어 | https://en.wikipedia.org/wiki/Bridgestone | 브리지스톤=Bridgestone*=브리지스톤* ; 파이어스톤=Firestone*
+hankook | 한국앤컴퍼니그룹 | 타이어, 자동차 부품 | https://ko.wikipedia.org/wiki/한국타이어앤테크놀로지 https://ko.wikipedia.org/wiki/한국앤컴퍼니 https://en.wikipedia.org/wiki/Hankook_Tire | 한국타이어=한국타이어앤테크놀로지=Hankook*=한국타이어*=한국 벤투스*=한국 키너지* ; 라우펜=Laufenn*=라우펜* ; 한국아트라스비엑스=아트라스비엑스=아트라스BX=한국 배터리 ; 한온시스템
+eastman | 이스트만 | 썬팅 필름 | https://www.eastman.com/en/products/brands | 루마=LLumar*=루마*=루마썬팅 ; 브이쿨=V-KOOL*=브이쿨*=VKOOL ; 후퍼옵틱=Huper Optik*=후퍼옵틱* ; 썬텍=SunTek*=선텍
+clarios | 클라리오스 | 배터리 | https://www.clarios.com/brands | 바르타=VARTA* ; 옵티마 배터리=~Optima=Optima Batteries
+callaway | 캘러웨이 | 골프 | https://en.wikipedia.org/wiki/Callaway_Golf_Company | 캘러웨이=Callaway*=캘러웨이* ; 오디세이 퍼터=~Odyssey=Odyssey Golf=오디세이 골프 ; 트래비스매튜=TravisMathew
+head | 헤드 | 라켓, 스키 | https://en.wikipedia.org/wiki/Head_(company) | 헤드=HEAD*=Head*=헤드* ; 티롤리아=Tyrolia*
+giant | 자이언트그룹 | 자전거 | https://www.giantgroup-cycling.com/en | 자이언트=Giant*=자이언트* ; 리브=Liv* ; 카덱스=CADEX*
+mattel | 마텔 | 장난감 | https://en.wikipedia.org/wiki/Mattel | 바비=Barbie*=바비* ; 핫휠=Hot Wheels*=핫휠* ; 피셔프라이스=Fisher-Price*=피셔프라이스* ; 메가블럭=MEGA* ; 우노=UNO
+hasbro | 해즈브로 | 장난감 | https://en.wikipedia.org/wiki/Hasbro | 플레이도=Play-Doh*=플레이도* ; 너프=NERF*=너프* ; 트랜스포머=Transformers* ; 모노폴리=Monopoly* ; 젠가=Jenga
+spinmaster | 스핀마스터 | 장난감 | https://www.spinmaster.com/en-US/brands | 퍼피구조대=PAW Patrol* ; 멜리사앤더그=멜리사 앤 더그=Melissa & Doug* ; 키네틱샌드=Kinetic Sand* ; 루빅스큐브=Rubik's*
+britax | 브라이택스 | 유아용품 | https://en.wikipedia.org/wiki/Britax | 브라이택스=Britax*=브라이택스* ; 봅=BOB Gear
+gen | 젠디지털 | 보안 | https://www.gendigital.com/us/en/ | 노턴=Norton*=노턴 360=노턴* ; 어베스트=Avast*=아바스트=어베스트* ; 아비라=Avira*=아비라* ; AVG=AVG* ; 씨클리너=CCleaner* ; 라이프락=LifeLock
+kape | 케이프테크놀로지스 | VPN | https://en.wikipedia.org/wiki/Kape_Technologies | 익스프레스VPN=ExpressVPN* ; 사이버고스트=CyberGhost*=사이버고스트 VPN ; 프라이빗 인터넷 액세스=Private Internet Access*=PIA=PIA VPN ; 젠메이트=ZenMate
+nord | 노드시큐리티 | VPN | https://nordsecurity.com/ https://en.wikipedia.org/wiki/Nord_Security | 노드VPN=NordVPN* ; 서프샤크=Surfshark*=서프샤크 VPN ; 노드패스=NordPass* ; 노드락커=NordLocker ; 노드레이어=NordLayer
+adobe | 어도비 | 그림, 영상 | https://en.wikipedia.org/wiki/Adobe_Inc. | 어도비=Adobe*=어도비* ; 포토샵=Photoshop*=포토샵* ; 일러스트레이터=Illustrator* ; 프리미어 프로=프리미어프로=Premiere* ; 라이트룸=Lightroom*=라이트룸* ; 파이어플라이=Firefly ; 비핸스=Behance ; 프레임아이오=Frame.io
+microsoft | 마이크로소프트 | 업무, 게임 | https://en.wikipedia.org/wiki/List_of_Microsoft_software | 마이크로소프트=Microsoft*=마이크로소프트*=MS* ; 링크드인=LinkedIn* ; 깃허브=GitHub* ; 엑스박스=Xbox* ; 마인크래프트=Minecraft* ; 원노트=OneNote ; 원드라이브=OneDrive ; 팀즈=Teams ; 아웃룩=Outlook
+salesforce | 세일즈포스 | 업무 | https://en.wikipedia.org/wiki/Salesforce | 세일즈포스=Salesforce* ; 슬랙=Slack* ; 태블로=Tableau* ; 뮬소프트=MuleSoft
+atlassian | 아틀라시안 | 업무 | https://en.wikipedia.org/wiki/Atlassian | 지라=Jira* ; 컨플루언스=Confluence* ; 트렐로=Trello* ; 로움=Loom* ; 비트버킷=Bitbucket ; 아크=Arc=아크 브라우저
+bending | 벤딩스푼스 | 앱 | https://bendingspoons.com/ | 에버노트=Evernote* ; 위트랜스퍼=WeTransfer* ; 비메오=Vimeo* ; 밋업=Meetup ; 코무트=Komoot* ; 리미니=Remini* ; 스트림야드=StreamYard ; 이벤트브라이트=Eventbrite
+bytedance | 바이트댄스 | 영상, 업무 | https://en.wikipedia.org/wiki/ByteDance | 틱톡=TikTok* ; 캡컷=CapCut* ; 레몬8=Lemon8 ; 라크=Lark* ; 두바오=Doubao
+meta | 메타 | 소셜 | https://en.wikipedia.org/wiki/Meta_Platforms | 인스타그램=Instagram* ; 페이스북=Facebook* ; 스레드=Threads ; 왓츠앱=WhatsApp* ; 메타 퀘스트=Meta Quest*=퀘스트*
+canva | 캔바 | 그림 | https://en.wikipedia.org/wiki/Canva | 캔바=Canva* ; 어피니티=Affinity* ; 레오나르도AI=Leonardo.Ai*
+estsoft | 이스트소프트 | 프로그램 | https://ko.wikipedia.org/wiki/이스트소프트 | 알약=ALYac ; 알집=ALZip ; 알캡처 ; 알씨 ; 이스트시큐리티 ; 앨런=Alan ; 줌닷컴=zum
+mediawill | 미디어윌 | 생활정보, 채용, 부동산 | https://www.ddaily.co.kr/page/view/2026011215151574713 | 알바천국 ; 벼룩시장=벼룩시장 구인구직=벼룩시장부동산 ; 다방
+remember | 리멤버앤컴퍼니 | 채용 | https://wowtale.net/2022/07/28/44121/ | 리멤버=Remember ; 자소설닷컴 ; 슈퍼루키=superookie
+megastudy | 메가스터디교육 | 교육 | https://ko.wikipedia.org/wiki/메가스터디교육 https://ko.wikipedia.org/wiki/메가스터디 | 메가스터디=메가스터디교육 ; 엠베스트 ; 엘리하이=엘리하이 키즈 ; 메가공무원=넥스트공무원 ; 메가엠디=메가MD
+daesungedu | 디지털대성 | 교육 | https://www.mt.co.kr/article/2026030613283354336 | 대성마이맥=마이맥 ; 한우리=한우리독서토론논술=한우리 독서토론논술 ; 이감=이감국어
+dayone | 데이원컴퍼니 | 교육 | https://ko.wikipedia.org/wiki/데이원컴퍼니 | 패스트캠퍼스=Fast Campus ; 콜로소=Coloso ; 레모네이드 ; 스노우볼
+daekyo | 대교 | 교육 | https://www.daekyo.com/ | 눈높이=대교 눈높이=눈높이* ; 차이홍 ; 솔루니 ; 대교 써밋=써밋
+chunjae | 천재교육 | 교육 | https://www.chunjae.co.kr/ | 밀크T=천재교육 밀크T=밀크T* ; 셀파 ; 해법수학=해법* ; 우등생
+visang | 비상교육 | 교육 | https://ko.wikipedia.org/wiki/비상교육 https://www.visang.com/ | 온리원=비상교육 온리원 ; 와이즈캠프=비상교육 와이즈캠프 ; 완자 ; 오투
+bonif | 본아이에프 | 외식 | https://www.bonif.co.kr/ | 본죽=본죽&비빔밥=본죽앤비빔밥 ; 본도시락 ; 본설=본설렁탕 ; 멘지
+genesis | 제너시스BBQ | 외식 | https://www.genesiskorea.co.kr/ | BBQ=비비큐=BBQ치킨=제너시스BBQ ; 닭익는마을 ; 우쿠야
+bkr | 비케이알 | 외식 | https://ko.wikipedia.org/wiki/비케이알 | 버거킹=Burger King=버거킹* ; 팀홀튼=팀홀튼스=Tim Hortons
+sonofamily | 소노트리니티그룹 | 리조트, 항공, 상조 | https://ko.wikipedia.org/wiki/대명소노그룹 https://www.newsis.com/view/NISX20260806_0003739080 | 트리니티항공=티웨이항공=T'way Air=티웨이 ; 소노캄=소노캄* ; 소노벨=소노벨* ; 쏠비치=쏠비치* ; 비발디파크=비발디파크* ; 소노펠리체=소노펠리체* ; 델피노=델피노* ; 소노펫=소노펫* ; 소노아임레디=대명아임레디=대명스테이션=소노스테이션
+kc | 킴벌리클라크 | 생활용품 | https://en.wikipedia.org/wiki/Kenvue https://www.yuhan-kimberly.co.kr/ | 하기스=HUGGIES*=하기스* ; 크리넥스=Kleenex*=크리넥스* ; 좋은느낌=좋은느낌* ; 화이트 ; 그린핑거=그린핑거* ; 디펜드=Depend*=디펜드* ; 스카트=Scott*=스카트* ; 뉴트로지나=Neutrogena*=뉴트로지나* ; 아비노=Aveeno*=아비노* ; 리스테린=Listerine*=리스테린* ; 존슨즈베이비=존슨즈 베이비*=존슨즈*=Johnson's Baby* ; 타이레놀=Tylenol* ; 니코레트=Nicorette*
+musinsa | 무신사 | 패션 앱 | https://ko.wikipedia.org/wiki/무신사 | 무신사=MUSINSA=무신사 스토어 ; 무신사 스탠다드=MUSINSA STANDARD=무신사스탠다드* ; 29CM=이십구센티미터
+kt | KT | 알뜰폰, 콘텐츠 | https://ko.wikipedia.org/wiki/KT https://ko.wikipedia.org/wiki/KT_M모바일 https://ko.wikipedia.org/wiki/KT에스테이트 https://www.remarkvill.com/ | KT M모바일=KT엠모바일=케이티엠모바일=M모바일 ; KT스카이라이프=스카이라이프모바일=스카이라이프 모바일=skylife모바일=스카이라이프=skylife ; 지니뮤직=지니=genie ; 밀리의서재=밀리의 서재 ; 케이뱅크=Kbank=K뱅크 ; KT=KT*=케이티 ; 지니TV=지니 TV=올레TV ; 리마크빌=REMARK VILL*=리마크빌*
+neopharm | 네오팜 | 화장품 | https://www.neopharm.co.kr/ | 제로이드=ZEROID*=제로이드* ; 아토팜=ATOPALM*=아토팜* ; 더마비=Derma:B*=더마비* ; 리얼베리어=Real Barrier*=리얼베리어*
+donga | 동아제약 | 의약품, 생활 | https://ko.wikipedia.org/wiki/동아제약 | 박카스=박카스* ; 가그린=가그린* ; 파티온=FATION*=파티온* ; 템포=템포*
+dongkook | 동국제약 | 의약품, 화장품 | https://ko.wikipedia.org/wiki/동국제약 | 센텔리안24=Centellian24*=센텔리안24*=동국제약 센텔리안24* ; 마데카솔=마데카솔* ; 인사돌=인사돌* ; 동국제약=동국제약*
+bbia | 삐아 | 화장품 | https://www.bbia.co.kr/ | 삐아=BBIA*=삐아* ; 이글립스=eglips*=이글립스* ; 에딧비=edit.b*=에딧비* ; 어바웃톤=About Tone*=어바웃톤*
+kkn | 깨끗한나라 | 생활용품 | https://www.kleannara.com/ | 깨끗한나라=깨끗한나라* ; 순수한면=순수한면* ; 보솜이=보솜이*
+nutrione | 뉴트리원 | 건강식품 | https://nutrione.co.kr/ | 뉴트리원=뉴트리원* ; 비비랩=비비랩*=BB LAB*
+oa | 오아 | 생활가전 | https://www.newswire.co.kr/newsRead.php?no=1048365 | 오아=OA*=오아* ; 보아르=VOAR*=보아르* ; 삼대오백=삼대오백*
+locknlock | 락앤락 | 주방용품 | https://ko.wikipedia.org/wiki/락앤락 | 락앤락=LocknLock*=락앤락*=LOCK&LOCK* ; 제니퍼룸=JENNIFEROOM*=제니퍼룸*
+sempio | 샘표 | 식품 | https://ko.wikipedia.org/wiki/샘표 | 샘표=샘표* ; 폰타나=폰타나*=Fontana* ; 질러=질러* ; 티아시아=티아시아* ; 연두
+dongaotsuka | 동아오츠카 | 음료 | https://ko.wikipedia.org/wiki/동아오츠카 https://www.donga-otsuka.co.kr/ | 포카리스웨트=포카리스웨트*=포카리* ; 라인바싸=라인바싸* ; 나랑드사이다=나랑드사이다*=나랑드 사이다* ; 오로나민C=오로나민C*
+sbd | 스탠리블랙앤데커 | 공구 | https://en.wikipedia.org/wiki/Stanley_Black_%26_Decker | 스탠리 공구=~Stanley ; 디월트=DEWALT*=디월트*=DeWALT* ; 블랙앤데커=Black & Decker*=Black+Decker*=블랙앤데커* ; 크래프츠맨=Craftsman*=크래프츠맨*
+millerknoll | 밀러놀 | 가구 | https://en.wikipedia.org/wiki/MillerKnoll | 허먼밀러=Herman Miller*=허먼밀러*=허먼 밀러* ; 헤이=HAY ; 놀 가구=Knoll* ; 무토=Muuto*=무토*
+riedel | 리델 | 와인잔 | https://en.wikipedia.org/wiki/Riedel_(glass_manufacturer) https://www.derstandard.at/story/1798517/riedel-uebernimmt-nachtmann-und-spiegelau | 리델=Riedel*=리델* ; 슈피겔라우=Spiegelau*=슈피겔라우* ; 나흐트만=Nachtmann*=나흐트만*
+lactalis | 락탈리스 | 유제품 | https://www.fonterra.com/nz/en/our-stories/media/fonterra-completes-sale-of-mainland-group-to-lactalis.html https://en.wikipedia.org/wiki/Lactalis | 앵커 버터=Anchor=앵커버터 ; 프레지덩=Président*=프레지덩*=프레지던트* ; 갈바니=Galbani*=갈바니*
+v3 | V3 고메 | 차, 커피 | https://www.v3gourmet.com/ | TWG=TWG Tea*=TWG티*=TWG* ; 바샤커피=Bacha Coffee*=바샤커피*
+sazerac | 사제락 | 술 | https://en.wikipedia.org/wiki/Sazerac_Company | 버팔로 트레이스=Buffalo Trace*=버팔로 트레이스*=버팔로트레이스* ; 이글레어=Eagle Rare*=이글레어* ; 블랑톤=Blanton's*=블랑톤*=블랑톤스*
+heavenhill | 헤븐힐 | 술 | https://en.wikipedia.org/wiki/Heaven_Hill | 에반 윌리엄스=Evan Williams*=에반 윌리엄스*=에반윌리엄스* ; 엘라이저 크레이그=Elijah Craig*=엘라이저 크레이그*=일라이저 크레이그*
+puma | 푸마 | 스포츠 | https://en.wikipedia.org/wiki/Puma_(brand) | 푸마=Puma*=푸마*=PUMA* ; 코브라 골프=Cobra Golf*=코브라=Cobra*
+elevate | 엘리베이트 아웃도어 컬렉티브 | 스키 | https://shop-eat-surf-outdoor.com/2022/02/k2-mdv-holdings-to-become-elevate-outdoor-collective-effective-immediately/ https://elevateoutdoorcollective.com/ | K2 스키=K2 Sports*=K2 Skis=K2스키=~K2 ; 볼클=Völkl*=볼클*=뵐클* ; 마커=Marker ; 라이드 스노보드=RIDE Snowboards=Ride=~RIDE
+authentic | 어센틱 브랜즈 그룹 | 패션 | https://en.wikipedia.org/wiki/Authentic_Brands_Group | 브룩스브라더스=Brooks Brothers*=브룩스브라더스*=브룩스 브라더스* ; 리복=Reebok*=리복* ; 챔피온=Champion*=챔피온* ; 락포트=Rockport*=락포트* ; 퀵실버=Quiksilver*=퀵실버* ; 빌라봉=Billabong*=빌라봉* ; 스파이더=Spyder*=스파이더*
+fnf | F&F | 패션 | https://v.daum.net/v/20250508101209813 https://www.jobplanet.co.kr/contents/news-6441 https://viva100.com/article/20260813501311 | MLB ; 디스커버리 익스페디션=디스커버리=디스커버리*=Discovery Expedition* ; 바닐라코=바닐라코*=BANILA CO*=바닐라 코* ; 듀베티카=DUVETICA*=듀베티카* ; 세르지오타키니=SERGIO TACCHINI*=세르지오타키니*=세르지오 타키니*
+shinwon | 신원 | 옷 | https://www.sw.co.kr/ | 지이크=SIEG*=지이크* ; 베스띠벨리=BESTI BELLI*=베스띠벨리* ; 씨 (여성복)=SI ; 이사베이=ISABEY*=이사베이*
+sejung | 세정 | 옷 | https://heraldk.com/?p=2449211 https://economist.co.kr/article/view/ecn202607010037 https://dealsite.co.kr/articles/137199 | 디디에두보=DIDIER DUBOT*=디디에두보*=디디에 두보*=Didier Dubot* ; 올리비아로렌=올리비아로렌* ; 웰메이드=웰메이드*
+samchuly | 삼천리자전거 | 자전거 | https://ko.wikipedia.org/wiki/삼천리자전거 | 삼천리자전거=삼천리* ; 첼로=CELLO*=첼로* ; 레스포=레스포*
+assa | 아사아블로이 | 도어락 | https://en.wikipedia.org/wiki/Assa_Abloy https://assaabloy.com/kr/en/about-us/assa-abloy-opening-solutions-korea https://www.boannews.com/media/view.asp?idx=119131 | 게이트맨=게이트맨*=Gateman* ; 예일 도어락=Yale=Yale Assure Lock*
+jollibee | 졸리비 | 커피, 식당 | https://www.ddaily.co.kr/page/view/2026021909181352395 https://www.wikitree.co.kr/articles/1186235 | 컴포즈커피=컴포즈 커피*=컴포즈커피* ; 샤브올데이=샤브올데이* ; 커피빈=커피빈*=Coffee Bean*
+work24 | 고용노동부 | 일자리 | https://m.work24.go.kr/cm/c/d/0110/retrieveSiteItcn.do https://www.korea.kr/news/policyNewsView.do?newsId=148931296 | 고용24=고용24*=고용이십사 ; 워크넷=워크넷*
+costco | 코스트코 | 쇼핑 | https://ko.wikipedia.org/wiki/코스트코 | 코스트코=Costco*=코스트코* ; 커클랜드=코스트코 커클랜드*=Kirkland*=커클랜드*
+churchdwight | 처치앤드와이트 | 생활용품 | https://en.wikipedia.org/wiki/Church_%26_Dwight | 테라브레스=TheraBreath*=테라브레스* ; 워터픽=Waterpik*=워터픽* ; 바티스트=Batiste*=바티스트* ; 암앤해머=Arm & Hammer*=암앤해머*
+kwangjuyo | 광주요그룹 | 그릇, 술 | https://ko.wikipedia.org/wiki/광주요 | 광주요=광주요* ; 화요=화요*
+dreame | 드리미 | 생활가전 | https://en.wikipedia.org/wiki/Dreame_Technology | 드리미=Dreame*=드리미* ; 모바=MOVA*=모바*
+harim | 하림그룹 | 식품, 쇼핑 | https://ko.wikipedia.org/wiki/하림그룹 https://www.insight.co.kr/news/454577 | 하림=하림* ; 더미식=더미식*=The미식* ; NS홈쇼핑=NS홈쇼핑* ; 푸디버디=푸디버디*
+lion | 라이온코리아 | 생활용품 | https://www.lionkorea.co.kr/ | 시스테마=시스테마*=Systema* ; 비트 세제=~비트 ; 참그린=참그린* ; 아이깨끗해=아이! 깨끗해*=아이깨끗해*
+mandom | 맨담 | 화장품 | https://en.wikipedia.org/wiki/Mandom | 갸스비=Gatsby*=갸스비* ; 비페스타=Bifesta*=비페스타* ; 루시도엘=Lucido-L*=루시도엘*
+magnum | 매그넘 아이스크림 컴퍼니 | 아이스크림 | https://en.wikipedia.org/wiki/The_Magnum_Ice_Cream_Company | 벤앤제리스=Ben & Jerry's*=벤앤제리스* ; 매그넘=Magnum*=매그넘*
+epson | 세이코엡손 | 프린터, 시계 | https://en.wikipedia.org/wiki/Seiko_Epson | 엡손=Epson*=엡손*=EPSON* ; 오리엔트 시계=Orient=오리엔트*=오리엔트스타*=Orient*
+brandx | 브랜드엑스코퍼레이션 | 패션 | https://www.brandxcorp.com/ | 젝시믹스=XEXYMIX*=젝시믹스* ; 젤라또팩토리=젤라또팩토리* ; 휘아=휘아*
+tbh | TBH글로벌 | 옷 | https://ko.wikipedia.org/wiki/TBH글로벌 | 마인드브릿지=MIND BRIDGE*=마인드브릿지* ; 베이직하우스=BASIC HOUSE*=베이직하우스* ; 쥬시쥬디=JUCY JUDY*=쥬시쥬디*
+continental | 콘티넨탈 | 타이어 | https://en.wikipedia.org/wiki/Continental_AG | 콘티넨탈=Continental*=콘티넨탈* ; 제너럴타이어=General Tire*=제너럴타이어*
+purefishing | 퓨어피싱 | 낚시 | https://en.wikipedia.org/wiki/Pure_Fishing | 아부가르시아=Abu Garcia*=아부가르시아* ; 버클리 낚시=Berkley ; 펜 낚시=Penn ; 플루거=Pflueger*=플루거*

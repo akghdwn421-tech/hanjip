@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
+import { many } from '../src/core.mjs';
 
 const walk = (dir) =>
   fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
@@ -91,10 +92,11 @@ test('옛 이름은 날짜, 근거, AI가 적은 말을 함께 보인다', () =>
 
 test('화면의 수는 자료의 수와 같다', () => {
   const home = words(pages.find((p) => p.file === 'dist/index.html').html);
-  assert.ok(home.includes(`질문 ${site.questions}개 가운데 ${site.twin}개에 한집이 있습니다`));
+  assert.ok(home.includes(`질문 ${many(site.questions)}개 가운데 ${site.twin}개에 한집이 있습니다`));
   assert.ok(home.includes(`AI 답 ${site.gone.answers}개가 없어진 이름을 적었습니다`));
-  const twice = site.models.reduce((s, m) => s + m.twice, 0);
-  assert.ok(home.includes(`가운데 ${twice}개가 한 회사를 두 번 적었습니다`));
+  const alleys = words(pages.find((p) => p.file === 'dist/alleys/index.html').html);
+  const [answers, twice] = ['answers', 'twice'].map((k) => site.models.reduce((s, m) => s + m[k], 0));
+  assert.ok(alleys.includes(`AI 답 ${many(answers)}개 가운데 ${twice}개가 한 회사를 두 번 적었습니다`));
 });
 
 test('사이트맵은 색인할 쪽과 같다', () => {

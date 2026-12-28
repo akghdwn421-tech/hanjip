@@ -1,10 +1,12 @@
-// 또 만나면 끝(/walk/)의 화면 조각. 첫 시간은 쪽을 만들 때, 그다음 시간과 끝난 뒤는 브라우저가 그린다
-import { escape as esc, josa } from './core.mjs';
-import { clockText, dial } from './day.mjs';
+// 또 만나면 끝의 화면 조각. 첫 시간은 쪽을 만들 때, 그다음 시간과 끝난 뒤는 브라우저가 그린다
+import { instead, places } from './ask.mjs';
+import { and, escape as esc, josa } from './core.mjs';
+import { clockText, dial, sky } from './day.mjs';
 import { cast, door, hash, knob } from './doors.mjs';
+import { figure, nick } from './folk.mjs';
 import { genrank } from './genrank.mjs';
 import { house } from './houses.mjs';
-import { ending } from './walk.mjs';
+import { ending, favorite, ranked } from './walk.mjs';
 
 /** 문 모양은 이름마다, 방은 회사마다 정한다. 몇 시간 뒤에 다시 만나도 벽지와 살림이 같다 */
 function looks(names, homes) {
@@ -20,12 +22,28 @@ export function heaven(steps, i) {
 <ol class="way" aria-label="문 ${steps.length}개 가운데 ${i + 1}번째">${way.join('')}</ol>`;
 }
 
-/** 담: AI 에게 한 질문이 적힌 표지판과 문 여섯 */
-export function wall({ ask }, i, homes) {
+/** 그 문을 가장 먼저 적은 AI 들이 문 앞에 서 있다 */
+function crowd(here, ais) {
+  const names = and(here.map((ai) => esc(nick(ais[ai]))));
+  const people = here.map((ai) => `<i data-ai="${ai}">${figure(ai)}</i>`).join('');
+  return `<span class="crowd" style="--n:${here.length}" aria-hidden="true">${people}</span>${here.length ? `<span class="sr">${josa(names, '이', '가')} 먼저 추천한 문</span>` : ''}`;
+}
+
+/** 담: AI 에게 한 질문이 적힌 표지판과 문 여섯. walking 은 그 AI 가 아직 걷고 있는지 알려 준다 */
+export function wall({ ask }, i, { homes, ais }, walking = () => true) {
   const look = looks(ask.names, homes);
-  const doors = ask.names.map((n, j) => knob(n, `s${i}_${j}`, look[j]));
+  const doors = ask.names.map((n, j) => {
+    const here = Object.keys(ais).filter((ai) => walking(ai) && favorite(ask, ai) === n);
+    return knob(n, `s${i}_${j}`, look[j], '', crowd(here, ais));
+  });
   return `<a class="road" href="${genrank.question(ask.slug)}" target="_blank" rel="noopener"><q>${esc(ask.text)}</q><small>GenRank.com 질문, AI가 많이 적은 여섯 이름</small></a><div class="street">${doors.join('')}</div>`;
 }
+
+/** 같은 길을 걷는 사람들: 나와 AI 여섯. 끝나면 이름에 줄이 그이고 끝난 시각이 적힌다 */
+export const folk = (ais) =>
+  `<ul class="folk" id="folk" aria-label="같은 길을 걷는 사람들">${[['me', '나'], ...ais.map((m, ai) => [ai, nick(m)])]
+    .map(([id, name]) => `<li data-who="${id}">${figure(id)}<b>${esc(name)}</b><small></small></li>`)
+    .join('')}</ul>`;
 
 /** 또 만난 집: 먼저 두드린 문과 방금 두드린 문이 한 지붕 아래에 있다 */
 function reunion(first, last, { homes, who, links }) {
@@ -39,36 +57,120 @@ function reunion(first, last, { homes, who, links }) {
   return `<div class="scene gathered" style="--m:3"><div class="homes">${inner}</div></div>`;
 }
 
+const linked = (name, links) => (links[name] ? `<a href="${links[name]}">${esc(name)}</a>` : esc(name));
+
 /** 지나온 문 하나: 시각, 이름과 주인, GenRank.com 질문과 기록 */
 function visit({ t, act, ask, name, home }, { who, links }) {
-  const title = links[name] ? `<a href="${links[name]}">${esc(name)}</a>` : esc(name);
   const owner = who[home] && who[home] !== name ? `, ${esc(who[home])} 집` : '';
   const count = `${ask.n[name]}개`;
   const record = ask.gr[name] ? `<a href="${genrank.brand(ask.gr[name])}">${count}</a>` : count;
-  return `<li><b>${clockText(t)}<small>${esc(act)}</small></b><span>${title}${owner}<small><a href="${genrank.question(ask.slug)}">${esc(ask.text)}</a></small><small>AI 답 ${ask.answers}개 중 ${record}가 적었습니다</small></span></li>`;
+  return `<li><b>${clockText(t)}<small>${esc(act)}</small></b><span>${linked(name, links)}${owner}<small><a href="${genrank.question(ask.slug)}">${esc(ask.text)}</a></small><small>AI 답 ${ask.answers}개 중 ${record}가 적었습니다</small></span></li>`;
+}
+
+/** 걸은 사람 하나가 어디서 어떻게 끝났는지: 시각, 문, 까닭 */
+export function howFar({ met, again, end }, steps, { who, links }) {
+  if (!again) return ['밤까지', `문 ${met.length}개`, '주인이 모두 다릅니다'];
+  const last = met.at(-1);
+  const when = clockText(steps[end].t);
+  if (again.name === last.name) return [when, linked(last.name, links), `${clockText(again.t)}에도 고른 문입니다`];
+  return [when, `${linked(again.name, links)}, ${linked(last.name, links)}`, `둘 다 ${esc(who[last.home])} 집입니다`];
+}
+
+/** 멀리 간 차례. me 가 있으면 그 사이에 나를 끼운다 */
+function standing(runners, me, steps, page) {
+  const list = ranked(me ? [...runners, { ...me, ai: -1 }] : runners);
+  const rows = list.map((r) => {
+    const [when, doors, why] = howFar(r, steps, page);
+    const id = r.ai < 0 ? 'me' : r.ai;
+    const name = r.ai < 0 ? '나' : page.ais[r.ai];
+    return `<li${r.ai < 0 ? ' class="me"' : ''}>${figure(id)}<b>${when}<small>${esc(name)}</small></b><span>${doors}<small>${why}</small></span></li>`;
+  });
+  return `<ol class="race">${rows.join('')}</ol>`;
+}
+
+/** 끝난 자리에서 AI 에게 다시 물을 말: 이미 만난 회사를 빼고 같은 것을 다시 추천받는다 */
+function askAgain(first, last, { who }) {
+  const text = instead({ text: last.ask.text, owner: who[last.home] || last.name, used: first.name });
+  const links = places.map(([name, to]) => `<a href="${esc(to(text))}" target="_blank" rel="noopener">${name}</a>`);
+  return `<section><h2>AI에게 다시 물을 말</h2>
+<p class="box" id="ask">${esc(text)}</p>
+<div class="bs"><button class="btn line" data-take="ask">문장 복사</button></div>
+<p class="src">바로 묻기: ${links.join(', ')}</p></section>`;
+}
+
+/** 같은 회사 없이 밤까지 가는 목록. 궁금한 사람만 펴 본다 */
+function wayOut(picks, steps, { homes, who, links }) {
+  const owner = (n) => (who[homes[n]] && who[homes[n]] !== n ? who[homes[n]] : '');
+  const rows = picks.map(
+    (n, i) =>
+      `<li><b>${clockText(steps[i].t)}<small>${esc(steps[i].act)}</small></b><span>${linked(n, links)}${owner(n) ? `<small>${esc(owner(n))}</small>` : ''}</span></li>`,
+  );
+  const text = picks.map((n, i) => `${clockText(steps[i].t)} ${n}${owner(n) ? `(${owner(n)})` : ''}`).join('\n');
+  return `<section><details class="out"><summary class="btn line">같은 회사 없이 밤까지 가는 길 보기</summary>
+<p class="lead">AI가 추천한 이름만으로 짰고, ${picks.length}곳의 주인이 모두 다릅니다.</p>
+<ul class="rows">${rows.join('')}</ul>
+<div class="bs"><button class="btn line" data-take="list">이 목록 복사</button></div>
+<p id="list" hidden>${esc(text)}</p></details></section>`;
 }
 
 /**
- * 끝난 뒤: 어디서 끝났는지, 또 만난 집, 지나온 문.
- * luck 은 아무 문이나 두드린 하루와 견준 말, led 는 AI 말만 따라간 하루의 결과다
+ * 끝난 뒤: 어디서 끝났는지, 또 만난 집, AI 여섯과 견준 차례, 다시 물을 말, 지나온 문.
+ * me 는 내 하루다. AI 만 보낸 날에는 없다. lead 는 첫 줄 아래에 적을 말이다
  */
-export function finale(day, { luck, led, best }, page) {
-  const { met, again } = day;
-  const { title, text } = ending(day, page.who);
-  const shown = again && again.name !== met.at(-1).name;
-  return `<section class="first"><p class="count">${title}</p><p class="say">${esc(text)}</p>
-<p class="lead">${luck} ${esc(led)}${best ? ` ${best}` : ''}</p></section>
-${shown ? reunion(again, met.at(-1), page) : ''}
-<div class="bs"><button class="btn" id="retry">이 길 다시 걷기</button><button class="btn line" id="other">다른 길로</button><button class="btn line" id="send">결과 보내기</button></div>
-<section><h2>지나온 문</h2><ul class="rows">${met.map((m) => visit(m, page)).join('')}</ul></section>`;
+export function finale({ me, runners, steps, picks, lead }, page) {
+  const best = ranked(runners);
+  const top = best.filter((r) => r.end === best[0].end);
+  const { title, text } = me
+    ? ending(me, page.who)
+    : {
+        title: best[0].again
+          ? `가장 오래 간 AI도 ${clockText(steps[best[0].end].t)}에 끝났습니다`
+          : `${josa(and(top.map((r) => nick(page.ais[r.ai]))), '이', '가')} 밤까지 갔습니다`,
+        text: '',
+      };
+  const last = me?.met.at(-1);
+  const again = me?.again;
+  const shown = again && again.name !== last.name;
+  return `<section class="first"><p class="count">${esc(title)}</p>${text ? `<p class="say">${esc(text)}</p>` : ''}
+${lead ? `<p class="lead">${esc(lead)}</p>` : ''}</section>
+${shown ? reunion(again, last, page) : ''}
+<div class="bs"><button class="btn" id="retry">${me ? '이 길 다시 걷기' : '나도 이 길 걷기'}</button><button class="btn line" id="other">다른 길로</button><button class="btn line" id="send">결과 보내기</button></div>
+<section><h2>멀리 간 차례</h2>${standing(runners, me, steps, page)}</section>
+${again ? askAgain(again, last, page) : ''}
+${picks ? wayOut(picks, steps, page) : ''}
+${me ? `<section><h2>지나온 문</h2><ul class="rows">${me.met.map((m) => visit(m, page)).join('')}</ul></section>` : ''}`;
 }
 
-/** AI 말만 따라갔을 때를 한 문장으로 */
-export function ledText({ met, again }) {
-  const last = met.at(-1);
-  const head = 'AI가 가장 많이 적은 이름만 두드렸다면';
-  if (!again) return `${head} ${clockText(last.t)}까지 갔습니다.`;
-  const same =
-    again.name === last.name ? '' : ` ${josa(`${clockText(again.t)} ${again.name}`, '과', '와')} 한집입니다.`;
-  return `${head} ${clockText(last.t)} ${last.name}에서 끝났습니다.${same}`;
+/** 여기서 끝난 AI 를 한 문장으로 */
+export function leaving(out, { ais, who }) {
+  const names = josa(and(out.map((r) => nick(ais[r.ai]))), '은', '는');
+  const met = new Set(out.map((r) => r.met.at(-1).home));
+  const last = out[0].met.at(-1);
+  const owner =
+    met.size === 1 ? `${josa(who[last.home] || last.name, '을', '를')} 또 만나 ` : '저마다 만난 주인을 또 만나 ';
+  return `${names} ${owner}끝났습니다.`;
+}
+
+/** 지난 며칠 동안 날마다 가장 멀리 간 AI. days: [{ date: '12월 28일', runners, steps }] */
+export const lately = (days, ais) =>
+  days
+    .map(({ date, runners, steps }) => {
+      const [first, ...rest] = ranked(runners);
+      const top = [first, ...rest.filter((r) => r.end === first.end)];
+      const names = and(top.map((r) => esc(nick(ais[r.ai]))));
+      const when = first.again ? `${clockText(steps[first.end].t)}에 끝났습니다` : '밤까지 갔습니다';
+      return `<li><b>${date}</b><i>${top.map((r) => figure(r.ai)).join('')}</i><span>${names}<small>${when}</small></span></li>`;
+    })
+    .join('');
+
+/** AI 마다 보통 어디까지 가는지. rows: [{ ai, end, night, why }] 를 하루의 하늘 아래 줄 세운다. why 는 자주 끝난 까닭이다 */
+export function lanes(rows, hours, ais) {
+  const light = hours.map(({ t }, i) => `${sky(t).sky} ${((i / (hours.length - 1)) * 100).toFixed(1)}%`);
+  const items = rows.map(({ ai, end, night, why }) => {
+    const at = Math.min(end, hours.length - 1) / (hours.length - 1);
+    const when = end < hours.length ? clockText(hours[end].t) : '밤까지';
+    const side = at > 0.6 ? ' class="late"' : ''; // 밤 가까이 선 사람의 시각은 왼쪽에 적는다
+    return `<li><p><b>${esc(ais[ai])}</b><span>밤까지 100번에 ${night}번</span></p><div class="lane" style="--at:${at.toFixed(3)}">${figure(ai)}<em${side}>${when}</em></div><small>${why ? `자주 끝난 까닭: ${why}` : '주인을 또 만난 날이 없습니다'}</small></li>`;
+  });
+  return `<ol class="lanes" style="--day:linear-gradient(90deg,${light.join(',')})">${items.join('')}</ol>`;
 }

@@ -13,6 +13,8 @@ import { $, $$, copy, glide, load, share, toast } from './ui.mjs';
 import { hush, wake } from './voice.mjs';
 
 const page = JSON.parse($('#d')?.textContent || '{}');
+// 예전에 친구가 보낸 길은 /walk/ 주소로 되어 있다. 지금은 첫 화면에서 걷는다
+if (location.pathname === '/walk/' && location.search.includes('r=')) location.replace('/' + location.search);
 /** 장면 아래 글. 글 자리가 없는 쪽에서는 잠깐 띄운다 */
 const say = (text) => ($('#told') ? ($('#told').textContent = text) : toast(text));
 

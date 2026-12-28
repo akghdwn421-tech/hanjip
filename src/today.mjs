@@ -1,4 +1,5 @@
 // 오늘의 골목을 고르고, 며칠째 맞혔는지 이 브라우저에 적어 둔다
+import { dayText } from './day.mjs';
 import { hash } from './doors.mjs';
 import { runs } from './keep.mjs';
 import { $, load, share, why } from './ui.mjs';
@@ -9,7 +10,6 @@ export const kst = (now = Date.now()) => new Date(now + 9 * 3600e3).toISOString(
 const nth = (date) => Math.round(Date.parse(date) / 864e5);
 export const order = (slugs) => [...slugs].sort((a, b) => hash('day ' + a) - hash('day ' + b));
 export const pick = (days, date) => days[nth(date) % days.length];
-export const dayText = (date) => `${Number(date.slice(5, 7))}월 ${Number(date.slice(8))}일`;
 
 /**
  * 쪽은 하루에 한 번 만들지 않으므로, 날짜가 바뀌었으면 오늘 골목의 장면을 그 골목 쪽에서 가져와 바꿔 끼운다.

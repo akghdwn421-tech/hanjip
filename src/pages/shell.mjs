@@ -22,7 +22,9 @@ export const slim = (css) =>
     .replace(/;}/g, '}')
     .trim();
 // 첫 화면을 그리는 모양(글자, 단추, 골목 장면)은 쪽마다 HTML 안에 넣어, 다른 파일을 기다리지 않고 바로 보이게 한다
-const FIRST = slim(['first', 'scene'].map((name) => fs.readFileSync(`src/${name}.css`, 'utf8')).join('\n'));
+const style = (...names) => slim(names.map((name) => fs.readFileSync(`src/${name}.css`, 'utf8')).join('\n'));
+const FIRST = style('first', 'scene');
+const WALK = style('walk'); // 또 만나면 끝이 있는 쪽에만
 
 const crumbs = (list) => ({
   '@context': 'https://schema.org',
@@ -36,8 +38,8 @@ const crumbs = (list) => ({
 });
 
 /**
- * page: { url, title, desc, body, data, og, trail, ld, noindex }
- * data 는 브라우저 코드가 읽을 자료, trail 은 [이름, 주소] 로 적은 위치다.
+ * page: { url, title, desc, body, data, og, trail, ld, noindex, walk }
+ * data 는 브라우저 코드가 읽을 자료, trail 은 [이름, 주소] 로 적은 위치, walk 는 또 만나면 끝이 있는 쪽인지다.
  */
 export function shell(page, version) {
   const { url, desc, body, data, og = '/og/home.png', trail, noindex } = page;
@@ -76,7 +78,7 @@ ${[48, 96, 144, 192].map(icon).join('\n')}
 <link rel="manifest" href="/site.webmanifest">
 <link rel="stylesheet" href="${FONT}">
 <style>/* 첫 화면 모양. 폭 320부터 맞추고 700부터 한 줄에 문 여섯 */
-${FIRST}</style>
+${FIRST}${page.walk ? WALK : ''}</style>
 <link rel="stylesheet" href="/s.css?${version}">
 ${ld ? `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>` : ''}
 </head>

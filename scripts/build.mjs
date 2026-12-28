@@ -2,6 +2,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { cast, hash } from '../src/doors.mjs';
+import { figure, wardrobe } from '../src/folk.mjs';
 import { alleys, BASE, old, owners, recordOf, shutOf, site, slugOf } from '../src/pages/context.mjs';
 import { all, categories } from '../src/pages/areas.mjs';
 import { everyday } from '../src/pages/day.mjs';
@@ -13,13 +14,13 @@ import { unit } from '../src/pages/parts.mjs';
 import { questions } from '../src/pages/question.mjs';
 import { shell, slim } from '../src/pages/shell.mjs';
 import { days, today } from '../src/pages/today.mjs';
-import { walk } from '../src/pages/walk.mjs';
+import { walks } from '../src/pages/walk.mjs';
 
 if (site.fixture) throw new Error('연습 자료로는 배포본을 만들지 않는다');
 
 // 브라우저로 보내는 파일
 const SCRIPTS =
-  'app ask bits board check core day doors genrank gone houses keep porch read result scene sound stroll tap today ui voice walk'.split(
+  'app ask bits board check core day doors folk genrank gone houses keep porch read result scene sound stroll tap today ui voice walk'.split(
     ' ',
   );
 const code = SCRIPTS.map((name) => [name, fs.readFileSync(`src/${name}.mjs`, 'utf8')]);
@@ -37,7 +38,7 @@ fs.rmSync('dist', { recursive: true, force: true });
 const pages = [
   home(),
   today(),
-  walk(),
+  ...walks(),
   ...everyday(),
   ...questions(),
   ...categories(),
@@ -96,7 +97,7 @@ write(
 write('robots.txt', `User-agent: *\nAllow: /\nSitemap: ${BASE}/sitemap.xml\n`);
 
 // 공유 그림에 넣을 내용. scripts/og.py 가 그린다
-function card({ title, names, houses, open, shut }) {
+function card({ title, names, houses, open, shut, times }) {
   const look = cast(houses || alone(names));
   const notes = shutOf(names);
   const doors = names.map((n, i) => {
@@ -106,7 +107,17 @@ function card({ title, names, houses, open, shut }) {
       note: closed ? notes[n] || old.find((g) => g.n === n) : undefined,
     });
   });
+  if (times) return { t: title, n: names.length, day: true, h: wardrobe(site.ais) + dayRow(doors, times) };
   return { t: title, n: names.length, open: !!open, h: `<div class="street">${doors.join('')}</div>` };
+}
+/** 아침부터 밤까지 하늘빛이 다른 문 여섯 앞에 AI 여섯이 하나씩 서고, 나도 끼어 있다 */
+function dayRow(doors, times) {
+  const row = doors.map((html, i) => {
+    const people = i === 2 ? [i, 'me'] : [i];
+    const crowd = `<span class="crowd">${people.map((id) => `<i>${figure(id)}</i>`).join('')}</span>`;
+    return `<div${times[i].dark ? ' class="dark"' : ''} style="--sky:${times[i].sky}"><p>${times[i].at}</p><div>${html}${crowd}</div></div>`;
+  });
+  return `<div class="days">${row.join('')}</div>`;
 }
 const cards = pages.filter((p) => p.share).map((p) => ({ f: (p.og || '/og/home.png').slice(4, -4), ...card(p.share) }));
 fs.mkdirSync('tests/tmp', { recursive: true });

@@ -21,6 +21,17 @@ body{margin:0;width:1200px;height:630px;overflow:hidden;position:relative;backgr
 .unit{flex:none}
 h1{position:absolute;z-index:9;left:0;right:0;top:44px;margin:0;text-align:center;font:400 84px/1.1 DoHyeon;color:#2b2420;letter-spacing:-.01em}
 .logo{position:absolute;z-index:9;left:50%%;top:156px;transform:translateX(-50%%);font:400 30px/1 DoHyeon;padding:9px 16px 10px;border:3px solid #2b2420;border-radius:4px;background:#fffdf7;color:#2b2420;white-space:nowrap}
+.days{position:absolute;left:0;right:0;bottom:0;height:398px;display:flex}
+.days>div{flex:1;position:relative;display:flex;align-items:flex-end;justify-content:center;background:var(--sky)}
+.days>div::after{content:"";position:absolute;left:0;right:0;bottom:0;height:22px;background:#8b7e70}
+.days>div>div{position:relative;z-index:1;margin-bottom:22px}
+.days p{position:absolute;left:0;right:0;top:15px;margin:0;text-align:center;font:400 27px/1 DoHyeon}
+.days .dark p{color:#fff}
+.crowd{position:absolute;z-index:3;left:-20px;right:-20px;bottom:-14px;display:flex;justify-content:center}
+.crowd i{flex:none;width:58px}
+.crowd i+i{margin-left:-8px}
+.crowd svg{display:block;width:100%%;overflow:visible}
+.wardrobe{position:absolute;width:0;height:0}
 """ % FONT
 DRAW = """([card, door, size]) => {
   document.body.innerHTML = `<div class="scene${card.open ? ' gathered' : ''}" style="--u:${door}px">
@@ -60,7 +71,7 @@ def draw(job):
         page.goto("file:///" + os.path.abspath(html).replace("\\", "/"))
         for card in part:
             doors = max(card["n"], 1)
-            width = min(210, (1200 - 90 - (doors - 1) * 26) // doors)
+            width = 138 if card.get("day") else min(210, (1200 - 90 - (doors - 1) * 26) // doors)
             length = len(card["t"])
             size = 84 if length <= 15 else 72 if length <= 20 else 58 if length <= 26 else 48
             page.evaluate(DRAW, [card, width, size])

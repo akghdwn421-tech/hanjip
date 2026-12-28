@@ -1,6 +1,6 @@
 // 또 만나면 끝: 시간마다 문 하나를 두드리고, 한 번 만난 주인을 또 만나면 하루가 끝난다.
 // 화면을 모르는 셈만 둔다. 쪽을 만들 때와 브라우저, 시험이 같은 파일을 쓴다
-import { clockText } from './day.mjs';
+import { clockText, dayText } from './day.mjs';
 import { hash } from './doors.mjs';
 
 /** 길 번호로 시간마다 질문을 하나씩 고른다. 번호가 같으면 누구에게나 같은 길이다 */
@@ -10,52 +10,111 @@ export const path = (hours, seed) =>
 /** 하루. homes 는 이름 -> 회사 번호 */
 export function stroll(steps, homes) {
   const met = []; // 두드린 차례대로 { t, act, ask, name, home }
+  let at = 0;
   return {
     met,
-    now: () => steps[met.length],
+    now: () => steps[at],
+    /** 문을 두드리지 않고 다음 시간으로 간다 */
+    rest: () => at++,
     /** 문을 두드린다. 전에 만난 주인이면 그 문을 돌려준다 */
     knock(name) {
       const again = met.find((m) => m.home === homes[name]);
-      met.push({ ...steps[met.length], name, home: homes[name] });
+      met.push({ ...steps[at++], name, home: homes[name] });
       return again;
     },
   };
 }
 
-/** AI 가 가장 많이 적은 이름만 두드린 하루 */
-export function obey(steps, homes) {
-  const day = stroll(steps, homes);
-  let again;
-  while (!again && day.now()) again = day.knock(day.now().ask.names[0]);
-  return { met: day.met, again };
-}
+/** 이 질문의 답에서 그 AI 가 문 여섯 가운데 가장 먼저 적은 이름. 하나도 적지 않았으면 없다 */
+export const favorite = (ask, ai) => ask.names[ask.first[ai]];
 
 /**
- * 하루를 runs 번 보내 본다. choose 가 없으면 아무 문이나 두드린다.
- * ends 는 문마다 거기서 끝난 횟수(마지막 칸은 밤까지 간 횟수), whom 은 또 만난 주인마다의 횟수다.
+ * AI 하나가 걷는 하루: 시간마다 자기가 가장 먼저 적은 문을 두드린다. 적은 이름이 없는 시간은 쉰다.
+ * end 는 끝난 시간의 번호다. 밤까지 갔으면 시간의 수와 같다
+ */
+export function follow(steps, homes, ai) {
+  const day = stroll(steps, homes);
+  for (let end = 0; end < steps.length; end++) {
+    const name = favorite(steps[end].ask, ai);
+    const again = name ? day.knock(name) : void day.rest();
+    if (again) return { ai, met: day.met, again, end };
+  }
+  return { ai, met: day.met, end: steps.length };
+}
+
+/** 같은 길을 걷는 AI 모두. 멀리 간 차례로 세우려면 ranked 를 쓴다 */
+export const race = (steps, homes) => steps[0].ask.first.map((_, ai) => follow(steps, homes, ai));
+export const ranked = (runners) => [...runners].sort((a, b) => b.end - a.end || a.ai - b.ai);
+
+/** 오늘 앞의 이레. 날마다 AI 여섯이 어디까지 갔는지 */
+export const week = (hours, homes, today) =>
+  Array.from({ length: 7 }, (_, i) => {
+    const date = new Date(Date.parse(today) - (i + 1) * 864e5).toISOString().slice(0, 10);
+    const steps = path(hours, date);
+    return { date: dayText(date), steps, runners: race(steps, homes) };
+  });
+
+/**
+ * 하루를 runs 번 보내 본다. choose 는 질문에서 두드릴 이름을 고르고, 없으면 아무 문이나 두드린다.
+ * ends 는 시간마다 거기서 끝난 횟수(마지막 칸은 밤까지 간 횟수), whom 은 또 만난 주인마다의 횟수다.
+ * pairs 는 주인이 같았던 두 문이다: 먼저 두드린 문(first)과 끝난 문(last)의 [시간 번호, 이름], 많이 나온 차례
  * 만들 때마다 같은 수가 나오게 주사위를 정해 둔다
  */
 export function odds(walkOf, homes, runs, choose) {
   let dice = 7;
   const random = () => (dice = (dice * 16807) % 2147483647) / 2147483647;
+  const any = ({ names }) => names[Math.floor(random() * names.length)];
   const ends = Array(walkOf(0).length + 1).fill(0);
   const whom = {};
+  const pairs = {};
   for (let i = 0; i < runs; i++) {
     const steps = walkOf(i);
-    const seen = new Set();
+    const seen = new Map(); // 회사 -> 처음 두드린 문
     let at = 0;
     for (; at < steps.length; at++) {
-      const { names } = steps[at].ask;
-      const home = homes[choose ? choose(names) : names[Math.floor(random() * names.length)]];
-      if (seen.has(home)) {
+      const name = (choose || any)(steps[at].ask);
+      if (!name) continue;
+      const home = homes[name];
+      const first = seen.get(home);
+      if (first) {
         whom[home] = (whom[home] || 0) + 1;
+        (pairs[`${first}/${at}/${name}`] ||= { home, first, last: [at, name], n: 0 }).n++;
         break;
       }
-      seen.add(home);
+      seen.set(home, [at, name]);
     }
     ends[at]++;
   }
-  return { ends, whom };
+  return { ends, whom, pairs: Object.values(pairs).sort((a, b) => b.n - a.n) };
+}
+
+/** 절반의 하루가 끝나는 시간의 번호. 밤까지 가는 날이 절반이 넘으면 시간의 수와 같다 */
+export function middle(ends) {
+  const half = ends.reduce((s, n) => s + n, 0) / 2;
+  let sum = 0;
+  return ends.findIndex((n) => (sum += n) >= half);
+}
+
+/**
+ * 같은 주인을 두 번 만나지 않고 밤까지 가는 문들. 앞에서부터 많이 적힌 이름을 먼저 고르고,
+ * 막히면 앞 시간의 문을 바꿔 자리를 낸다. 그런 길이 없으면 null
+ */
+export function route(steps, homes) {
+  const held = new Map(); // 회사 -> 그 회사 문을 고른 시간
+  const picks = [];
+  const settle = (i, tried) => {
+    for (const name of steps[i].ask.names) {
+      const home = homes[name];
+      if (tried.has(home)) continue;
+      tried.add(home);
+      if (held.has(home) && !settle(held.get(home), tried)) continue;
+      held.set(home, i);
+      picks[i] = name;
+      return true;
+    }
+    return false;
+  };
+  return steps.every((_, i) => settle(i, new Set())) ? picks : null;
 }
 
 /** 어떻게 끝났는지: 첫 줄과 까닭. who 는 회사 번호 -> 회사 이름 */

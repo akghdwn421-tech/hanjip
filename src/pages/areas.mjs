@@ -1,7 +1,7 @@
 // 분야별 골목과 골목 전부
-import { escape as esc } from '../core.mjs';
-import { genrank, ordered, owners, site, WEEK } from './context.mjs';
-import { legend, signs, windows } from './parts.mjs';
+import { escape as esc, josa, many } from '../core.mjs';
+import { genrank, linkOf, ordered, owners, site, WEEK } from './context.mjs';
+import { legend, recorded, signs, windows } from './parts.mjs';
 
 const inArea = (key) => ordered.filter((a) => a.cat === key);
 const areas = site.cats.filter((c) => inArea(c.key).length);
@@ -33,6 +33,22 @@ function page(area) {
 
 export const categories = () => areas.map(page);
 
+/** AI 답에 이름이 가장 여러 가지로 나온 회사 */
+function manyDoors() {
+  const top = owners
+    .map((o) => ({ o, home: site.homes[o.id] }))
+    .filter((x) => x.home)
+    .sort((a, b) => Object.keys(b.home.names).length - Object.keys(a.home.names).length)
+    .slice(0, 5);
+  const rows = top.map(({ o, home }) => {
+    const names = Object.entries(home.names).sort((a, b) => b[1] - a[1]);
+    const few = names.slice(0, 7).map(([n]) => `<a href="${linkOf(n)}">${esc(n)}</a>`);
+    const top = names.slice(0, 3).map(([n]) => n);
+    return `<li><b><a href="/h/${o.id}/">${esc(o.name)}</a><small>이름 ${names.length}개</small></b><span>${few.join(', ')}${names.length > 7 ? ` 외 ${names.length - 7}개` : ''}<small>GenRank.com 기록: ${recorded(top)}</small></span></li>`;
+  });
+  return `<ul class="rows">${rows.join('')}</ul>`;
+}
+
 export function all() {
   const groups = areas.map(
     (c) => `<div class="area"><h2><a href="/c/${c.key}/">${esc(c.name)}</a></h2>${signs(inArea(c.key))}</div>`,
@@ -40,17 +56,21 @@ export function all() {
   return {
     url: '/alleys/',
     title: '골목 전부',
-    desc: `AI에게 물은 질문 ${site.questions}개 가운데 ${site.twin}개에서, 가장 많이 적힌 여섯 이름 안에 같은 회사가 둘 이상 있었습니다.`,
+    desc: `AI에게 물은 질문 ${many(site.questions)}개 가운데 ${site.twin}개에서, 가장 많이 적힌 여섯 이름 안에 같은 회사가 둘 이상 있었습니다.`,
     og: '/og/alleys.png',
     share: {
-      title: `질문 ${site.questions}개 중 ${site.twin}개에 한집`,
+      title: `질문 ${many(site.questions)}개 중 ${site.twin}개에 한집`,
       names: ordered[0].top,
       houses: ordered[0].houses,
       open: true,
     },
-    body: `<section class="first"><h1>골목 전부</h1><p class="lead">질문 ${site.questions}개 가운데 ${site.twin}개에 한집이 있습니다. 표지판의 숫자는 AI가 가장 많이 적은 이름의 수와 그 이름들의 회사 수입니다.</p>${legend}
+    body: `<section class="first"><h1>골목 전부</h1><p class="lead">질문 ${many(site.questions)}개 가운데 ${site.twin}개에 한집이 있습니다. 표지판의 숫자는 AI가 가장 많이 적은 이름의 수와 그 이름들의 회사 수입니다.</p>${legend}
 <div class="find"><label class="sr" for="filter">찾는 물건</label><input id="filter" autocomplete="off" placeholder="선크림, 캐리어, 증권사"></div>
 <p class="lead" id="none" hidden>그런 골목이 없습니다. <a href="/check/">이름을 직접 넣어</a> 세어 보실 수 있습니다.</p>
-${groups.join('')}</section>${windows()}`,
+${groups.join('')}</section>
+<section><h2>문이 가장 많은 집</h2>
+<p class="lead">AI가 따로따로 적은 이름을 회사로 묶었습니다. ${josa(owners.length + '개 회사', '을', '를')} 찾아 두었습니다.</p>
+${manyDoors()}</section>
+${windows()}`,
   };
 }

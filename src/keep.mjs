@@ -44,10 +44,10 @@ export const runs = {
   },
 };
 
-/** 또 만나면 끝: 가장 멀리 간 날 무사히 지난 문의 수 */
+/** 또 만나면 끝: 하루마다 가장 멀리 간 날 무사히 지난 문의 수 */
 export const far = {
-  get: () => read('far')[0] || 0,
-  add: (doors) => write('far', [Math.max(doors, far.get())]),
+  get: (day) => read('far-' + day)[0] || 0,
+  add: (day, doors) => write('far-' + day, [Math.max(doors, far.get(day))]),
 };
 
 /** 지난번에 본 이름과 지금 이름의 차이 */

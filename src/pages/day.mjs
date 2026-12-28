@@ -5,7 +5,7 @@ import { cast, knob } from '../doors.mjs';
 import { wallOf } from '../houses.mjs';
 import { genrank, idx, linkOf, owners, recordOf, site, WEEK } from './context.mjs';
 import { building } from './homes.mjs';
-import { openUnit } from './parts.mjs';
+import { openUnit, recorded } from './parts.mjs';
 import { invite } from './walk.mjs';
 
 const LEAST = 6; // 이만큼 채우는 회사만 싣는다
@@ -93,5 +93,6 @@ export function glimpse() {
   return `<section><h2>AI 말대로 보낸 하루, 문은 ${num(d.list.length)} 집은 하나</h2>
 <p class="lead">AI가 많이 적은 여섯 이름 안에서만 골라도 ${clockText(d.list[0].t)}부터 ${clockText(d.list.at(-1).t)}까지 전부 ${esc(d.owner.name)}일 수 있습니다.</p>
 <div class="row-doors same" style="--wall:${wallOf(d.owner.id)}">${doors.join('')}</div>
+<p class="src">GenRank.com 기록: ${recorded(row)} (${WEEK} 측정)</p>
 <div class="bs"><a class="btn line" href="/day/">하루 보내기</a></div></section>`;
 }

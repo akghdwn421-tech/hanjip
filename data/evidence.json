@@ -1,6 +1,6 @@
 {
 "booking": {
-"date": "2026-12-28",
+"date": "2026-12-29",
 "page": {
 "https://www.bookingholdings.com/media-room/": [
 "부킹닷컴",
@@ -8,7 +8,8 @@
 "카약",
 "프라이스라인",
 "호텔스컴바인",
-"오픈테이블"
+"오픈테이블",
+"렌탈카스닷컴"
 ]
 },
 "miss": []
@@ -571,7 +572,7 @@
 "miss": []
 },
 "pg": {
-"date": "2026-12-28",
+"date": "2026-12-29",
 "page": {
 "https://www.pg.co.kr/brands/": [
 "질레트",
@@ -583,6 +584,9 @@
 "팸퍼스",
 "브라운",
 "SK-II"
+],
+"https://en.wikipedia.org/wiki/Pampers": [
+"팸퍼스"
 ]
 },
 "miss": []
@@ -728,7 +732,7 @@
 "miss": []
 },
 "match": {
-"date": "2026-12-28",
+"date": "2026-12-29",
 "page": {
 "https://mtch.com/ourcompany/": [
 "틴더",
@@ -747,12 +751,22 @@
 "miss": []
 },
 "hyundai": {
-"date": "2026-12-28",
+"date": "2026-12-29",
 "page": {
 "https://www.hyundai.co.kr/": [
 "현대자동차",
 "기아",
 "제네시스"
+],
+"https://www.hyundai.com/kr/ko/service-membership/service-network/bluehands-information": [
+"현대자동차",
+"제네시스",
+"블루핸즈"
+],
+"https://www.hankyung.com/article/2026072160191": [
+"현대자동차",
+"기아",
+"오토큐"
 ]
 },
 "miss": []
@@ -827,7 +841,7 @@
 "miss": []
 },
 "nestle": {
-"date": "2026-12-28",
+"date": "2026-12-29",
 "page": {
 "https://en.wikipedia.org/wiki/List_of_Nestlé_brands": [
 "네스프레소",
@@ -839,6 +853,9 @@
 "킷캣",
 "페리에",
 "산펠레그리노"
+],
+"https://www.hankyung.com/article/202601303732O": [
+"일루마"
 ]
 },
 "miss": []
@@ -968,7 +985,7 @@
 "miss": []
 },
 "spc": {
-"date": "2026-12-28",
+"date": "2026-12-29",
 "page": {
 "https://ko.wikipedia.org/wiki/SPC그룹": [
 "파리바게뜨",
@@ -1073,7 +1090,7 @@
 "miss": []
 },
 "kakao": {
-"date": "2026-12-28",
+"date": "2026-12-29",
 "page": {
 "https://www.kakaocorp.com/page/service/service": [
 "카카오톡",
@@ -1095,12 +1112,34 @@
 ],
 "https://ko.wikipedia.org/wiki/카카오모빌리티": [
 "카카오T"
+],
+"https://ko.wikipedia.org/wiki/카카오워크": [
+"카카오톡",
+"카카오워크"
+],
+"https://ko.wikipedia.org/wiki/브런치스토리": [
+"브런치스토리"
+],
+"https://www.segye.com/newsView/20251001519069": [
+"카카오VX"
+],
+"https://ko.wikipedia.org/wiki/카카오VX": [
+"카카오VX",
+"프렌즈 스크린"
+],
+"https://ko.wikipedia.org/wiki/카카오페이손해보험": [
+"카카오페이",
+"카카오페이손해보험"
+],
+"https://wowtale.net/2024/06/04/77747/": [
+"카카오T",
+"케이라이드"
 ]
 },
 "miss": []
 },
 "naver": {
-"date": "2026-12-28",
+"date": "2026-12-29",
 "page": {
 "https://ko.wikipedia.org/wiki/네이버": [
 "네이버",
@@ -1109,22 +1148,51 @@
 "네이버페이",
 "네이버 지도",
 "네이버웹툰",
-"네이버 밴드"
+"네이버 밴드",
+"네이버 마이박스"
 ],
-"https://www.navercorp.com/service": [
+"https://www.navercorp.com/service": [],
+"https://ko.wikipedia.org/wiki/네이버_파파고": [
 "네이버",
-"네이버 쇼핑",
+"파파고"
+],
+"https://ko.wikipedia.org/wiki/치지직": [
+"네이버",
 "네이버페이",
-"네이버 지도",
+"치지직"
+],
+"https://newstomato.com/ReadNews.aspx?no=1294385": [
+"네이버",
 "KREAM",
 "네이버웹툰",
-"스노우"
+"문피아",
+"소다"
+],
+"https://ko.wikipedia.org/wiki/네이버_시리즈": [
+"네이버",
+"네이버웹툰",
+"네이버 시리즈",
+"문피아"
+],
+"https://apps.apple.com/kr/app/id1437880869": [
+"스노우",
+"소다",
+"푸디",
+"에픽",
+"B612"
+],
+"https://naver.worksmobile.com/": [
+"네이버",
+"네이버웹툰",
+"스노우",
+"클로바노트",
+"네이버웍스"
 ]
 },
 "miss": []
 },
 "toss": {
-"date": "2026-12-28",
+"date": "2026-12-29",
 "page": {
 "https://ko.wikipedia.org/wiki/비바리퍼블리카": [
 "토스",
@@ -1172,7 +1240,7 @@
 "miss": []
 },
 "daou": {
-"date": "2026-12-28",
+"date": "2026-12-29",
 "page": {
 "https://ko.wikipedia.org/wiki/다우기술": [
 "키움증권",
@@ -1264,7 +1332,7 @@
 "miss": []
 },
 "sk": {
-"date": "2026-12-28",
+"date": "2026-12-29",
 "page": {
 "https://ko.wikipedia.org/wiki/SK그룹": [
 "SK텔레콤",
@@ -1274,6 +1342,10 @@
 "SK매직",
 "스피드메이트",
 "티맵"
+],
+"https://apps.apple.com/kr/app/id1150947951": [
+"SK텔레콤",
+"에이닷 전화"
 ]
 },
 "miss": []
@@ -1359,7 +1431,7 @@
 "miss": []
 },
 "shinhan": {
-"date": "2026-12-28",
+"date": "2026-12-29",
 "page": {
 "https://ko.wikipedia.org/wiki/신한금융그룹": [
 "신한금융",
@@ -1376,6 +1448,11 @@
 "신한카드",
 "신한라이프",
 "제주은행",
+"땡겨요"
+],
+"https://biz.sbs.co.kr/amp/article/20000260868": [
+"신한은행",
+"신한 SOL트래블",
 "땡겨요"
 ]
 },
@@ -1418,7 +1495,7 @@
 "miss": []
 },
 "nh": {
-"date": "2026-12-28",
+"date": "2026-12-29",
 "page": {
 "https://ko.wikipedia.org/wiki/NH농협금융지주": [
 "NH농협은행",
@@ -1483,14 +1560,18 @@
 "miss": []
 },
 "nhn": {
-"date": "2026-12-28",
+"date": "2026-12-29",
 "page": {
 "https://ko.wikipedia.org/wiki/NHN": [
 "NHN KCP",
 "페이코",
 "고도몰",
 "샵바이",
-"두레이"
+"두레이",
+"벅스"
+],
+"https://ko.wikipedia.org/wiki/벅스": [
+"벅스"
 ]
 },
 "miss": []
@@ -1517,7 +1598,7 @@
 "miss": []
 },
 "lotte": {
-"date": "2026-12-28",
+"date": "2026-12-29",
 "page": {
 "https://ko.wikipedia.org/wiki/롯데칠성음료": [
 "칠성사이다",
@@ -1583,12 +1664,17 @@
 "롯데호텔",
 "시그니엘",
 "롯데리조트"
+],
+"https://mbiz.heraldcorp.com/article/10979278": [
+"파스퇴르",
+"롯데웰푸드",
+"위드맘"
 ]
 },
 "miss": []
 },
 "cj": {
-"date": "2026-12-28",
+"date": "2026-12-29",
 "page": {
 "https://ko.wikipedia.org/wiki/CJ그룹": [
 "CJ제일제당",
@@ -1599,7 +1685,8 @@
 "CGV",
 "CJ대한통운",
 "뚜레쥬르",
-"빕스"
+"빕스",
+"웨이브"
 ],
 "https://ko.wikipedia.org/wiki/CJ제일제당": [
 "CJ제일제당",
@@ -1645,11 +1732,16 @@
 ],
 "https://cjnews.cj.net/?p=22711": [
 "CJ제일제당",
+"올리브영",
 "CJ온스타일",
 "CGV",
 "CJ대한통운",
-"뚜레쥬르",
 "오덴세"
+],
+"https://www.mt.co.kr/tech/2025/11/17/2025111711151040539": [
+"CJ제일제당",
+"티빙",
+"웨이브"
 ]
 },
 "miss": []
@@ -1704,12 +1796,18 @@
 "miss": []
 },
 "maeil": {
-"date": "2026-12-28",
+"date": "2026-12-29",
 "page": {
 "https://www.maeil.com/": [
 "매일유업",
 "상하목장",
 "폴바셋"
+],
+"https://ko.wikipedia.org/wiki/매일유업": [
+"매일유업",
+"상하목장",
+"폴바셋",
+"맘마밀"
 ]
 },
 "miss": []
@@ -1765,14 +1863,18 @@
 "miss": []
 },
 "danone": {
-"date": "2026-12-28",
+"date": "2026-12-29",
 "page": {
 "https://en.wikipedia.org/wiki/Danone": [
 "에비앙",
 "볼빅",
 "액티비아",
 "압타밀",
-"알프로"
+"알프로",
+"뉴트리시아"
+],
+"https://en.wikipedia.org/wiki/Nutricia": [
+"뉴트리시아"
 ]
 },
 "miss": []
@@ -2290,7 +2392,7 @@
 "miss": []
 },
 "google": {
-"date": "2026-12-28",
+"date": "2026-12-29",
 "page": {
 "https://en.wikipedia.org/wiki/Fitbit": [
 "구글",
@@ -2300,6 +2402,15 @@
 "https://en.wikipedia.org/wiki/Google_Nest": [
 "구글",
 "유튜브"
+],
+"https://en.wikipedia.org/wiki/Photomath": [
+"구글",
+"포토매스"
+],
+"https://en.wikipedia.org/wiki/NotebookLM": [
+"구글",
+"유튜브",
+"NotebookLM"
 ]
 },
 "miss": []
@@ -2359,12 +2470,18 @@
 "miss": []
 },
 "sony": {
-"date": "2026-12-28",
+"date": "2026-12-29",
 "page": {
 "https://en.wikipedia.org/wiki/Sony": [
 "소니",
 "플레이스테이션",
-"인존"
+"인존",
+"크런치롤"
+],
+"https://en.wikipedia.org/wiki/Crunchyroll": [
+"소니",
+"플레이스테이션",
+"크런치롤"
 ]
 },
 "miss": []
@@ -2391,13 +2508,17 @@
 "miss": []
 },
 "henkel": {
-"date": "2026-12-28",
+"date": "2026-12-29",
 "page": {
 "https://en.wikipedia.org/wiki/Henkel": [
 "퍼실",
 "프릴",
 "슈바르츠코프",
-"록타이트"
+"록타이트",
+"올라플렉스"
+],
+"https://www.globalcosmeticsnews.com/henkel-completes-acquisition-of-olaplex/": [
+"올라플렉스"
 ]
 },
 "miss": []
@@ -2486,7 +2607,7 @@
 "miss": []
 },
 "eland": {
-"date": "2026-12-28",
+"date": "2026-12-29",
 "page": {
 "https://ko.wikipedia.org/wiki/이랜드그룹": [
 "스파오",
@@ -2502,13 +2623,25 @@
 "자연별곡",
 "뉴코아아울렛",
 "폴더",
-"에블린"
+"에블린",
+"만다리나덕"
+],
+"https://en.wikipedia.org/wiki/E-Land_Group": [
+"스파오",
+"미쏘",
+"후아유",
+"로엠",
+"로이드",
+"오에스티",
+"클루",
+"에블린",
+"만다리나덕"
 ]
 },
 "miss": []
 },
 "shinsung": {
-"date": "2026-12-28",
+"date": "2026-12-29",
 "page": {
 "https://ko.wikipedia.org/wiki/신성통상": [
 "탑텐",
@@ -2643,7 +2776,7 @@
 "miss": []
 },
 "youngone": {
-"date": "2026-12-28",
+"date": "2026-12-29",
 "page": {
 "https://www.blackyak.com/": [
 "블랙야크",
@@ -2666,7 +2799,7 @@
 "miss": []
 },
 "thenature": {
-"date": "2026-12-28",
+"date": "2026-12-29",
 "page": {
 "https://ko.wikipedia.org/wiki/더네이쳐홀딩스": [
 "내셔널지오그래픽",
@@ -2941,11 +3074,12 @@
 "miss": []
 },
 "hankook": {
-"date": "2026-12-28",
+"date": "2026-12-29",
 "page": {
 "https://ko.wikipedia.org/wiki/한국타이어앤테크놀로지": [
 "한국타이어",
-"한국아트라스비엑스"
+"한국아트라스비엑스",
+"티스테이션"
 ],
 "https://ko.wikipedia.org/wiki/한국앤컴퍼니": [
 "한국타이어",
@@ -3013,7 +3147,7 @@
 "miss": []
 },
 "mattel": {
-"date": "2026-12-28",
+"date": "2026-12-29",
 "page": {
 "https://en.wikipedia.org/wiki/Mattel": [
 "바비",
@@ -3021,6 +3155,9 @@
 "피셔프라이스",
 "메가블럭",
 "우노"
+],
+"https://en.wikipedia.org/wiki/Blokus": [
+"블로커스"
 ]
 },
 "miss": []
@@ -3051,7 +3188,7 @@
 "miss": []
 },
 "britax": {
-"date": "2026-12-28",
+"date": "2026-12-29",
 "page": {
 "https://en.wikipedia.org/wiki/Britax": [
 "브라이택스",
@@ -3120,7 +3257,7 @@
 "miss": []
 },
 "microsoft": {
-"date": "2026-12-28",
+"date": "2026-12-29",
 "page": {
 "https://en.wikipedia.org/wiki/List_of_Microsoft_software": [
 "마이크로소프트",
@@ -3131,7 +3268,14 @@
 "원노트",
 "원드라이브",
 "팀즈",
-"아웃룩"
+"아웃룩",
+"클립챔프"
+],
+"https://en.wikipedia.org/wiki/Microsoft_Clipchamp": [
+"마이크로소프트",
+"원드라이브",
+"팀즈",
+"클립챔프"
 ]
 },
 "miss": []
@@ -3179,7 +3323,7 @@
 "miss": []
 },
 "bytedance": {
-"date": "2026-12-28",
+"date": "2026-12-29",
 "page": {
 "https://en.wikipedia.org/wiki/ByteDance": [
 "틱톡",
@@ -3187,19 +3331,25 @@
 "레몬8",
 "라크",
 "두바오"
+],
+"https://apps.apple.com/kr/app/id1398796436": [
+"캡컷",
+"유라이크 카메라"
 ]
 },
 "miss": []
 },
 "meta": {
-"date": "2026-12-28",
+"date": "2026-12-29",
 "page": {
 "https://en.wikipedia.org/wiki/Meta_Platforms": [
 "인스타그램",
 "페이스북",
 "스레드",
 "왓츠앱",
-"메타 퀘스트"
+"메타 퀘스트",
+"스레즈",
+"메신저"
 ]
 },
 "miss": []
@@ -3216,7 +3366,7 @@
 "miss": []
 },
 "estsoft": {
-"date": "2026-12-28",
+"date": "2026-12-29",
 "page": {
 "https://ko.wikipedia.org/wiki/이스트소프트": [
 "알약",
@@ -3225,7 +3375,8 @@
 "알씨",
 "이스트시큐리티",
 "앨런",
-"줌닷컴"
+"줌닷컴",
+"알PDF"
 ]
 },
 "miss": []
@@ -3253,7 +3404,7 @@
 "miss": []
 },
 "megastudy": {
-"date": "2026-12-28",
+"date": "2026-12-29",
 "page": {
 "https://ko.wikipedia.org/wiki/메가스터디교육": [
 "메가스터디",
@@ -3265,7 +3416,12 @@
 "메가스터디",
 "엠베스트",
 "엘리하이",
-"메가엠디"
+"메가엠디",
+"김영편입"
+],
+"https://ko.wikipedia.org/wiki/김영편입학원": [
+"메가스터디",
+"김영편입"
 ]
 },
 "miss": []
@@ -3385,7 +3541,7 @@
 "miss": []
 },
 "kc": {
-"date": "2026-12-28",
+"date": "2026-12-29",
 "page": {
 "https://en.wikipedia.org/wiki/Kenvue": [
 "하기스",
@@ -3417,7 +3573,9 @@
 "화이트"
 ]
 },
-"miss": []
+"miss": [
+"맘큐"
+]
 },
 "musinsa": {
 "date": "2026-12-28",
@@ -3431,7 +3589,7 @@
 "miss": []
 },
 "kt": {
-"date": "2026-12-28",
+"date": "2026-12-29",
 "page": {
 "https://ko.wikipedia.org/wiki/KT": [
 "KT M모바일",
@@ -3440,13 +3598,19 @@
 "밀리의서재",
 "케이뱅크",
 "KT",
-"지니TV"
+"지니TV",
+"KT텔레캅"
 ],
 "https://ko.wikipedia.org/wiki/KT_M모바일": [],
 "https://ko.wikipedia.org/wiki/KT에스테이트": [],
 "https://www.remarkvill.com/": [
 "KT",
 "리마크빌"
+],
+"https://ko.wikipedia.org/wiki/KT텔레캅": [],
+"https://product.kt.com/static/prodetail/1563/mobile/itemForte/html/forte_20230511101513.html": [
+"KT",
+"후후"
 ]
 },
 "miss": []
@@ -3464,13 +3628,15 @@
 "miss": []
 },
 "donga": {
-"date": "2026-12-28",
+"date": "2026-12-29",
 "page": {
 "https://ko.wikipedia.org/wiki/동아제약": [
 "박카스",
 "가그린",
 "파티온",
-"템포"
+"템포",
+"판피린",
+"모닝케어"
 ]
 },
 "miss": []
@@ -3694,7 +3860,7 @@
 "miss": []
 },
 "fnf": {
-"date": "2026-12-28",
+"date": "2026-12-29",
 "page": {
 "https://v.daum.net/v/20250508101209813": [
 "MLB",
@@ -4035,6 +4201,422 @@
 "버클리 낚시",
 "펜 낚시",
 "플루거"
+]
+},
+"miss": []
+},
+"donghwa": {
+"date": "2026-12-29",
+"page": {
+"https://ko.wikipedia.org/wiki/동화약품": [
+"판콜",
+"후시딘",
+"활명수",
+"잇치"
+]
+},
+"miss": []
+},
+"handok": {
+"date": "2026-12-29",
+"page": {
+"https://ko.wikipedia.org/wiki/한독": [
+"훼스탈",
+"케토톱"
+]
+},
+"miss": []
+},
+"daewoong": {
+"date": "2026-12-29",
+"page": {
+"https://ko.wikipedia.org/wiki/대웅제약": [
+"베아제",
+"이지엔6",
+"우루사",
+"임팩타민"
+]
+},
+"miss": []
+},
+"hkinno": {
+"date": "2026-12-29",
+"page": {
+"https://ko.wikipedia.org/wiki/HK이노엔": [
+"컨디션",
+"헛개수"
+]
+},
+"miss": []
+},
+"wsa": {
+"date": "2026-12-29",
+"page": {
+"https://en.wikipedia.org/wiki/WS_Audiology": [
+"시그니아",
+"와이덱스",
+"렉스톤"
+]
+},
+"miss": []
+},
+"sonova": {
+"date": "2026-12-29",
+"page": {
+"https://en.wikipedia.org/wiki/Sonova": [
+"포낙",
+"유니트론"
+]
+},
+"miss": []
+},
+"gn": {
+"date": "2026-12-29",
+"page": {
+"https://en.wikipedia.org/wiki/GN_Store_Nord": [
+"벨톤",
+"리사운드",
+"자브라",
+"스틸시리즈"
+]
+},
+"miss": []
+},
+"demant": {
+"date": "2026-12-29",
+"page": {
+"https://en.wikipedia.org/wiki/Demant": [
+"오티콘",
+"버나폰"
+]
+},
+"miss": []
+},
+"colgate": {
+"date": "2026-12-29",
+"page": {
+"https://en.wikipedia.org/wiki/Colgate-Palmolive": [
+"힐스",
+"콜게이트"
+]
+},
+"miss": []
+},
+"asmodee": {
+"date": "2026-12-29",
+"page": {
+"https://en.wikipedia.org/wiki/Asmodee": [
+"스팟 잇!",
+"딕싯",
+"스플렌더",
+"티켓 투 라이드",
+"카탄"
+],
+"https://en.wikipedia.org/wiki/Rory's_Story_Cubes": []
+},
+"miss": [
+"스토리큐브"
+]
+},
+"seoyang": {
+"date": "2026-12-29",
+"page": {
+"https://www.fnnews.com/news/202305180954198299": [
+"블루독",
+"밍크뮤"
+],
+"https://fashionbiz.co.kr/article/200386": [
+"블루독"
+]
+},
+"miss": []
+},
+"joie": {
+"date": "2026-12-29",
+"page": {
+"https://www.kids2.com/blogs/newsroom/kids-ii-and-wonderland-nurserygoods-issue-joint-statement": [
+"조이",
+"뉴나"
+]
+},
+"miss": []
+},
+"ycp": {
+"date": "2026-12-29",
+"page": {
+"https://ko.wikipedia.org/wiki/HDC영창": [
+"영창",
+"커즈와일"
+],
+"https://en.wikipedia.org/wiki/Young_Chang": [
+"영창",
+"커즈와일"
+]
+},
+"miss": []
+},
+"colart": {
+"date": "2026-12-29",
+"page": {
+"https://en.wikipedia.org/wiki/Colart": [
+"윈저앤뉴튼",
+"리퀴텍스"
+]
+},
+"miss": []
+},
+"designphil": {
+"date": "2026-12-29",
+"page": {
+"https://www.designphil.co.jp/": [
+"미도리",
+"트래블러스 노트"
+]
+},
+"miss": []
+},
+"sparta": {
+"date": "2026-12-29",
+"page": {
+"https://teamsparta.co/": [
+"내일배움캠프",
+"스파르타코딩클럽"
+],
+"https://www.jobplanet.co.kr/contents/news-5773": [
+"내일배움캠프",
+"항해99"
+]
+},
+"miss": []
+},
+"creverse": {
+"date": "2026-12-29",
+"page": {
+"https://ko.wikipedia.org/wiki/크레버스": [
+"청담어학원",
+"CMS 영재교육센터"
+]
+},
+"miss": []
+},
+"shieldus": {
+"date": "2026-12-29",
+"page": {
+"https://ko.wikipedia.org/wiki/SK쉴더스": [
+"ADT캡스",
+"SK쉴더스"
+]
+},
+"miss": []
+},
+"infini": {
+"date": "2026-12-29",
+"page": {
+"https://ditoday.com/?p=81402": [
+"시티즌코난",
+"피싱아이즈"
+],
+"https://www.segye.com/newsView/20260630513024": [
+"시티즌코난"
+]
+},
+"miss": []
+},
+"duzon": {
+"date": "2026-12-29",
+"page": {
+"https://ko.wikipedia.org/wiki/더존비즈온": [
+"위하고",
+"아마란스10",
+"더존비즈온"
+],
+"https://www.douzone.com/": [
+"위하고",
+"아마란스10",
+"스마트A",
+"더존비즈온"
+]
+},
+"miss": []
+},
+"ksystem": {
+"date": "2026-12-29",
+"page": {
+"https://www.ksystem.co.kr/": [
+"시스템에버",
+"K-System",
+"영림원소프트랩"
+]
+},
+"miss": []
+},
+"oracle": {
+"date": "2026-12-29",
+"page": {
+"https://en.wikipedia.org/wiki/NetSuite": [
+"넷스위트",
+"오라클"
+]
+},
+"miss": []
+},
+"javis": {
+"date": "2026-12-29",
+"page": {
+"https://jobis.co/": [],
+"https://ko.wikipedia.org/wiki/자비스앤빌런즈": [
+"삼쩜삼",
+"자비스"
+]
+},
+"miss": []
+},
+"bandi": {
+"date": "2026-12-29",
+"page": {
+"https://kr.bandisoft.com/": [
+"반디집",
+"꿀뷰",
+"반디뷰",
+"반디캠"
+]
+},
+"miss": []
+},
+"carelabs": {
+"date": "2026-12-29",
+"page": {
+"https://ko.wikipedia.org/wiki/케어랩스": [
+"굿닥",
+"바비톡"
+]
+},
+"miss": []
+},
+"blind": {
+"date": "2026-12-29",
+"page": {
+"https://apps.apple.com/kr/app/id1522829756": [
+"블라인드",
+"블릿"
+]
+},
+"miss": []
+},
+"hootsuite": {
+"date": "2026-12-29",
+"page": {
+"https://en.wikipedia.org/wiki/Talkwalker": [],
+"https://en.wikipedia.org/wiki/Hootsuite": [
+"훗스위트",
+"톡워커"
+]
+},
+"miss": []
+},
+"meitu": {
+"date": "2026-12-29",
+"page": {
+"https://equalocean.com/news/2023101620295": [
+"뷰티플러스",
+"메이투",
+"에어브러시"
+],
+"https://en.wikipedia.org/wiki/Meitu": [
+"메이투"
+]
+},
+"miss": []
+},
+"exaclair": {
+"date": "2026-12-29",
+"page": {
+"https://bloc-rhodia.com/gb/page/rhodia-universe/clairefontaine-rhodia-group": [
+"로디아",
+"클레르퐁텐"
+]
+},
+"miss": []
+},
+"yamaha": {
+"date": "2026-12-29",
+"page": {
+"https://en.wikipedia.org/wiki/B%C3%B6sendorfer": [
+"야마하",
+"뵈젠도르퍼"
+],
+"https://en.wikipedia.org/wiki/Yamaha_Corporation": [
+"야마하",
+"뵈젠도르퍼",
+"스타인버그"
+]
+},
+"miss": []
+},
+"s1": {
+"date": "2026-12-29",
+"page": {
+"https://ko.wikipedia.org/wiki/에스원": [
+"에스원",
+"세콤"
+]
+},
+"miss": []
+},
+"autoplus": {
+"date": "2026-12-29",
+"page": {
+"https://www.heraldk.com/article/2026061718023376934": [
+"리본카",
+"오토플러스"
+]
+},
+"miss": []
+},
+"tirebank": {
+"date": "2026-12-29",
+"page": {
+"https://ko.wikipedia.org/wiki/타이어뱅크": [
+"타이어뱅크"
+],
+"https://ko.wikipedia.org/wiki/에어프레미아": [
+"에어프레미아"
+]
+},
+"miss": []
+},
+"igloo": {
+"date": "2026-12-29",
+"page": {
+"https://www.igloo.co.kr/company/family-company-story/view/": [
+"이글루코퍼레이션",
+"파이오링크"
+]
+},
+"miss": []
+},
+"aniplus": {
+"date": "2026-12-29",
+"page": {
+"https://www.sidae.com/article/2026093015150774324": [
+"애니플러스",
+"라프텔"
+]
+},
+"miss": []
+},
+"kinolights": {
+"date": "2026-12-29",
+"page": {
+"https://www.heraldk.com/article/2026121115310356147": [
+"키노라이츠",
+"왓챠",
+"왓챠피디아"
+],
+"https://news.mtn.co.kr/article/2026121509551871505": [
+"키노라이츠",
+"왓챠",
+"왓챠피디아"
 ]
 },
 "miss": []

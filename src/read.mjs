@@ -10,7 +10,7 @@ const EVERYDAY = set(
     '카스 하이트 켈리 클라우드 로얄 메디안 테크 맥 려 놀 도브 다방 비츠 샤프 레이 스타일 멀티 이솝 망고 자라 포스트 리츠 ' +
     '미니 원 다시다 백설 마이 스파크 샤크 닌자 캐리어 에피소드 스위트홈 빅토리아 아이리스 블루밍 플렉스 오브제 프리티 ' +
     '블라인드 그라펜 무빙 미생 클린 카멜 디스코 트롤리 솔리드 레토 네모 나드 머지 반디 버튼 스타 쇼트 그립 스파클 크로스오버 ' +
-    '아레나 빅터 보스 아이콘 샴페인 다이와 그로우어스 스탠리 아실 트렉 제트 버킷 모나리자 이글 콜롬비아 웨버',
+    '컨디션 리스트 클리닉 온리원 코스 COS 트리플 웨이브 헤드 눈높이 브라운 대상 메신저 폴더 엔터프라이즈 스레드 아레나 빅터 보스 아이콘 샴페인 다이와 그로우어스 스탠리 아실 트렉 제트 버킷 모나리자 이글 콜롬비아 웨버',
 );
 // 두 글자여도 문장 속에서 이름으로 보는 것
 const SURE = set('KT CU KB GS SK LG');
@@ -40,6 +40,14 @@ const NOTE =
 const VENUE = /(?:에서|에서도|에서는|에도)$/;
 const VENUE_NEXT =
   /^(?:등|기준|판매|검색|블로그|카페|리뷰|영상|예약|랭킹|어워즈|상품|후기|채널|쇼츠|공식몰|온라인몰|신상)/;
+
+// 고른 곳이 아니라 거쳐 가는 곳으로 자주 적히는 이름 (네이버 예약으로, 삼성 갤럭시에서, 인스타그램이나).
+// 목록에 있거나 셋 이상 이어 적었을 때만 고른 이름으로 본다
+const ROUTE = new Set(
+  '네이버|네이버 지도|네이버 카페|네이버 예약|카카오맵|카카오톡|인스타그램|페이스북|유튜브|구글|애플|삼성전자|마이크로소프트'
+    .split('|')
+    .map(key),
+);
 
 const trim = (s) =>
   s
@@ -176,8 +184,9 @@ export function read(text, idx, { gone = [], others = new Map(), limit = 12 } = 
         if (!name) continue;
         const k = key(name);
         const short = len === 1 && key(words[w].replace(TAIL, '')).length < 3;
-        const weak = !SURE.has(k) && !near.has(k) && (EVERYDAY.has(k) || short);
-        const venue = VENUE.test(said.at(-1)) || VENUE_NEXT.test(words[w + len] || '');
+        const plain = key(said.join(' ').replace(TAIL, '')); // '대상은'은 청정원의 다른 이름이기 전에 흔한 말이다
+        const weak = !SURE.has(k) && !near.has(k) && (EVERYDAY.has(k) || EVERYDAY.has(plain) || short);
+        const venue = ROUTE.has(k) || VENUE.test(said.at(-1)) || VENUE_NEXT.test(words[w + len] || '');
         // 야놀자를 옛 이름으로 셌으면 지금 이름(NOL)으로 또 세지 않는다
         if (!isOld(said.join(' ')) && !isOld(name) && !weak) {
           add(near.has(k) ? rows : venue ? venues : passing, name, i + from / 1e4);

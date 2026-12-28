@@ -4,7 +4,7 @@ import { spawn } from 'node:child_process';
 import fs from 'node:fs';
 import test from 'node:test';
 import { brand, lexicon } from '../src/brand.mjs';
-import { index } from '../src/core.mjs';
+import { index, key } from '../src/core.mjs';
 import { alley, byModel, census, short, tally } from '../src/derive.mjs';
 import { body, look, notice, pattern, quote } from '../src/gone.mjs';
 import { serve } from './mock.mjs';
@@ -168,6 +168,17 @@ test('찾는 말: 다른 낱말의 일부는 이름으로 보지 않는다', () 
   const name = pattern('(?<!카)발란(?!스|싱)');
   for (const other of ['뉴발란스', '카발란 위스키', '밸런싱']) assert.ok(!name.test(other), other);
   assert.ok(name.test('명품 앱 발란'));
+});
+
+test('회사 표에는 같은 이름이 두 번 나오지 않는다', () => {
+  const owners = JSON.parse(fs.readFileSync('data/owners.json', 'utf8'));
+  const seen = new Map();
+  for (const o of owners) {
+    for (const { n } of o.members) {
+      assert.ok(!seen.has(key(n)), `${n}: ${seen.get(key(n))}, ${o.name}`);
+      seen.set(key(n), o.name);
+    }
+  }
 });
 
 test('옛 이름을 적는 말: 폐업, 합침, 개명, 아직 오지 않은 날', () => {

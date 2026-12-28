@@ -30,6 +30,9 @@ export function course(hours, id, owners, idx) {
   return { list, rest: [...rest].filter((n) => !used.has(n)) };
 }
 
+/** 2026-12-29 -> 12월 29일 */
+export const dayText = (date) => `${Number(date.slice(5, 7))}월 ${Number(date.slice(8))}일`;
+
 /** 07:20 -> 오전 7시 20분 */
 export function clockText(t) {
   const [h, m] = t.split(':').map(Number);
@@ -49,6 +52,8 @@ export function dial(t) {
 
 // 하늘빛: 시각과 색. 사이 시각은 섞어 쓴다
 const SKY = [
+  [5, 0x8d86ab],
+  [6, 0xf3c7b1],
   [7, 0xf7dcc0],
   [8, 0xeee6d2],
   [9, 0xdae9e7],
@@ -73,7 +78,7 @@ export function sky(t) {
     0,
   );
   const [from, to] = [SKY[i], SKY[i + 1] || SKY[i]];
-  const part = to[0] > from[0] ? Math.min((at - from[0]) / (to[0] - from[0]), 1) : 0;
+  const part = to[0] > from[0] ? Math.min(Math.max((at - from[0]) / (to[0] - from[0]), 0), 1) : 0;
   const mix = [16, 8, 0].map((s) => Math.round(((from[1] >> s) & 255) * (1 - part) + ((to[1] >> s) & 255) * part));
-  return { sky: '#' + mix.map((v) => v.toString(16).padStart(2, '0')).join(''), dark: at >= 20 };
+  return { sky: '#' + mix.map((v) => v.toString(16).padStart(2, '0')).join(''), dark: at >= 20 || at < 5.5 };
 }

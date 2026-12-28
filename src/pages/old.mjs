@@ -1,5 +1,5 @@
 // 옛 이름: AI 가 아직 적는 없어진 이름
-import { day, escape as esc, group, key } from '../core.mjs';
+import { day, escape as esc, group, key, many } from '../core.mjs';
 import { cast } from '../doors.mjs';
 import { alleyOf, genrank, idx, linkOf, old, oldOf, ownerOf, owners, site, WEEK } from './context.mjs';
 import { openUnit, signs } from './parts.mjs';
@@ -34,7 +34,7 @@ export function index() {
     share: { title: `AI가 아직 적는 옛 이름 ${old.length}개`, names: list.slice(0, 6).map((g) => g.n), shut: true },
     body: `<section class="first"><h1>AI가 아직 적는 옛 이름</h1>
 <p class="lead">문을 닫았거나, 다른 곳과 합쳐졌거나, 이름을 바꾼 ${old.length}곳입니다. AI 답 ${site.gone.answers}개에 이 이름들이 나왔고, 그중 ${site.gone.missed}개는 그 사실을 적지 않았습니다.</p>
-<p class="src">답 원문을 이름으로 찾아 센 수입니다. 링크 제목에만 나온 것은 세지 않았습니다. 출처: GenRank.com, 질문 ${site.questions}개 (${WEEK} 측정)</p>
+<p class="src">답 원문을 이름으로 찾아 센 수입니다. 링크 제목에만 나온 것은 세지 않았습니다. 출처: GenRank.com, 질문 ${many(site.questions)}개 (${WEEK} 측정)</p>
 <ul class="olds">${items.join('')}</ul></section>`,
   };
 }

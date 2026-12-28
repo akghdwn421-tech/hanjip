@@ -220,6 +220,6 @@ export function door({ name, room: r, kind, tint, id, note }) {
   return `<span class="door ${k.cls}"><span class="hole">${room(r, id)}${leaves}</span><span class="jamb"></span>${k.top || ''}${plate}${note ? paper(note) : ''}</span>`;
 }
 
-/** 두드릴 수 있는 문: 문 앞에 신발 털개가 있고, 두드리면 주인 이름이 적힌다 */
-export const knob = (name, id, look, note) =>
-  `<button class="unit" type="button" data-name="${esc(name)}" data-kind="${look.kind}">${door({ name, ...look, id, note })}<span class="mat" aria-hidden="true"></span></button>`;
+/** 두드릴 수 있는 문: 문 앞에 신발 털개가 있고, 두드리면 주인 이름이 적힌다. front 는 문 앞에 더 세울 것 */
+export const knob = (name, id, look, note, front = '') =>
+  `<button class="unit" type="button" data-name="${esc(name)}" data-kind="${look.kind}">${door({ name, ...look, id, note })}<span class="mat" aria-hidden="true"></span>${front}</button>`;

@@ -1,5 +1,5 @@
 // 여러 쪽에 나오는 조각: 문, 골목 장면, 표지판, 창문 그림, 이사 소식
-import { cnt, escape as esc, find, group } from '../core.mjs';
+import { cnt, escape as esc, find, group, many } from '../core.mjs';
 import { cast, door, knob } from '../doors.mjs';
 import {
   alleys,
@@ -132,16 +132,16 @@ function building({ m, answers, twice }) {
   }
   const w = wide * 9 + 9;
   const h = rows * 8 + 12;
-  return `<li><svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(m)} 답 ${answers}개 가운데 ${twice}개"><path d="M2 2h${w - 4}v${h - 2}H2z" fill="#7d6f63"/><path d="M0 0h${w}v4H0z" fill="#584d44"/><path d="${dark}" fill="#5f544b"/><path d="${lit}" fill="#ffd451"/></svg><b>${esc(m)}</b><span>${answers}개 중 ${twice}개</span></li>`;
+  return `<li><svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(m)} 답 ${many(answers)}개 가운데 ${twice}개"><path d="M2 2h${w - 4}v${h - 2}H2z" fill="#7d6f63"/><path d="M0 0h${w}v4H0z" fill="#584d44"/><path d="${dark}" fill="#5f544b"/><path d="${lit}" fill="#ffd451"/></svg><b>${esc(m)}</b><span>${many(answers)}개 중 ${twice}개</span></li>`;
 }
 export function windows() {
   const twice = site.models.reduce((s, m) => s + m.twice, 0);
   const answers = site.models.reduce((s, m) => s + m.answers, 0);
   const worst = ordered.filter((a) => a.by.some((x) => x.twice)).slice(0, 5);
-  return `<section><h2>AI 답 ${answers.toLocaleString('ko')}개 가운데 ${twice}개가 한 회사를 두 번 적었습니다</h2>
+  return `<section><h2>AI 답 ${many(answers)}개 가운데 ${twice}개가 한 회사를 두 번 적었습니다</h2>
 <p class="lead">창 하나가 답 하나입니다. 불 켜진 창은 주인이 같은 이름을 둘 이상 다른 곳처럼 적은 답입니다. 이름만 봐도 한 회사인 경우(KT와 KT M모바일)는 세지 않았습니다.</p>
 <ul class="blocks">${site.models.map(building).join('')}</ul>
-<p class="src">그런 답이 나온 GenRank.com 질문: ${worst.map((a) => `<a href="${genrank.question(a.slug)}">${esc(a.label)}</a>`).join(', ')} 등 (질문 ${site.questions}개, ${WEEK} 측정). 회사로 묶어 센 수는 이 사이트의 계산입니다.</p></section>`;
+<p class="src">그런 답이 나온 GenRank.com 질문: ${worst.map((a) => `<a href="${genrank.question(a.slug)}">${esc(a.label)}</a>`).join(', ')} 등 (질문 ${many(site.questions)}개, ${WEEK} 측정). 회사로 묶어 센 수는 이 사이트의 계산입니다.</p></section>`;
 }
 
 /** 이사 소식 줄 */

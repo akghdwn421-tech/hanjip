@@ -1,6 +1,7 @@
 // 오늘의 골목: 대답을 듣기 전에 한집을 맞혀 본다. 골목은 매일 자정(한국 시간)에 바뀐다
 import { cnt } from '../core.mjs';
-import { dayText, order, pick } from '../today.mjs';
+import { dayText } from '../day.mjs';
+import { order, pick } from '../today.mjs';
 import { alleyOf, alleys, TODAY } from './context.mjs';
 import { play, sceneData } from './parts.mjs';
 

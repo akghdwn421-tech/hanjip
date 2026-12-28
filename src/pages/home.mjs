@@ -1,14 +1,15 @@
 // 첫 화면
-import { cnt, escape as esc, josa } from '../core.mjs';
+import { escape as esc, josa, many } from '../core.mjs';
 import { cast } from '../doors.mjs';
-import { alleyOf, alleys, BASE, linkOf, moves, NAME, old, ordered, ownerOf, owners, site, WEEK } from './context.mjs';
+import { alleyOf, alleys, BASE, moves, NAME, old, ordered, ownerOf, site, WEEK } from './context.mjs';
 import { glimpse } from './day.mjs';
-import { legend, moveList, next, openUnit, play, recorded, sceneData, signs, windows } from './parts.mjs';
-import { invite } from './walk.mjs';
+import { legend, moveList, openUnit, recorded, signs } from './parts.mjs';
+import { card, diary, fate, game, lostOf, sources, work } from './walk.mjs';
 
-const FIRST = 'travel-booking-best-general'; // 숙박 예약 앱: 문 여섯, 집 다섯
-// 첫 화면에서 바로 골라 갈 골목. 이번 주 측정에서 빠졌거나 한집이 없으면 빼고 낸다
+// 바로 골라 갈 골목. 이번 주 측정에서 빠졌거나 한집이 없으면 빼고 낸다
 const TOPICS = [
+  'travel-booking-best-general',
+  'creative-photo-best-general',
   'beauty-skincare-best-general-4',
   'vehicles-accessories-best-general-2',
   'ecommerce-shopping-best-general',
@@ -31,22 +32,6 @@ function oldDoors(list) {
   return `<div class="row-doors">${list.map((g, i) => openUnit(g.n, 'o' + i, look, g.href, g)).join('')}</div>`;
 }
 
-/** AI 답에 이름이 가장 여러 가지로 나온 회사 */
-function manyDoors() {
-  const top = owners
-    .map((o) => ({ o, home: site.homes[o.id] }))
-    .filter((x) => x.home)
-    .sort((a, b) => Object.keys(b.home.names).length - Object.keys(a.home.names).length)
-    .slice(0, 5);
-  const rows = top.map(({ o, home }) => {
-    const names = Object.entries(home.names).sort((a, b) => b[1] - a[1]);
-    const few = names.slice(0, 7).map(([n]) => `<a href="${linkOf(n)}">${esc(n)}</a>`);
-    const top = names.slice(0, 3).map(([n]) => n);
-    return `<li><b><a href="/h/${o.id}/">${esc(o.name)}</a><small>이름 ${names.length}개</small></b><span>${few.join(', ')}${names.length > 7 ? ` 외 ${names.length - 7}개` : ''}<small>GenRank.com 기록: ${recorded(top)}</small></span></li>`;
-  });
-  return `<ul class="rows">${rows.join('')}</ul>`;
-}
-
 function moments() {
   const rows = MOMENTS.filter(([slug, , names]) => {
     const ids = new Set(names.map((n) => ownerOf(n)?.id));
@@ -58,24 +43,22 @@ function moments() {
   return `<section><h2>이럴 때 씁니다</h2><p class="lead">같은 집은 한 곳으로 세고, 빈자리에 다른 회사를 넣어 비교하시면 됩니다.</p><ul class="rows">${rows.join('')}</ul></section>`;
 }
 
-/** 첫 화면에서 다른 물건으로 바로 가는 줄 */
+/** 물건을 골라 그 골목으로 가는 줄 */
 function topics() {
   const list = TOPICS.map((slug) => alleyOf.get(slug)).filter((a) => a?.twins);
   const chip = (a) => `<li><a class="chip" href="/q/${a.slug}/">${esc(a.label)}</a></li>`;
-  return `<ul class="pick" aria-label="다른 물건 고르기">${list.map(chip).join('')}<li><a class="chip" href="/alleys/">골목 전부</a></li></ul>`;
+  return `<ul class="pick" aria-label="물건 고르기">${list.map(chip).join('')}<li><a class="chip" href="/alleys/">골목 전부</a></li></ul>`;
 }
 
 export function home() {
-  const first = alleyOf.get(FIRST) || ordered[0];
-  const areas = site.cats.filter((c) => alleys.some((a) => a.cat === c.key));
-  const body = `${play(
-    first,
-    `<h1>AI가 추천한 여섯 곳<br>알고 보니 한집</h1>
-<p class="lead">숙소 한 곳 잡으려고 앱 여섯 개를 번갈아 여는 밤, 그중 둘은 주인이 같습니다.</p>
-${topics()}`,
+  const lost = lostOf(work);
+  const body = `${game(
+    work,
+    `<h1>AI가 추천한 것만 쓰는 하루<br>같은 회사를 또 만나면 끝</h1>
+<p class="lead">아침부터 밤까지 시간마다 문 하나를 두드립니다. AI 여섯도 저마다 가장 먼저 추천한 문을 두드리며 같은 길을 걷습니다.</p>`,
   )}
-<div id="after" hidden><section><h2>다음 문</h2>${signs(next(first))}</section></div>
-${invite()}
+${fate(work, sources(work))}
+${diary(work)}
 ${glimpse()}
 ${moments()}
 <section id="memory" hidden><h2>지난번에 보던 것</h2>
@@ -86,28 +69,21 @@ ${moments()}
 <div class="paste"><label class="sr" for="answer">AI 답이나 이름</label><textarea id="answer" placeholder="아고다, 부킹닷컴, 여기어때"></textarea></div>
 <div class="bs"><button class="btn" id="bring">이름 찾아 세기</button></div>
 <noscript><p class="src">이 기능은 자바스크립트를 켜야 쓸 수 있습니다.</p></noscript></section>
-<section><h2>오늘의 골목</h2>
-<p class="lead">한집이 숨은 골목이 매일 자정에 하나씩 열립니다. 대답을 듣기 전에 같은 회사 문을 맞혀 보세요.</p>
-<div class="bs"><a class="btn line" href="/today/">오늘의 골목 열기</a></div></section>
+<section><h2>질문 ${many(site.questions)}개 가운데 ${site.twin}개에 한집이 있습니다</h2>
+<p class="lead">${site.cats.length}개 분야의 질문마다 AI가 가장 많이 적은 여섯 이름을 회사로 다시 세었습니다. 골목을 고르면 문을 두드려 볼 수 있습니다.</p>
+${topics()}
+${legend}${signs(ordered.slice(0, 6))}
+<div class="bs"><a class="btn line" href="/alleys/">골목 ${alleys.length}곳 전부 보기</a><a class="btn line" href="/today/">오늘의 골목 맞히기</a></div></section>
 <section><h2>AI 답 ${site.gone.answers}개가 없어진 이름을 적었습니다</h2>
 <p class="lead">그중 ${site.gone.missed}개는 문을 닫았거나 이름이 바뀐 사실을 적지 않았습니다. 종이가 붙은 문을 누르면 언제 어떻게 됐는지 나옵니다.</p>
 ${oldDoors(SHOWN.map((n) => old.find((g) => g.n === n)).filter(Boolean))}
 <p class="src"><a href="/gone/">옛 이름 ${old.length}개 전부 보기</a> (출처: GenRank.com, ${WEEK} 측정)</p></section>
-<section><h2>문이 가장 많은 집</h2>
-<p class="lead">AI가 따로따로 적은 이름을 회사로 묶었습니다. ${josa(owners.length + '개 회사', '을', '를')} 찾아 두었습니다.</p>
-${manyDoors()}</section>
-<section><h2>질문 ${site.questions}개 가운데 ${site.twin}개에 한집이 있습니다</h2>
-<p class="lead">AI가 가장 많이 적은 여섯 이름을 회사로 다시 센 결과입니다.</p>
-${legend}${signs(ordered.slice(0, 6))}
-<ul class="chips">${areas.map((c) => `<li><a class="chip" href="/c/${c.key}/">${esc(c.name)}</a></li>`).join('')}</ul>
-<p class="src"><a href="/alleys/">골목 전부 보기</a></p></section>
-${windows()}
 <section><h2>이사 소식</h2><p class="lead">최근에 주인이 바뀌어 한집이 된 이름입니다.</p>${moveList(moves.slice(0, 4))}<p class="src"><a href="/moves/">이사 소식 전부 보기</a></p></section>`;
   return {
     url: '/',
     title: NAME,
-    fullTitle: `${NAME}: AI가 추천한 이름을 회사로 다시 세기`,
-    desc: 'AI가 추천한 이름의 문을 두드리면 주인이 대답합니다. 목소리가 같으면 한집입니다. 숙소 앱, 화장품, 선팅 견적을 비교하기 전에 실제로 몇 회사인지 확인하세요.',
+    fullTitle: `${NAME}: AI가 추천한 것만 쓰는 하루`,
+    desc: `AI가 추천한 문만 두드리며 아침부터 밤까지 갑니다. 같은 회사를 또 만나면 끝입니다. AI 여섯도 같은 길을 걷습니다. 아무 문이나 두드리면 100번에 ${lost}번은 하루를 다 보내지 못합니다.`,
     ld: {
       '@context': 'https://schema.org',
       '@type': 'WebSite',
@@ -115,8 +91,9 @@ ${windows()}
       alternateName: ['한집', 'hanjip'],
       url: BASE + '/',
     },
-    data: sceneData(first),
-    share: { title: `AI가 추천한 여섯 곳은 ${cnt(first.homes)} 집`, names: first.top, houses: first.houses },
+    data: work.play,
+    walk: true,
+    share: card(),
     body,
   };
 }

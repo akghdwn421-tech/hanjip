@@ -695,131 +695,199 @@ a.dot:hover {
     transition: none;
   }
 }
-/* 또 만나면 끝: 하늘 아래 골목 하나. 시각이 바뀌면 하늘빛도 바뀐다 */
-.walk {
-  margin: 0 -16px;
-  scroll-margin: 6px;
-}
-.sky {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  gap: 0 12px;
-  align-items: center;
-  padding: 13px 16px 12px;
-  background: var(--sky);
-  transition:
-    background-color 0.9s,
-    color 0.9s;
-}
-.walk.dark .sky {
-  color: #fff;
-}
-.sky p {
-  margin: 0;
-}
-.sky .t {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font:
-    400 25px/1.1 DoHyeon,
-    sans-serif;
-}
-.sky .t svg {
-  width: 26px;
-  fill: #fffdf7;
-  stroke: #2b2420;
-  stroke-width: 2.2;
-  stroke-linecap: round;
-}
-.sky .did {
-  font-size: 17px;
-  font-weight: 700;
-}
-/* 하루의 문을 작게 줄 세운 것. 지난 문에는 불이 켜져 있다 */
-.way {
-  grid-column: 1/-1;
-  display: flex;
-  gap: 4px;
-  margin: 11px 0 0;
-  padding: 0;
-  list-style: none;
-}
-.way li {
-  flex: 0 1 13px;
-  height: 18px;
-  border: 2px solid #2b2420;
-  border-bottom-width: 3px;
-  border-radius: 2px 2px 0 0;
-  background: rgba(255, 253, 247, 0.55);
-}
-.way .past {
-  background: #ffd451;
-}
-.way .here {
-  background: var(--red);
-}
-.walk.dark .way li {
-  border-color: #fffdf7;
-  background-color: rgba(255, 253, 247, 0.14);
-}
-.walk.dark .way .past {
-  background: #ffd451;
-}
-.walk.dark .way .here {
-  background: var(--red);
-}
-.walk .scene {
-  transition: box-shadow 0.9s;
-  box-shadow: inset 0 0 0 999px rgba(38, 44, 82, 0);
-}
-.walk.dark .scene {
-  box-shadow: inset 0 0 0 999px rgba(38, 44, 82, 0.42);
-}
-#met {
-  display: flex;
-  gap: 12px;
-  align-items: baseline;
-  margin: 2px 0 0;
-}
-#met p {
-  flex: none;
-  margin: 0;
-  font-size: 14px;
-  color: var(--sub);
-}
-#met ul {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-#met li {
-  padding: 5px 9px 6px;
-  border-radius: 3px;
-  background: #5d5348;
-  color: #fffdf7;
-  font:
-    400 15px/1.1 DoHyeon,
-    sans-serif;
-}
-#met .again {
-  background: #c23a28;
-  animation: rouse 0.5s 3;
-}
-@keyframes rouse {
-  50% {
-    transform: scale(1.14);
-  }
+/* 또 만나면 끝: 끝난 뒤 */
+.homes .body > div {
+  width: var(--u);
 }
 .homes .body > div p {
-  margin: 6px 0 12px;
+  margin: 6px -9px 12px;
   text-align: center;
+  white-space: nowrap;
   font:
-    400 17px/1.2 DoHyeon,
+    400 clamp(15px, calc(var(--u) * 0.175), 19px)/1.2 DoHyeon,
     sans-serif;
+}
+#result .bs + section {
+  margin-top: 32px;
+}
+.race {
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.race li {
+  display: grid;
+  grid-template-columns: 30px 7.4em 1fr;
+  gap: 0 12px;
+  align-items: center;
+  padding: 11px 0;
+  border-top: 1px solid var(--line);
+}
+.race li:last-child {
+  border-bottom: 1px solid var(--line);
+}
+.race b {
+  font:
+    400 19px/1.25 DoHyeon,
+    sans-serif;
+}
+.race small {
+  display: block;
+  font:
+    400 13.5px/1.35 'Pretendard Variable',
+    Pretendard,
+    sans-serif;
+  color: var(--sub);
+}
+.race span {
+  font-size: 15.5px;
+  line-height: 1.5;
+}
+.race .me {
+  margin: 0 -10px;
+  padding: 11px 10px;
+  background: #fff1c7;
+}
+.out summary {
+  width: fit-content;
+  max-width: 100%;
+  list-style: none;
+}
+.out summary::-webkit-details-marker {
+  display: none;
+}
+.out summary::after {
+  content: '';
+  flex: none;
+  width: 9px;
+  height: 9px;
+  margin: -5px 0 0 4px;
+  border: solid var(--ink);
+  border-width: 0 2.5px 2.5px 0;
+  transform: rotate(45deg);
+}
+.out[open] summary::after {
+  margin-top: 5px;
+  transform: rotate(-135deg);
+}
+/* 글로 된 펼침 줄 */
+.out summary.link {
+  padding: 12px 8px 12px 0;
+  font-size: 15px;
+}
+.out summary.link::after {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin: 0 0 3px 8px;
+  border-width: 0 2px 2px 0;
+}
+.out[open] summary.link::after {
+  margin-bottom: -1px;
+}
+.out .link + .src {
+  margin-top: 0;
+  line-height: 2;
+}
+/* AI 마다 보통 어디까지 가는지: 하루의 하늘 아래 끝난 시각에 서 있다 */
+.lanes {
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.lanes li {
+  margin: 0 0 18px;
+}
+.lanes p {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 12px;
+  margin: 0 0 5px;
+}
+.lanes b {
+  font:
+    400 19px/1.35 DoHyeon,
+    sans-serif;
+}
+.lanes p span {
+  font-size: 15px;
+}
+.lanes small {
+  display: block;
+  margin: 5px 0 0;
+  font-size: 13.5px;
+  color: var(--sub);
+}
+.lane {
+  position: relative;
+  height: 66px;
+  background: var(--day);
+  border-bottom: 9px solid #8f8778;
+}
+.lane svg {
+  position: absolute;
+  bottom: -4px;
+  left: calc(var(--at) * (100% - 44px) + 6px);
+  width: 32px;
+}
+.lane em {
+  position: absolute;
+  bottom: 12px;
+  left: calc(var(--at) * (100% - 44px) + 46px);
+  padding: 5px 9px 6px;
+  background: #fffdf7;
+  border: 2px solid var(--ink);
+  border-radius: 3px;
+  font:
+    400 16px/1 DoHyeon,
+    sans-serif;
+  white-space: nowrap;
+}
+.lane .late {
+  left: auto;
+  right: calc((1 - var(--at)) * (100% - 44px) + 46px);
+}
+/* 날마다 가장 멀리 간 AI */
+.lately {
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.lately li {
+  display: grid;
+  grid-template-columns: 5.2em auto 1fr;
+  gap: 0 14px;
+  align-items: center;
+  padding: 9px 0;
+  border-top: 1px solid var(--line);
+}
+.lately li:last-child {
+  border-bottom: 1px solid var(--line);
+}
+.lately b {
+  font-weight: 600;
+}
+.lately i {
+  display: flex;
+  gap: 2px;
+  min-width: 26px;
+}
+.lately svg {
+  width: 26px;
+}
+.lately span {
+  font:
+    400 19px/1.3 DoHyeon,
+    sans-serif;
+}
+.lately small {
+  display: block;
+  font:
+    400 14px/1.4 'Pretendard Variable',
+    Pretendard,
+    sans-serif;
+  color: var(--sub);
 }
 /* 아직 끝나지 않은 하루의 수만큼 높은 집. 바탕은 그 시각의 하늘빛 */
 .skyline {
@@ -897,12 +965,6 @@ a.dot:hover {
   justify-content: flex-end;
   margin-right: 5px;
 }
-#result:focus {
-  outline: none;
-}
-#result .bs + section {
-  margin-top: 32px;
-}
 .asked span a + small {
   margin-bottom: 7px;
 }
@@ -930,25 +992,6 @@ a.dot:hover {
   color: #fff;
 }
 @media (min-width: 700px) {
-  .walk {
-    margin: 0;
-  }
-  .sky {
-    padding: 16px 26px 14px;
-  }
-  .sky .t {
-    font-size: 31px;
-  }
-  .sky .t svg {
-    width: 31px;
-  }
-  .sky .did {
-    font-size: 20px;
-  }
-  .way li {
-    flex-basis: 16px;
-    height: 22px;
-  }
   .row-doors.skies {
     grid-template-columns: repeat(6, 1fr);
   }
@@ -970,13 +1013,8 @@ a.dot:hover {
   .skies > div {
     padding: 34px 14px 0;
   }
-}
-@media (prefers-reduced-motion: reduce) {
-  .sky,
-  .walk .scene {
-    transition: none;
-  }
-  #met .again {
-    animation: none;
+  .race li {
+    grid-template-columns: 34px 10em 1fr;
+    gap: 0 18px;
   }
 }

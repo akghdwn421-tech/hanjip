@@ -145,6 +145,8 @@ for (let i = 1; i < 10; i++) [ALONE, BEFORE].forEach((list) => list.push('열' +
 export const num = (n) => ALONE[n] ?? String(n);
 /** 한 곳, 두 곳, 세 곳 */
 export const cnt = (n) => BEFORE[n] ?? String(n);
+/** 1,358 */
+export const many = (n) => n.toLocaleString('ko');
 
 /** 받침에 따라 은/는, 과/와, 이/가, 을/를 을 고른다 */
 export function josa(word, withFinal, without) {

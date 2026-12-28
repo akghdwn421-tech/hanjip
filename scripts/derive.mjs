@@ -4,6 +4,7 @@ import { alley, byModel, census, short } from '../src/derive.mjs';
 import { find, group, index, josa, key, twins } from '../src/core.mjs';
 import { brand, lexicon } from '../src/brand.mjs';
 import { body, clarity, look, quote } from '../src/gone.mjs';
+import { lineup } from '../src/folk.mjs';
 import { alias } from '../src/table.mjs';
 
 const env = process.env;
@@ -144,28 +145,37 @@ const hours = json('data/day.json', []).map(({ q, ...hour }) => ({
     .map(({ slug, text, answers, top, n, gr }) => ({ slug, text, answers, top, n: few(n, top), gr: few(gr, top) })),
 }));
 
-// 또 만나면 끝: 시간마다 질문 후보가 몇 개씩 있고, 문은 여섯이다.
+// 또 만나면 끝: 하루마다 시간이 있고, 시간마다 질문 후보가 몇 개씩 있고, 문은 여섯이다.
 // 회사 표에 있거나 다른 회사 것이 아님을 사람이 확인한(alone) 이름만 많이 적힌 차례로 세운다.
-// 문 닫은 곳과, 두 회사가 반씩 가져 주인을 하나로 적기 어려운 곳(leave)은 뺀다
-const { alone = [], leave = [], hours: slots = [] } = json('data/walk.json', {});
+// 문 닫은 곳과, 두 회사가 반씩 가져 주인을 하나로 적기 어려운 곳(leave)은 뺀다.
+// first 는 AI 마다 그 답에서 문 여섯 가운데 가장 먼저 적은 문의 번호다. 여섯을 하나도 적지 않았으면 -1
+const { alone = [], leave = [], days = [] } = json('data/walk.json', {});
 const sure = new Set(alone.map(key));
 const out = new Set([...shut, ...leave.map(key)]);
 const doors = (a) =>
   [...a.top, ...a.more].filter((n) => !out.has(key(n)) && (find(n, idx) || sure.has(key(n)))).slice(0, 6);
-const walk = slots.map(({ q, ...hour }) => ({
-  ...hour,
-  q: q
-    .flatMap((slug) => all.filter((a) => a.slug === slug))
-    .map((a) => ({ a, names: doors(a) }))
-    .filter(({ names: six }) => six.length === 6)
-    .map(({ a, names: six }) => ({
-      slug: a.slug,
-      text: a.text,
-      answers: a.answers,
-      names: six,
-      n: few(a.n, six),
-      gr: few(a.gr, six),
-    })),
+const ais = lineup(all.flatMap((a) => a.by.map((b) => b.m)));
+const door = (a, names, m) => names.indexOf(a.by.find((b) => b.m === m)?.names.find((n) => names.includes(n)));
+const walks = days.map(({ hours: slots, ...day }) => ({
+  ...day,
+  hours: slots
+    .map(({ q, ...hour }) => ({
+      ...hour,
+      q: q
+        .flatMap((slug) => all.filter((a) => a.slug === slug))
+        .map((a) => ({ a, names: doors(a) }))
+        .filter(({ names: six }) => six.length === 6)
+        .map(({ a, names: six }) => ({
+          slug: a.slug,
+          text: a.text,
+          answers: a.answers,
+          names: six,
+          n: few(a.n, six),
+          gr: few(a.gr, six),
+          first: ais.map((m) => door(a, six, m)),
+        })),
+    }))
+    .filter((h) => h.q.length),
 }));
 
 const site = {
@@ -184,7 +194,8 @@ const site = {
     .map(([n, count]) => [n, count > 3 && n.length > 2]),
   records: Object.fromEntries([...records].map(([n, list]) => [n, [...list].sort((a, b) => b[1] - a[1])[0][0]])),
   hours,
-  walk: walk.filter((h) => h.q.length),
+  ais,
+  walks,
   alleys: picked.map(({ score, known, plain, twins: _, shut: __, ...a }) => a),
 };
 fs.writeFileSync(env.OUT || 'data/site.json', JSON.stringify(site, null, 1));

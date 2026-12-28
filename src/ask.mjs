@@ -38,6 +38,13 @@ export function again({ topic, houses, shut = {}, renamed = {} }, keep) {
   return [start, ...dropped, ...gone, '이 회사들과 주인이 다른 곳을 두 곳 더 추천해 줘.'].join(' ');
 }
 
+/** 이미 쓰는 회사를 빼고 같은 것을 다시 추천받는 말. used 는 그 회사 것으로 먼저 고른 이름이다 */
+export function instead({ text, owner, used }) {
+  const ask = /[.?!]$/.test(text) ? text : text + '.';
+  const why = key(used) === key(owner) ? '이미 쓰고 있어.' : `${josa(used, '을', '를')} 이미 쓰고 있어.`;
+  return `${ask} ${owner} 것은 빼 줘. ${why} 이름마다 어느 회사 것인지도 같이 적어 줘.`;
+}
+
 /** 문장을 담아 바로 여는 주소. 누른 사람의 브라우저에서만 열린다 */
 export const places = [
   ['ChatGPT', (text) => 'https://chatgpt.com/?q=' + encodeURIComponent(text)],

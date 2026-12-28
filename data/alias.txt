@@ -259,3 +259,187 @@ GUM=GUM*
 컬리=마켓컬리*=컬리*=뷰티컬리*
 오아시스마켓=오아시스
 @#food-best-general 롯데마트=제타=롯데마트 제타*
+# 새로 받은 분야에서 엉뚱한 회사로 묶이던 이름
+@pets 스텔라앤츄이스=Stella & Chewy's*=Stella & Chewy’s*=스텔라앤츄이스*
+
+@beauty 스텔라피어싱=Stella Piercing*=스텔라피어싱*
+@creative 유라이크 카메라=유라이크*=Ulike*
+@health 아큐브=ACUVUE*=Acuvue*=아큐브*
+@health 알콘=알콘*=Alcon*=데일리스*=DAILIES*
+@health 쿠퍼비전=쿠퍼비전*=CooperVision*
+@health 바슈롬=바슈롬*=Bausch*=바슈+롬*
+# 새로 받은 분야의 같은 이름 다른 표기
+@auto K Car=K Car*=케이카*
+@auto KB차차차=KB차차차*
+@auto 카스페이스=카스페이스*
+@auto 테라워시=테라워시*
+@auto 모터큐브=마포 - 모터큐브*=모터큐브*
+@auto 티스테이션=티스테이션*=T'Station*=T-Station*
+@auto 또로로로=또로로로*
+@auto 스카이휠=스카이휠*
+@auto 세덴=세덴*=쉐덴*
+@auto 미소=미소 방문*=미소*
+@auto SK 일렉링크=SK일렉링크*=SK 일렉링크*
+@health 브라운=IRT-6510*=IRT6510*=IRT6030*=IRT-6030*=IRT-6025*=IRT6025*=브라운*=Braun*
+@health 프리다=프리다*=Frida*
+@health 판피린=판피린*
+@health 판콜=판콜*
+@health 모드콜=모드콜*
+@health 탁센=탁센*
+@health 풀리오=풀리오*
+@health 휴플러스=휴플러스*
+@health 인바디=인바디*=InBody*
+@health 앳플리=앳플리*=Atflee*=ATFLEE*
+@health 후시딘=후시딘*
+@health 마데카솔=마데카솔*=복합 마데카솔*=복합마데카솔*
+@health 아큐첵=아큐첵*=Accu-Chek*=ACCU-CHEK*
+@health 케어센스=케어센스*=CareSens*
+@health 프리스타일 리브레=프리스타일 리브레*=프리스타일리브레*=애보트 리브레*=FreeStyle Libre*=Freestyle Libre*
+@health 덱스콤=Dexcom*=덱스콤*
+@health 인사돌=인사돌*
+@health 활명수=활명수*=까스활명수*=동화약품 부채표 까스활*=부채표 까스활*
+@health 베아제=베아제*=닥터베아제*
+@health 토비콤=토비콤*=Tobicom*
+@health 안국건강=안국건강*=안국 루테인*
+@health 옵티멈 뉴트리션=옵티멈*=Optimum Nutrition*=Optimum*
+@health 뉴욕웨이=뉴욕웨이*
+@health 뉴트리코스트=뉴트리코스트*=뉴트라코스트*=Nutricost*
+@health 빙그레 더단백=더단백*=더:단백*=빙그레*
+@health 일동후디스=일동후디스*=하이뮨*
+@health 오렌즈=오렌즈*
+@health 렌즈미=렌즈미*
+@health 다비치안경=다비치*
+@health 컨디션=컨디션*
+@health 상쾌환=상쾌환*=큐원 상쾌환*
+@health 히말라야 파티스마트=파티스마트*=히말라야 파티스마트*
+@health 오티콘=오티콘*=Oticon*=인텐트*
+@health 포낙=포낙*=Phonak*
+@health 스타키=스타키*=Starkey*=제네시스 AI*=제네시스AI*
+@health 신신파스=신신파스*=신신파프*
+@health 정관장=정관장*=KGC인삼공사*
+@health 센트룸=센트룸*=센트럼*=Centrum*
+@music 콜트=콜트*=Cort*=AD810*=Earth 100*=Earth100*
+@music 고퍼우드=고퍼우드*=Gopherwood*
+@music 야마하=야마하*=Yamaha*=YAMAHA*=FG800*=P-225*
+@music 롤랜드=롤랜드*=Roland*=TD-07*
+@music 삼익=삼익*=Samick*
+@music 가와이=가와이*=Kawai*
+@fitness 더클라임=더클라임*
+@fitness 서울숲 클라이밍=서울숲 클라이밍*=서울숲클라이밍*
+@fitness 클라이밍파크=클라이밍파크*
+@fitness 피커스=피커스*
+@fitness 플라잉요가인=플라잉요가인*
+@fitness 핫요가코리아=핫요가코리아*
+@fitness 스포애니=스포애니*
+@fitness 채움 피트니스=채움*
+@fitness 골프존=골프존*=골프존파크*=골프존 파크*
+@finance 홈택스=홈택스*=손택스*
+@finance 토스=토스*
+@finance SAP=SAP*=S/4HANA*
+@security NICE평가정보=NICE평가정보*=NICE아이디*=나이스아이디*=나이스평가정보*
+@security 안랩=안랩*=AhnLab*=V3*
+@security 마이크로소프트=마이크로소프트*=Microsoft*=Windows*=윈도우*=원드라이브*=OneDrive*
+@security 알약=알약*=알약M*
+@creative 클립스튜디오=클립스튜디오*=클립 스튜디오*=CLIP STUDIO*=Clip Studio*
+@creative 어도비=어도비*=Adobe*=InDesign*=포토샵*=Photoshop*=라이트룸*=Lightroom*=일러스트레이터*=Illustrator*=프리미어*=Premiere*
+@creative 캡컷=캡컷*=CapCut*
+@creative 필모라=필모라*=Filmora*
+@creative 메디방 페인트=메디방*=MediBang*
+@marketing 메타=Meta*=메타*
+@marketing 네이버=네이버*=Naver*=NAVER*
+@marketing 당근=당근*
+@baby 스펙트라=스펙트라*=Spectra*
+@baby 유팡=유팡*
+@baby 티피링크=TP-Link*=티피링크*=Tapo*
+@baby 이글루캠=이글루캠*=이글루 *
+@baby 에르고베이비=에르고베이비*=Ergobaby*=ERGObaby*
+@baby 베이비뵨=베이비뵨*=베이비비욘*=베이비볠른*=BabyBjörn*=BabyBjorn*
+@baby 코니=코니 아기띠*=코니바이에린*=Konny*=코니
+@baby 부가부=부가부*=부가구*=Bugaboo*
+@baby 줄즈=줄즈*=Joolz*
+@baby 오이스터=오이스터*=Oyster*
+@baby 매일유업=매일유업*=앱솔루트*=매일 앱솔루트*
+@baby 일동후디스=일동후디스*=후디스*
+@baby 남양유업=남양유업*=남양*=아이엠마더*=초유성분 아이엠마더*=임페리얼*
+@baby 힙=힙*=HiPP*=Hipp*
+@baby 페넬로페=페넬로페*
+@baby 젤리캣=젤리캣*=26FW 젤리캣*=Jellycat*
+@baby 봇리=봇리*=Botley*
+@baby 그림스=그림스*=Grimm*
+@baby 코리아보드게임즈=코리아보드게임즈*=Korea Boardgames*
+@baby 브라이텍스=브라이텍스*=Britax*
+@baby 다이치=다이치*=Daiichi*
+@baby 조이=조이*=Joie*
+@baby 뉴나=뉴나*=Nuna*=NUNA*
+@baby 엠봇=엠봇*=mBot*
+@baby 베이비브레짜=베이비브레짜*=Baby Brezza*
+@baby 구스켓=구스켓*
+@office 파버카스텔=파버카스텔*=Faber-Castell*
+@office 까렌다쉬=까렌다쉬*=Caran d*
+@office 코픽=코픽*=Copic*=COPIC*
+@office 오후후=오후후*=Ohuhu*
+@office 스테들러=스테들러*=Staedtler*=STAEDTLER*
+@office 제브라=제브라*=Zebra*=ZEBRA*
+@office 파이롯트=파이롯트*=파일럿*=파이로트*=Pilot*=PILOT*=카쿠노*=Kakuno*
+@office 라미=라미*=LAMY*=Lamy*
+@office 반고흐=반고흐*=반 고흐*=Van Gogh*
+@office 신한화구=신한*=Shinhan*
+@office 플래티넘=플래티넘*=Platinum*
+@entertainment SOOP=SOOP*=숲=아프리카TV*
+@entertainment 트위치=트위치*=Twitch*
+@productivity 구글=구글*=Google*=NotebookLM*=노트북LM*
+@productivity 애플=애플*=iCloud*=아이클라우드*
+@productivity 마이크로소프트=마이크로소프트*=Microsoft*=PowerPoint*=파워포인트*=Word=워드=Excel=엑셀=원드라이브*=OneDrive*=아웃룩*=Outlook*
+@productivity 노션=노션*=Notion*
+@productivity 네이버=네이버 캘린더*=네이버 마이박스*=네이버 메모*
+@social 인스타그램=인스타그램*=Instagram*
+@social X=X*=트위터*=Twitter*
+@baby 아비노=아비노*=Aveeno*
+@pets 이나바=이나바*=INABA*=Inaba*=챠오츄르*=챠오 츄르*=CIAO*
+@pets 팬시피스트=퓨리나 팬시피스트*=Purina Fancy Feast*=팬시피스트*=Fancy Feast*
+@finance 위하고=위하고*=더존 위하고*=더존위하고*=WEHAGO*
+@finance 더존비즈온=더존 iCUBE*=더존iCUBE*=더존비즈온*
+# 이름만 같은 다른 상표. 보일 이름은 붙여 쓴다(띄어 쓰면 앞 낱말로 회사 표에 다시 붙는다)
+@baby 브라운물티슈=브라운*=BROWN*
+@home 브라운물티슈=브라운 라이프*
+@baby 알집매트=알집*
+@baby 루나랜딩=루나 랜딩*
+@baby 아비노=아비노 베이비*=Aveeno Baby*
+@baby 자이언트곰인형=자이언트*
+@baby 예일패션=YALE*=예일*
+@pets 폭스바겐펫=폭스바겐*
+@pets HY602=HY-602*
+@pets HY603=HY-603*
+@pets 스텔라아쿠아=스텔라 아쿠아*
+@pets 제네시스건초=제네시스*
+@health 카스저울=카스*=CAS*
+@health 빌리프프로틴=빌리프*
+@auto 보쉬카서비스=보쉬*=Bosch*
+@fitness 디스커버리클라임스퀘어=디스커버리 클라임스퀘어*
+@fitness 사이벡스운동기구=싸이벡스*=Cybex*=사이벡스*
+@fitness 폴스타필라테스=Polestar*=폴스타*
+@events 마에스트로연회장=마에스트로*
+@sports 마에스트로축구화=마에스트로*
+@sports 클리오자전거=클리오 26*
+@logistics 삼성SDS=Samsung SDS*=삼성SDS*=삼성 SDS*
+@home 삼성도어락=삼성 스마트 도어락*=삼성 스마트도어락*=삼성 도어락*
+@financial 삼성카드=삼성 iD*=삼성 앤마일리지*
+@financial 현대카드=현대 알파벳카드*
+@home MAC주방칼=MAC*
+@home 애플57=애플 57*
+@home 피콕앨리=Peacock Alley*=피콕 앨리*
+@beauty 애플브랜디=애플 브랜디*=Apple Brandy*
+@fashion 소다슈즈=SODA*=소다*
+@electronics 애플=Mac*=맥*
+@ecommerce 미니앱=미니*
+@food 컬럼비아크레스트=Columbia Crest*=컬럼비아 크레스트*
+@productivity 메가클라우드=MEGA*
+@baby 일동후디스=트루맘*=일동후디스*=하이키*
+@baby 루미큐브=류미큐브*=루미큐브*
+@financial KB국민카드=KB국민 트래블러스*
+@financial 네이버페이=네이버 페이머니*=네이버페이 머니*
+@electronics 리코=Ricoh*=리코*
+@travel ANA항공=ANA*=전일본공수*
+@baby 네파=네파*
+@travel 아이엠=아이엠택시*=i.M*=아이엠 택시*
+@travel 디디추싱=디디추싱*=DiDi*

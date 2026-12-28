@@ -13,7 +13,7 @@ ANSWER = """숙소 예약할 때 비교할 만한 앱입니다.
 2. **부킹닷컴**: 무료 취소가 되는 방이 많습니다.
 3. **야놀자**: 국내 모텔이 많습니다.
 4. 여기어때: 후기가 많습니다."""
-PAGES = ["/", "/today/", "/walk/", "/day/", "/day/cj/", "/alleys/", "/gone/", "/gone/발란/", "/check/", "/moves/", "/about/", "/h/lvmh/", "/b/jbl/"]
+PAGES = ["/", "/today/", "/walk/", "/walk/trip/", "/walk/kid/", "/day/", "/day/cj/", "/alleys/", "/gone/", "/gone/발란/", "/check/", "/moves/", "/about/", "/h/lvmh/", "/b/jbl/"]
 PAGES += ["/c/products-beauty/", "/q/ecommerce-shopping-best-general/", "/404.html"]
 SMALL = """[...document.querySelectorAll('a.btn,button.btn,.chip,.top a,.signs li > a')]
   .filter((e) => e.offsetParent && e.getBoundingClientRect().height < 44).map((e) => e.textContent)"""
@@ -36,8 +36,8 @@ def clip(page):
 
 
 def alley(page):
-    """첫 화면: 두드리면 주인이 대답하고, 다 열면 모이고, 남길 이름을 바꿔 목록에 담는다"""
-    go(page, "/")
+    """골목: 두드리면 주인이 대답하고, 다 열면 모이고, 남길 이름을 바꿔 목록에 담는다"""
+    go(page, "/q/travel-booking-best-general/")
     assert page.evaluate("getComputedStyle(document.body).backgroundColor") == "rgb(255, 255, 255)", "흰 화면"
     told = page.locator("#told")
     doors = page.locator(".scene .unit")
@@ -167,11 +167,10 @@ def day(page):
 
 
 def walk(page):
-    """또 만나면 끝: 처음 만난 주인이면 다음 시간으로, 또 만나면 끝. 결과를 보내면 같은 길을 걷는다"""
+    """첫 화면의 놀이: 처음 만난 주인이면 다음 시간으로, 또 만나면 끝. 결과를 보내면 같은 길을 걷는다"""
     page.add_init_script("{ const real = setTimeout; window.setTimeout = (f, ms, ...a) => real(f, ms / 12, ...a); }")
     go(page, "/")
-    page.click('a[href="/walk/"].btn')
-    page.wait_for_url("**/walk/")
+    expect(page.locator(".walk .crowd i")).to_have_count(6)  # AI 여섯이 저마다 먼저 추천한 문 앞에 서 있다
     data = page.evaluate("JSON.parse(document.querySelector('#d').textContent)")
     homes, hours = data["homes"], len(data["hours"])
     nth = page.locator(".way .past")
@@ -200,9 +199,12 @@ def walk(page):
     expect(page.locator("#result .house")).to_contain_text(again)
     expect(page.locator("#met .again")).to_have_count(1)
     expect(page.locator(".walk .unit.open")).to_have_count(6)
+    expect(page.locator("#result .race li")).to_have_count(7)  # 나와 AI 여섯을 멀리 간 차례로
+    page.click("[data-take=ask]")
+    assert "것은 빼 줘" in clip(page), "다시 물을 말이 복사됐는지"
     page.click("#send")
     link = clip(page).split("\n")[-1]
-    assert "/walk/?r=" in link, link
+    assert "/?r=" in link, link
     page.click("#retry")
     expect(page.locator("#result")).to_be_hidden()
     expect(page.locator(".sky .t")).to_contain_text("오전 7시")
@@ -210,8 +212,10 @@ def walk(page):
     expect(page.locator("#result .count")).to_contain_text("밤 11시까지 왔습니다")
     page.goto(link)
     expect(page.locator("#from")).to_contain_text("친구는")
-    page.click("#follow")
-    expect(page.locator("#result .count")).to_be_visible(timeout=20000)
+    page.click("#follow")  # AI 여섯만 보낸다
+    expect(page.locator("#result .race li")).to_have_count(6, timeout=20000)
+    page.click("#result summary")
+    expect(page.locator("#result details .rows li")).to_have_count(hours)  # 같은 회사 없이 밤까지 가는 길
     page.click("#other")
     expect(page.locator(".sky .t")).to_contain_text("오전 7시")
 
@@ -296,7 +300,7 @@ def hand(page):
 def names(page):
     """말풍선: 회사 이름이 아무리 길어도 낱말 가운데서 줄이 끊기지 않는다"""
     owners = json.load(open("data/owners.json", encoding="utf-8"))
-    go(page, "/walk/")
+    go(page, "/")
     broken = page.evaluate(
         """async (names) => { const { talk } = await import('/j/porch.mjs');
         const scene = document.querySelector('.scene'), unit = scene.querySelector('.unit');

@@ -1,446 +1,209 @@
 {
- "food-snacks-best-office-snack": {
-  "label": "사무실 간식 과자"
- },
- "beauty-lip-best-general-3": {
-  "label": "각질 안 뜨는 립밤"
- },
- "fashion-watches-best-diver-watches": {
-  "label": "다이버 워치"
- },
- "fashion-luggage-best-general": {
-  "label": "여행 캐리어"
- },
- "fashion-bags-best-general": {
-  "label": "첫 명품백"
- },
- "vehicles-cars-choose-general": {
-  "label": "세단"
- },
- "beauty-suncare-best-tone-up": {
-  "label": "톤업 선크림"
- },
- "home-decor-best-lighting-candle": {
-  "label": "향 좋은 캔들"
- },
- "beauty-skincare-best-general-4": {
-  "label": "기초 화장품"
- },
- "food-spirits-best-highball": {
-  "label": "하이볼용 위스키"
- },
- "beauty-makeup-best-general": {
-  "label": "로드샵 메이크업"
- },
- "vehicles-suvs-best-general-3": {
-  "label": "하이브리드 SUV"
- },
- "travel-airlines-best-general-3": {
-  "label": "비즈니스석 좋은 항공사"
- },
- "beauty-fragrance-best-perfume-types": {
-  "label": "오래가는 향수"
- },
- "fashion-jewelry-best-couple-ring-2": {
-  "label": "웨딩 밴드"
- },
- "beauty-fragrance-best-seasonal-fragrance-2": {
-  "label": "겨울 향수"
- },
- "fashion-bags-best-card-wallets": {
-  "label": "여성 카드지갑"
- },
- "vehicles-best-general": {
-  "label": "고장 적은 자동차"
- },
- "fashion-watches-best-dress-watches": {
-  "label": "드레스 워치"
- },
- "food-spirits-best-gift": {
-  "label": "선물용 위스키"
- },
- "fashion-bags-best-backpack": {
-  "label": "대학생 백팩"
- },
- "beauty-derma-best-general-4": {
-  "label": "아토피 보습제"
- },
- "vehicles-cars-best-general-2": {
-  "label": "하이브리드 세단"
- },
- "travel-airlines-best-general-2": {
-  "label": "기내식 맛있는 항공사"
- },
- "beauty-serum-best-general": {
-  "label": "비타민C 세럼"
- },
- "vehicles-accessories-best-general-2": {
-  "label": "자동차 선팅 필름"
- },
- "fashion-luggage-best-zipper-frame": {
-  "label": "프레임형 캐리어"
- },
- "vehicles-cars-best-general-3": {
-  "label": "준대형 세단"
- },
- "food-beer-best-general": {
-  "label": "맥주"
- },
- "food-beer-best-lager": {
-  "label": "라거 맥주"
- },
- "financial-creditcards-best-general-3": {
-  "label": "마일리지 신용카드"
- },
- "beauty-best-general-4": {
-  "label": "부모님 선물 화장품"
- },
- "beauty-skincare-best-general-6": {
-  "label": "안티에이징 화장품"
- },
- "beauty-eye-makeup-best-general-3": {
-  "label": "아이브로우 펜슬"
- },
- "vehicles-cars-best-general-4": {
-  "label": "고급 세단"
- },
- "vehicles-suvs-best-general-4": {
-  "label": "7인승 SUV"
- },
- "beauty-best-general-3": {
-  "label": "화장품 브랜드"
- },
- "beauty-feminine-best-general": {
-  "label": "생리대"
- },
- "beauty-base-makeup-best-general-2": {
-  "label": "커버력 좋은 쿠션"
- },
- "beauty-moisturizer-best-general": {
-  "label": "건성 피부 수분크림"
- },
- "fashion-watches-best-luxury-watches-2": {
-  "label": "명품 시계"
- },
- "realestate-best-general-4": {
-  "label": "아파트 시세 앱"
- },
- "food-beer-best-convenience-store-beer": {
-  "label": "편의점 수입 맥주"
- },
- "beauty-haircare-best-hair-oil": {
-  "label": "헤어 오일"
- },
- "home-tools-best-cordless-drill": {
-  "label": "가정용 전동 드릴"
- },
- "food-condiments-best-jang-2": {
-  "label": "된장과 고추장"
- },
- "travel-booking-best-general": {
-  "label": "숙박 예약 앱"
- },
- "vehicles-suvs-best-general": {
-  "label": "SUV"
- },
- "beauty-fragrance-best-seasonal-fragrance": {
-  "label": "여름 향수"
- },
- "beauty-base-makeup-best-general-4": {
-  "label": "건성 피부 쿠션"
- },
- "beauty-derma-best-general-2": {
-  "label": "여드름 피부 진정 크림"
- },
- "beauty-serum-best-general-5": {
-  "label": "피부 장벽 세럼"
- },
- "ecommerce-platforms-best-general": {
-  "label": "처음 입점할 오픈마켓"
- },
- "food-dairy-best-lactose-free": {
-  "label": "락토프리 우유"
- },
- "beauty-oral-best-gum-care": {
-  "label": "잇몸 치약"
- },
- "fashion-accessories-best-belt": {
-  "label": "남성 가죽 벨트"
- },
- "fashion-luggage-best-size-capacity": {
-  "label": "28인치 캐리어"
- },
- "home-vacuums-best-robot-vacuum": {
-  "label": "올인원 로봇청소기"
- },
- "fashion-bags-best-work-bags-2": {
-  "label": "노트북 출근 가방"
- },
- "fashion-watches-best-automatic-watches": {
-  "label": "입문용 오토매틱 시계"
- },
- "beauty-derma-best-general-6": {
-  "label": "시카 화장품"
- },
- "beauty-moisturizer-best-general-4": {
-  "label": "겨울 고보습 크림"
- },
- "beauty-scalp-best-general-3": {
-  "label": "탈모 샴푸"
- },
- "beauty-grooming-best-manual-razor": {
-  "label": "날면도기"
- },
- "fashion-luggage-best-material-durability": {
-  "label": "튼튼한 하드 캐리어"
- },
- "realestate-agents-best-proptech-agent": {
-  "label": "부동산 중개 앱"
- },
- "beauty-oral-best-mouthwash": {
-  "label": "구강청결제"
- },
- "home-tableware-best-glassware-2": {
-  "label": "와인잔"
- },
- "fashion-casual-best-general-3": {
-  "label": "30대 여성 데일리룩"
- },
- "ecommerce-best-general-3": {
-  "label": "국내 쇼핑 플랫폼"
- },
- "telecom-best-general-5": {
-  "label": "부모님 알뜰폰"
- },
- "beauty-bath-best-body-lotion": {
-  "label": "여름 바디로션"
- },
- "food-chocolate-best-milk-chocolate": {
-  "label": "밀크 초콜릿"
- },
- "beauty-bath-best-body-oil": {
-  "label": "겨울 바디오일"
- },
- "beauty-serum-best-general-2": {
-  "label": "입문용 레티놀 세럼"
- },
- "beauty-suncare-best-oily-skin": {
-  "label": "지성 피부 선크림"
- },
- "home-mattresses-best-motion-bed": {
-  "label": "모션베드"
- },
- "fashion-outerwear-best-coat": {
-  "label": "출퇴근 울코트"
- },
- "fashion-casual-best-general-2": {
-  "label": "40대 남성 캐주얼"
- },
- "vehicles-suvs-best-general-2": {
-  "label": "소형 SUV"
- },
- "sports-winter-best-general-2": {
-  "label": "스키"
- },
- "vehicles-ev-best-general": {
-  "label": "전기차"
- },
- "vehicles-ev-best-general-2": {
-  "label": "전기 SUV"
- },
- "vehicles-ev-best-general-3": {
-  "label": "수입 전기차"
- },
- "home-coffee-machines-best-semi-automatic": {
-  "label": "반자동 커피머신"
- },
- "beauty-skincare-best-general-5": {
-  "label": "20대 스킨케어"
- },
- "food-spirits-best-bourbon": {
-  "label": "버번 위스키"
- },
- "food-dairy-best-cheese-butter": {
-  "label": "천연 버터"
- },
- "accommodations-best-family-resort": {
-  "label": "부모님과 가는 리조트"
- },
- "food-instant-best-instant-rice": {
-  "label": "즉석밥"
- },
- "fashion-accessories-best-scarf-2": {
-  "label": "실크 스카프"
- },
- "fashion-eyewear-best-general": {
-  "label": "선글라스"
- },
- "fashion-eyewear-best-general-2": {
-  "label": "명품 안경테"
- },
- "fashion-eyewear-best-general-3": {
-  "label": "아시안핏 선글라스"
- },
- "travel-car-rental-best-general-2": {
-  "label": "해외 렌터카"
- },
- "food-coffee-best-instant-coffee": {
-  "label": "스틱 커피"
- },
- "travel-best-general-2": {
-  "label": "만족도 높은 항공사와 여행사"
- },
- "beauty-base-makeup-best-general-6": {
-  "label": "메이크업 픽서"
- },
- "beauty-derma-best-general": {
-  "label": "더마 화장품"
- },
- "beauty-lip-best-general-2": {
-  "label": "매트 립스틱"
- },
- "beauty-moisturizer-best-general-5": {
-  "label": "탄력 크림"
- },
- "beauty-serum-best-general-4": {
-  "label": "탄력 앰플"
- },
- "beauty-mens-best-general-2": {
-  "label": "남성 올인원 화장품"
- },
- "electronics-best-general": {
-  "label": "선물용 전자기기"
- },
- "home-bath-fixtures-best-general": {
-  "label": "욕실 수전"
- },
- "fashion-suits-best-general": {
-  "label": "남성 정장"
- },
- "fashion-suits-best-general-5": {
-  "label": "면접 정장"
- },
- "sports-golf-choose-general": {
-  "label": "골프공"
- },
- "ecommerce-secondhand-best-general-2": {
-  "label": "운동화 리셀 앱"
- },
- "ecommerce-shopping-best-general": {
-  "label": "오픈마켓"
- },
- "ecommerce-shopping-best-general-2": {
-  "label": "패션 쇼핑 앱"
- },
- "ecommerce-shopping-best-general-4": {
-  "label": "명품 쇼핑 앱"
- },
- "ecommerce-shopping-best-general-5": {
-  "label": "최저가 비교 앱"
- },
- "ecommerce-shopping-best-general-6": {
-  "label": "인테리어 쇼핑 앱"
- },
- "hr-best-general": {
-  "label": "구인구직 사이트"
- },
- "hr-jobs-best-general-2": {
-  "label": "경력직 채용 플랫폼"
- },
- "hr-jobs-best-general-5": {
-  "label": "회사 리뷰와 연봉 앱"
- },
- "food-best-general-2": {
-  "label": "반찬 배달"
- },
- "travel-rideshare-best-general": {
-  "label": "택시 호출 앱"
- },
- "ecommerce-best-general-2": {
-  "label": "중고거래 앱"
- },
- "food-best-general": {
-  "label": "새벽배송 장보기"
- },
- "ecommerce-secondhand-best-general": {
-  "label": "중고 명품 앱"
- },
- "food-best-general-3": {
-  "label": "식단 도시락 배송"
- },
- "travel-booking-best-general-2": {
-  "label": "투어 예약 플랫폼"
- },
- "financial-investing-best-general-5": {
-  "label": "공모주 청약 증권사"
- },
- "travel-car-rental-best-general": {
-  "label": "카셰어링"
- },
- "hr-jobs-best-general": {
-  "label": "신입 채용 사이트"
- },
- "hr-jobs-best-general-3": {
-  "label": "알바 앱"
- },
- "financial-crypto-best-general": {
-  "label": "코인 거래소"
- },
- "financial-investing-best-general-2": {
-  "label": "초보용 증권사"
- },
- "financial-banks-best-general": {
-  "label": "주거래 은행"
- },
- "fashion-outerwear-best-padding": {
-  "label": "경량패딩"
- },
- "beauty-bath-best-general": {
-  "label": "바디케어"
- },
- "food-softdrinks-best-zero-soda": {
-  "label": "제로 음료"
- },
- "fashion-outerwear-best-fleece": {
-  "label": "플리스 재킷"
- },
- "beauty-cleansing-best-general-4": {
-  "label": "클렌징 워터"
- },
- "beauty-suncare-best-physical-chemical": {
-  "label": "무기자차 선크림"
- },
- "fashion-casual-best-general-6": {
-  "label": "린넨 셔츠"
- },
- "vehicles-suvs-best-general-5": {
-  "label": "수입 SUV"
- },
- "fashion-outerwear-best-general": {
-  "label": "등산 재킷"
- },
- "fashion-suits-best-general-4": {
-  "label": "여성 정장 세트"
- },
- "financial-insurance-best-general-4": {
-  "label": "종신보험"
- },
- "electronics-audio-best-general": {
-  "label": "무선 이어폰"
- },
- "electronics-computers-best-general": {
-  "label": "대학생 노트북"
- },
- "sports-camping-best-general-4": {
-  "label": "등산화"
- },
- "home-coffee-machines-best-fully-automatic": {
-  "label": "전자동 커피머신"
- },
- "beauty-lip-best-general": {
-  "label": "립틴트"
- },
- "beauty-base-makeup-best-general": {
-  "label": "지성 피부 파운데이션"
- }
+ "food-snacks-best-office-snack": {"label": "사무실 간식 과자"},
+ "beauty-lip-best-general-3": {"label": "각질 안 뜨는 립밤"},
+ "fashion-watches-best-diver-watches": {"label": "다이버 워치"},
+ "fashion-luggage-best-general": {"label": "여행 캐리어"},
+ "fashion-bags-best-general": {"label": "첫 명품백"},
+ "vehicles-cars-choose-general": {"label": "세단"},
+ "beauty-suncare-best-tone-up": {"label": "톤업 선크림"},
+ "home-decor-best-lighting-candle": {"label": "향 좋은 캔들"},
+ "beauty-skincare-best-general-4": {"label": "기초 화장품"},
+ "food-spirits-best-highball": {"label": "하이볼용 위스키"},
+ "beauty-makeup-best-general": {"label": "로드샵 메이크업"},
+ "vehicles-suvs-best-general-3": {"label": "하이브리드 SUV"},
+ "travel-airlines-best-general-3": {"label": "비즈니스석 좋은 항공사"},
+ "beauty-fragrance-best-perfume-types": {"label": "오래가는 향수"},
+ "fashion-jewelry-best-couple-ring-2": {"label": "웨딩 밴드"},
+ "beauty-fragrance-best-seasonal-fragrance-2": {"label": "겨울 향수"},
+ "fashion-bags-best-card-wallets": {"label": "여성 카드지갑"},
+ "vehicles-best-general": {"label": "고장 적은 자동차"},
+ "fashion-watches-best-dress-watches": {"label": "드레스 워치"},
+ "food-spirits-best-gift": {"label": "선물용 위스키"},
+ "fashion-bags-best-backpack": {"label": "대학생 백팩"},
+ "beauty-derma-best-general-4": {"label": "아토피 보습제"},
+ "vehicles-cars-best-general-2": {"label": "하이브리드 세단"},
+ "travel-airlines-best-general-2": {"label": "기내식 맛있는 항공사"},
+ "beauty-serum-best-general": {"label": "비타민C 세럼"},
+ "vehicles-accessories-best-general-2": {"label": "자동차 선팅 필름"},
+ "fashion-luggage-best-zipper-frame": {"label": "프레임형 캐리어"},
+ "vehicles-cars-best-general-3": {"label": "준대형 세단"},
+ "food-beer-best-general": {"label": "맥주"},
+ "food-beer-best-lager": {"label": "라거 맥주"},
+ "financial-creditcards-best-general-3": {"label": "마일리지 신용카드"},
+ "beauty-best-general-4": {"label": "부모님 선물 화장품"},
+ "beauty-skincare-best-general-6": {"label": "안티에이징 화장품"},
+ "beauty-eye-makeup-best-general-3": {"label": "아이브로우 펜슬"},
+ "vehicles-cars-best-general-4": {"label": "고급 세단"},
+ "vehicles-suvs-best-general-4": {"label": "7인승 SUV"},
+ "beauty-best-general-3": {"label": "화장품 브랜드"},
+ "beauty-feminine-best-general": {"label": "생리대"},
+ "beauty-base-makeup-best-general-2": {"label": "커버력 좋은 쿠션"},
+ "beauty-moisturizer-best-general": {"label": "건성 피부 수분크림"},
+ "fashion-watches-best-luxury-watches-2": {"label": "명품 시계"},
+ "realestate-best-general-4": {"label": "아파트 시세 앱"},
+ "food-beer-best-convenience-store-beer": {"label": "편의점 수입 맥주"},
+ "beauty-haircare-best-hair-oil": {"label": "헤어 오일"},
+ "home-tools-best-cordless-drill": {"label": "가정용 전동 드릴"},
+ "food-condiments-best-jang-2": {"label": "된장과 고추장"},
+ "travel-booking-best-general": {"label": "숙박 예약 앱"},
+ "vehicles-suvs-best-general": {"label": "SUV"},
+ "beauty-fragrance-best-seasonal-fragrance": {"label": "여름 향수"},
+ "beauty-base-makeup-best-general-4": {"label": "건성 피부 쿠션"},
+ "beauty-derma-best-general-2": {"label": "여드름 피부 진정 크림"},
+ "beauty-serum-best-general-5": {"label": "피부 장벽 세럼"},
+ "ecommerce-platforms-best-general": {"label": "처음 입점할 오픈마켓"},
+ "food-dairy-best-lactose-free": {"label": "락토프리 우유"},
+ "beauty-oral-best-gum-care": {"label": "잇몸 치약"},
+ "fashion-accessories-best-belt": {"label": "남성 가죽 벨트"},
+ "fashion-luggage-best-size-capacity": {"label": "28인치 캐리어"},
+ "home-vacuums-best-robot-vacuum": {"label": "올인원 로봇청소기"},
+ "fashion-bags-best-work-bags-2": {"label": "노트북 출근 가방"},
+ "fashion-watches-best-automatic-watches": {"label": "입문용 오토매틱 시계"},
+ "beauty-derma-best-general-6": {"label": "시카 화장품"},
+ "beauty-moisturizer-best-general-4": {"label": "겨울 고보습 크림"},
+ "beauty-scalp-best-general-3": {"label": "탈모 샴푸"},
+ "beauty-grooming-best-manual-razor": {"label": "날면도기"},
+ "fashion-luggage-best-material-durability": {"label": "튼튼한 하드 캐리어"},
+ "realestate-agents-best-proptech-agent": {"label": "부동산 중개 앱"},
+ "beauty-oral-best-mouthwash": {"label": "구강청결제"},
+ "home-tableware-best-glassware-2": {"label": "와인잔"},
+ "fashion-casual-best-general-3": {"label": "30대 여성 데일리룩"},
+ "ecommerce-best-general-3": {"label": "국내 쇼핑 플랫폼"},
+ "telecom-best-general-5": {"label": "부모님 알뜰폰"},
+ "beauty-bath-best-body-lotion": {"label": "여름 바디로션"},
+ "food-chocolate-best-milk-chocolate": {"label": "밀크 초콜릿"},
+ "beauty-bath-best-body-oil": {"label": "겨울 바디오일"},
+ "beauty-serum-best-general-2": {"label": "입문용 레티놀 세럼"},
+ "beauty-suncare-best-oily-skin": {"label": "지성 피부 선크림"},
+ "home-mattresses-best-motion-bed": {"label": "모션베드"},
+ "fashion-outerwear-best-coat": {"label": "출퇴근 울코트"},
+ "fashion-casual-best-general-2": {"label": "40대 남성 캐주얼"},
+ "vehicles-suvs-best-general-2": {"label": "소형 SUV"},
+ "sports-winter-best-general-2": {"label": "스키"},
+ "vehicles-ev-best-general": {"label": "전기차"},
+ "vehicles-ev-best-general-2": {"label": "전기 SUV"},
+ "vehicles-ev-best-general-3": {"label": "수입 전기차"},
+ "home-coffee-machines-best-semi-automatic": {"label": "반자동 커피머신"},
+ "beauty-skincare-best-general-5": {"label": "20대 스킨케어"},
+ "food-spirits-best-bourbon": {"label": "버번 위스키"},
+ "food-dairy-best-cheese-butter": {"label": "천연 버터"},
+ "accommodations-best-family-resort": {"label": "부모님과 가는 리조트"},
+ "food-instant-best-instant-rice": {"label": "즉석밥"},
+ "fashion-accessories-best-scarf-2": {"label": "실크 스카프"},
+ "fashion-eyewear-best-general": {"label": "선글라스"},
+ "fashion-eyewear-best-general-2": {"label": "명품 안경테"},
+ "fashion-eyewear-best-general-3": {"label": "아시안핏 선글라스"},
+ "travel-car-rental-best-general-2": {"label": "해외 렌터카"},
+ "food-coffee-best-instant-coffee": {"label": "스틱 커피"},
+ "travel-best-general-2": {"label": "만족도 높은 항공사와 여행사"},
+ "beauty-base-makeup-best-general-6": {"label": "메이크업 픽서"},
+ "beauty-derma-best-general": {"label": "더마 화장품"},
+ "beauty-lip-best-general-2": {"label": "매트 립스틱"},
+ "beauty-moisturizer-best-general-5": {"label": "탄력 크림"},
+ "beauty-serum-best-general-4": {"label": "탄력 앰플"},
+ "beauty-mens-best-general-2": {"label": "남성 올인원 화장품"},
+ "electronics-best-general": {"label": "선물용 전자기기"},
+ "home-bath-fixtures-best-general": {"label": "욕실 수전"},
+ "fashion-suits-best-general": {"label": "남성 정장"},
+ "fashion-suits-best-general-5": {"label": "면접 정장"},
+ "sports-golf-choose-general": {"label": "골프공"},
+ "ecommerce-secondhand-best-general-2": {"label": "운동화 리셀 앱"},
+ "ecommerce-shopping-best-general": {"label": "오픈마켓"},
+ "ecommerce-shopping-best-general-2": {"label": "패션 쇼핑 앱"},
+ "ecommerce-shopping-best-general-4": {"label": "명품 쇼핑 앱"},
+ "ecommerce-shopping-best-general-5": {"label": "최저가 비교 앱"},
+ "ecommerce-shopping-best-general-6": {"label": "인테리어 쇼핑 앱"},
+ "hr-best-general": {"label": "구인구직 사이트"},
+ "hr-jobs-best-general-2": {"label": "경력직 채용 플랫폼"},
+ "hr-jobs-best-general-5": {"label": "회사 리뷰와 연봉 앱"},
+ "food-best-general-2": {"label": "반찬 배달"},
+ "travel-rideshare-best-general": {"label": "택시 호출 앱"},
+ "ecommerce-best-general-2": {"label": "중고거래 앱"},
+ "food-best-general": {"label": "새벽배송 장보기"},
+ "ecommerce-secondhand-best-general": {"label": "중고 명품 앱"},
+ "food-best-general-3": {"label": "식단 도시락 배송"},
+ "travel-booking-best-general-2": {"label": "투어 예약 플랫폼"},
+ "financial-investing-best-general-5": {"label": "공모주 청약 증권사"},
+ "travel-car-rental-best-general": {"label": "카셰어링"},
+ "hr-jobs-best-general": {"label": "신입 채용 사이트"},
+ "hr-jobs-best-general-3": {"label": "알바 앱"},
+ "financial-crypto-best-general": {"label": "코인 거래소"},
+ "financial-investing-best-general-2": {"label": "초보용 증권사"},
+ "financial-banks-best-general": {"label": "주거래 은행"},
+ "fashion-outerwear-best-padding": {"label": "경량패딩"},
+ "beauty-bath-best-general": {"label": "바디케어"},
+ "food-softdrinks-best-zero-soda": {"label": "제로 음료"},
+ "fashion-outerwear-best-fleece": {"label": "플리스 재킷"},
+ "beauty-cleansing-best-general-4": {"label": "클렌징 워터"},
+ "beauty-suncare-best-physical-chemical": {"label": "무기자차 선크림"},
+ "fashion-casual-best-general-6": {"label": "린넨 셔츠"},
+ "vehicles-suvs-best-general-5": {"label": "수입 SUV"},
+ "fashion-outerwear-best-general": {"label": "등산 재킷"},
+ "fashion-suits-best-general-4": {"label": "여성 정장 세트"},
+ "financial-insurance-best-general-4": {"label": "종신보험"},
+ "electronics-audio-best-general": {"label": "무선 이어폰"},
+ "electronics-computers-best-general": {"label": "대학생 노트북"},
+ "sports-camping-best-general-4": {"label": "등산화"},
+ "home-coffee-machines-best-fully-automatic": {"label": "전자동 커피머신"},
+ "beauty-lip-best-general": {"label": "립틴트"},
+ "beauty-base-makeup-best-general": {"label": "지성 피부 파운데이션"},
+ "creative-photo-best-general": {"label": "셀카 보정 앱"},
+ "creative-photo-best-general-2": {"label": "필터 카메라 앱"},
+ "home-security-best-smart-home-security": {"label": "스마트 홈 보안"},
+ "social-messaging-best-general": {"label": "외국 친구와 쓰는 메신저"},
+ "auto-dealers-best-certified-pre-owned-2": {"label": "직영 중고차 매장"},
+ "auto-repair-best-general-inspection": {"label": "점검 꼼꼼한 정비소"},
+ "auto-repair-best-ev-repair-2": {"label": "전기차 정비소"},
+ "security-spam-best-general": {"label": "스팸 전화 차단 앱"},
+ "security-spam-best-general-3": {"label": "스팸 문자 차단 앱"},
+ "baby-formula-best-general-2": {"label": "신생아 분유"},
+ "pets-best-general-5": {"label": "강아지 용품"},
+ "social-networks-best-general": {"label": "20대가 쓰는 SNS"},
+ "baby-boardgames-best-general": {"label": "초등학생 보드게임"},
+ "entertainment-videostreaming-best-general-3": {"label": "드라마와 예능 OTT"},
+ "auto-dealers-best-used-car-platform": {"label": "중고차 플랫폼"},
+ "music-best-general-3": {"label": "디지털 피아노"},
+ "baby-care-best-baby-lotion": {"label": "아기 보습 크림"},
+ "baby-nursery-best-kids-desk-chair": {"label": "유아 책상 의자"},
+ "pets-cat-food-best-kitten-food": {"label": "새끼 고양이 사료"},
+ "pets-dog-food-best-puppy-food": {"label": "새끼 강아지 사료"},
+ "pets-cat-food-best-wet-food": {"label": "고양이 습식 사료"},
+ "baby-strollers-best-car-seats": {"label": "회전형 카시트"},
+ "education-best-general-8": {"label": "직장인 교육 서비스"},
+ "entertainment-videostreaming-best-general": {"label": "애니 보는 OTT"},
+ "productivity-best-general-5": {"label": "스타트업 업무 툴"},
+ "pets-cat-food-best-cat-treats": {"label": "고양이 간식"},
+ "food-beer-best-non-alcoholic-beer": {"label": "무알콜 맥주"},
+ "education-coding-best-employment-support": {"label": "코딩 부트캠프"},
+ "fitness-golf-best-screen-golf": {"label": "스크린골프"},
+ "auto-repair-best-engine-oil": {"label": "엔진오일 교환"},
+ "baby-clothing-best-baby-gift": {"label": "선물할 아기 옷"},
+ "events-wedding-best-hotel-wedding": {"label": "호텔 웨딩홀"},
+ "entertainment-videostreaming-best-general-4": {"label": "영화 많은 OTT"},
+ "auto-body-best-insurance-repair": {"label": "판금도색 업체"},
+ "security-antivirus-best-general-2": {"label": "스마트폰 백신 앱"},
+ "auto-repair-best-brake-service": {"label": "브레이크 패드 교체"},
+ "creative-graphics-best-general-2": {"label": "로고 만드는 프로그램"},
+ "entertainment-videostreaming-best-general-2": {"label": "스포츠 중계 OTT"},
+ "finance-accounting-best-general": {"label": "세무사용 회계 프로그램"},
+ "baby-boardgames-best-educational-games": {"label": "두뇌 발달 보드게임"},
+ "health-hearing-best-general": {"label": "보청기"},
+ "office-notebooks-best-general-2": {"label": "만년필용 노트"},
+ "music-best-general-6": {"label": "업라이트 피아노"},
+ "lifestyle-pc-utilities-best-general-4": {"label": "이미지 뷰어"},
+ "industry-realestate-best-general-2": {"label": "실거래가 보는 앱"},
+ "lifestyle-realestate-best-general": {"label": "부동산 앱"},
+ "lifestyle-realestate-best-general-2": {"label": "전월세 앱"},
+ "lifestyle-realestate-best-general-3": {"label": "청약과 분양 앱"},
+ "online-best-general-2": {"label": "웹소설 플랫폼"},
+ "entertainment-webtoon-best-general-3": {"label": "웹툰 작가 데뷔 플랫폼"},
+ "entertainment-webtoon-best-general-5": {"label": "무협 웹소설 플랫폼"},
+ "social-dating-best-general": {"label": "직장 인증 소개팅 앱"},
+ "finance-accounting-best-general-2": {"label": "중소기업 ERP"},
+ "finance-erp-best-general": {"label": "제조업 ERP"},
+ "finance-erp-best-general-4": {"label": "도소매업 ERP"},
+ "creative-graphics-best-general-3": {"label": "편집 디자인 프로그램"},
+ "security-best-general": {"label": "보이스피싱 막는 앱"},
+ "subscription-best-general-4": {"label": "반찬 정기배송"},
+ "social-networks-best-general-3": {"label": "직장인 커뮤니티 앱"}
 }

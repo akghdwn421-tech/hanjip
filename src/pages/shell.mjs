@@ -4,8 +4,9 @@ import { escape as esc } from '../core.mjs';
 import { BASE, GENRANK, NAME, REPO, WEEK } from './context.mjs';
 
 const MENU = [
+  ['/walk/', '놀이'],
   ['/alleys/', '골목'],
-  ['/gone/', '옛 이름'],
+  ['/gone/', '옛 이름', 'more'], // 좁은 화면에서는 아래쪽 줄에만 둔다
   ['/check/', '세어 보기'],
 ];
 const FONT =
@@ -45,7 +46,8 @@ export function shell(page, version) {
   const ld = page.ld || (trail && crumbs([[NAME, '/'], ...trail, [page.title, url]]));
   const icon = (n) => `<link rel="icon" type="image/png" sizes="${n}x${n}" href="/i/icon-${n}.png">`;
   const menu = MENU.map(
-    ([to, name]) => `<a href="${to}"${url.startsWith(to) ? ' aria-current="page"' : ''}>${name}</a>`,
+    ([to, name, more]) =>
+      `<a href="${to}"${more ? ` class="${more}"` : ''}${url.startsWith(to) ? ' aria-current="page"' : ''}>${name}</a>`,
   );
   return `<!doctype html>
 <html lang="ko">
@@ -88,7 +90,7 @@ ${body}
 <footer><div class="w">
 <p>출처: <a href="${GENRANK}">GenRank.com</a>, ${WEEK} 측정. 순위는 AI가 답에서 이름을 적은 결과이며 품질이나 판매 순위가 아닙니다.</p>
 <p>회사 정보는 각 회사 공식 자료와 보도로 확인했고, 이름마다 근거와 확인 날짜를 적었습니다.</p>
-<p><a href="/today/">오늘의 골목</a> / <a href="/day/">AI 말대로 보낸 하루</a> / <a href="/moves/">이사 소식</a> / <a href="/about/">자료와 기준</a> / <a href="${REPO}/issues">틀린 곳 알리기</a> / <button class="link" data-sound>소리 끄기</button></p>
+<p><a href="/walk/">또 만나면 끝</a> / <a href="/today/">오늘의 골목</a> / <a href="/day/">AI 말대로 보낸 하루</a> / <a href="/gone/">옛 이름</a> / <a href="/moves/">이사 소식</a> / <a href="/about/">자료와 기준</a> / <a href="${REPO}/issues">틀린 곳 알리기</a> / <button class="link" data-sound>소리 끄기</button></p>
 </div></footer>
 ${data ? `<script type="application/json" id="d">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>` : ''}
 <script type="module" src="/j/app.mjs?${version}"></script>

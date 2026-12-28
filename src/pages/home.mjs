@@ -4,6 +4,7 @@ import { cast } from '../doors.mjs';
 import { alleyOf, alleys, BASE, linkOf, moves, NAME, old, ordered, ownerOf, owners, site, WEEK } from './context.mjs';
 import { glimpse } from './day.mjs';
 import { legend, moveList, next, openUnit, play, recorded, sceneData, signs, windows } from './parts.mjs';
+import { invite } from './walk.mjs';
 
 const FIRST = 'travel-booking-best-general'; // 숙박 예약 앱: 문 여섯, 집 다섯
 // 첫 화면에서 바로 골라 갈 골목. 이번 주 측정에서 빠졌거나 한집이 없으면 빼고 낸다
@@ -74,6 +75,7 @@ export function home() {
 ${topics()}`,
   )}
 <div id="after" hidden><section><h2>다음 문</h2>${signs(next(first))}</section></div>
+${invite()}
 ${glimpse()}
 ${moments()}
 <section id="memory" hidden><h2>지난번에 보던 것</h2>

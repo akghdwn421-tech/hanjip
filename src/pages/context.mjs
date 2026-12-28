@@ -2,6 +2,7 @@
 import fs from 'node:fs';
 import { vacant } from '../bits.mjs';
 import { day, find, group, index, key, twins } from '../core.mjs';
+import { genrank } from '../genrank.mjs';
 import { notice } from '../gone.mjs';
 
 const read = (file) => JSON.parse(fs.readFileSync('data/' + file, 'utf8'));
@@ -9,7 +10,7 @@ const read = (file) => JSON.parse(fs.readFileSync('data/' + file, 'utf8'));
 export const NAME = '알고 보니 한집';
 export const BASE = process.env.BASE_URL || 'https://algoboni-hanjip.vercel.app';
 export const REPO = process.env.REPO_URL || 'https://github.com/akghdwn421-tech/hanjip';
-export const GENRANK = 'https://www.genrank.com/ko-kr';
+export { GENRANK, genrank } from '../genrank.mjs';
 export const TODAY = process.env.TODAY || new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
 
 export const site = read('site.json');
@@ -17,20 +18,6 @@ export const owners = read('owners.json');
 export const moves = read('moves.json').sort((a, b) => b.d.localeCompare(a.d));
 export const idx = index(owners);
 export const WEEK = `${day(site.week)} 주`;
-
-// ── GenRank.com 주소 ──
-const plain = (slug) => {
-  try {
-    return decodeURIComponent(slug);
-  } catch {
-    return String(slug);
-  }
-};
-export const genrank = {
-  question: (slug) => `${GENRANK}/q/${slug}`,
-  category: (key_) => `${GENRANK}/c/${key_}`,
-  brand: (slug) => `${GENRANK}/e/${encodeURIComponent(plain(slug))}`,
-};
 
 // ── 이름마다 우리 쪽 주소 ──
 const used = new Map(); // 이름 -> 주소 조각

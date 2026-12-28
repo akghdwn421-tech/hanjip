@@ -12,7 +12,7 @@ ANSWER = """숙소 예약할 때 비교할 만한 앱입니다.
 2. **부킹닷컴**: 무료 취소가 되는 방이 많습니다.
 3. **야놀자**: 국내 모텔이 많습니다.
 4. 여기어때: 후기가 많습니다."""
-PAGES = ["/", "/today/", "/day/", "/day/cj/", "/alleys/", "/gone/", "/gone/발란/", "/check/", "/moves/", "/about/", "/h/lvmh/", "/b/jbl/"]
+PAGES = ["/", "/today/", "/walk/", "/day/", "/day/cj/", "/alleys/", "/gone/", "/gone/발란/", "/check/", "/moves/", "/about/", "/h/lvmh/", "/b/jbl/"]
 PAGES += ["/c/products-beauty/", "/q/ecommerce-shopping-best-general/", "/404.html"]
 SMALL = """[...document.querySelectorAll('a.btn,button.btn,.chip,.top a,.signs li > a')]
   .filter((e) => e.offsetParent && e.getBoundingClientRect().height < 44).map((e) => e.textContent)"""
@@ -165,6 +165,56 @@ def day(page):
     assert len(owners) == 1, f"전부 한집인지 {owners}"
 
 
+def walk(page):
+    """또 만나면 끝: 처음 만난 주인이면 다음 시간으로, 또 만나면 끝. 결과를 보내면 같은 길을 걷는다"""
+    page.add_init_script("{ const real = setTimeout; window.setTimeout = (f, ms, ...a) => real(f, ms / 12, ...a); }")
+    go(page, "/")
+    page.click('a[href="/walk/"].btn')
+    page.wait_for_url("**/walk/")
+    data = page.evaluate("JSON.parse(document.querySelector('#d').textContent)")
+    homes, hours = data["homes"], len(data["hours"])
+    nth = page.locator(".way .past")
+    names = page.locator(".walk .unit .plate")
+
+    def play(lose):
+        """만난 적 없는 주인만 골라 걷는다. lose 가 참이면 이름이 다른 한집이 나오는 대로 두드린다"""
+        met = {}
+        for step in range(hours):
+            expect(nth).to_have_count(step)
+            here = names.all_inner_texts()
+            assert len(set(here)) == 6, f"문 여섯 {here}"
+            old = [n for n in here if homes[n] in met and met[homes[n]] != n]
+            n = old[0] if lose and old else next(n for n in here if homes[n] not in met)
+            page.locator(f'.walk .unit[data-name="{n}"]').click()
+            expect(page.locator(".walk .unit.open .mat").first).not_to_be_empty()
+            if homes[n] in met:
+                return met[homes[n]], n
+            met[homes[n]] = n
+        return None
+
+    first, again = play(True)
+    expect(page.locator("#result .count")).to_contain_text("에 끝났습니다")
+    expect(page.locator("#result .say")).to_contain_text(first)
+    expect(page.locator("#result .house .unit")).to_have_count(2)
+    expect(page.locator("#result .house")).to_contain_text(again)
+    expect(page.locator("#met .again")).to_have_count(1)
+    expect(page.locator(".walk .unit.open")).to_have_count(6)
+    page.click("#send")
+    link = clip(page).split("\n")[-1]
+    assert "/walk/?r=" in link, link
+    page.click("#retry")
+    expect(page.locator("#result")).to_be_hidden()
+    expect(page.locator(".sky .t")).to_contain_text("오전 7시")
+    assert play(False) is None
+    expect(page.locator("#result .count")).to_contain_text("밤 11시까지 왔습니다")
+    page.goto(link)
+    expect(page.locator("#from")).to_contain_text("친구는")
+    page.click("#follow")
+    expect(page.locator("#result .count")).to_be_visible(timeout=20000)
+    page.click("#other")
+    expect(page.locator(".sky .t")).to_contain_text("오전 7시")
+
+
 def watch(page):
     """골목 지켜보기: 눌러 두면 첫 화면에 나온다"""
     go(page, "/q/ecommerce-shopping-best-general/")
@@ -288,7 +338,7 @@ def run(job):
 
 
 SCREENS = [(360, "light"), (360, "dark"), (1280, "light"), (1280, "dark")]
-JOBS = [(*s, step) for s in SCREENS for step in (alley, knock, today, day, watch, paste, hand, around)]
+JOBS = [(*s, step) for s in SCREENS for step in (alley, knock, today, day, walk, watch, paste, hand, around)]
 with ThreadPoolExecutor(5) as pool:
     results = list(pool.map(run, JOBS))
 for r in results:

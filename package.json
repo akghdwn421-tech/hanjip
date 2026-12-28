@@ -10,7 +10,7 @@
     "build": "node scripts/build.mjs",
     "font": "python -X utf8 scripts/font.py",
     "og": "python -X utf8 scripts/og.py",
-    "test": "node --test tests/core.test.mjs tests/play.test.mjs tests/data.test.mjs tests/read.test.mjs tests/site.test.mjs",
+    "test": "node --test tests/core.test.mjs tests/play.test.mjs tests/walk.test.mjs tests/data.test.mjs tests/read.test.mjs tests/site.test.mjs",
     "click": "python -X utf8 scripts/flow.py"
   }
 }

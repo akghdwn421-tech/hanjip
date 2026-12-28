@@ -8,7 +8,7 @@ from playwright.sync_api import sync_playwright
 from serve import BASE
 
 WIDTHS = [320, 360, 390, 412, 768, 1280]
-PAGES = ["/", "/today/", "/day/", "/check/", "/alleys/", "/gone/발란/", "/h/lvmh/", "/b/jbl/", "/about/"]
+PAGES = ["/", "/walk/", "/today/", "/day/", "/check/", "/alleys/", "/gone/발란/", "/h/lvmh/", "/b/jbl/", "/about/"]
 PAGES += ["/q/ecommerce-shopping-best-general/", "/c/products-beauty/"]
 MEASURE = """() => {
   const seen = (e) => e.offsetParent && getComputedStyle(e).visibility !== 'hidden';

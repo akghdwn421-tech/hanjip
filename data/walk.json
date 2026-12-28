@@ -1,0 +1,28 @@
+{
+  "leave": ["G마켓", "옥션", "알리익스프레스"],
+  "alone": [
+    "오뚜기", "풀무원", "농심", "오리온", "서울우유", "남양유업", "건국유업", "CU", "컬리", "제주삼다수", "잇치", "세타필", "에스네이처", "토리든", "달바", "정샘물", "브이티", "맘스터치", "맥도날드", "파이브가이즈",
+    "셰이크쉑", "모모스커피", "일리", "빅토리아", "초정탄산수", "싱하", "몬스터에너지", "로이스", "사세", "예소담", "테무", "디어커스", "팜파스", "잘풀리는집", "프로쉬", "생활공작소", "기린이치방", "라라스윗", "닥터포헤어",
+    "TS샴푸", "앙방", "여기어때", "에어비앤비", "퀸잇"
+  ],
+  "hours": [
+    { "t": "07:00", "do": "이를 닦습니다", "q": ["beauty-oral-best-gum-care", "beauty-oral-best-mouthwash"] },
+    { "t": "07:20", "do": "얼굴에 바릅니다", "q": ["beauty-moisturizer-best-general", "beauty-moisturizer-best-general-4", "beauty-moisturizer-best-general-5", "beauty-suncare-best-tone-up", "beauty-skincare-best-general-4"] },
+    { "t": "07:40", "do": "화장을 합니다", "q": ["beauty-makeup-best-general", "beauty-lip-best-general-2", "beauty-eye-makeup-best-general-3", "beauty-base-makeup-best-general-2"] },
+    { "t": "08:00", "do": "아침을 먹습니다", "q": ["food-instant-best-instant-rice", "food-dairy-best-lactose-free"] },
+    { "t": "10:00", "do": "커피를 마십니다", "q": ["food-coffee-best-instant-coffee", "food-coffee-best-rtd-coffee"] },
+    { "t": "11:00", "do": "장바구니에 옷을 담습니다", "q": ["ecommerce-shopping-best-general-2"] },
+    { "t": "12:00", "do": "점심을 먹습니다", "q": ["restaurant-brands-best-general-3", "food-best-general-5"] },
+    { "t": "13:00", "do": "음료를 하나 땁니다", "q": ["food-softdrinks-best-zero-soda", "food-softdrinks-best-sparkling-water", "food-best-general-6"] },
+    { "t": "15:00", "do": "과자를 나눠 먹습니다", "q": ["food-snacks-best-office-snack", "food-snacks-best-general-3"] },
+    { "t": "17:00", "do": "초콜릿을 꺼냅니다", "q": ["food-chocolate-best-milk-chocolate"] },
+    { "t": "18:00", "do": "퇴근길에 주문합니다", "q": ["food-best-general", "ecommerce-best-general", "ecommerce-shopping-best-general", "ecommerce-best-general-3"] },
+    { "t": "19:00", "do": "저녁을 차립니다", "q": ["food-kimchi-best-general-3", "food-instant-best-frozen-meal-3"] },
+    { "t": "20:00", "do": "집안일을 합니다", "q": ["home-paper-best-general", "home-cleaning-best-dishwashing-detergent"] },
+    { "t": "21:00", "do": "맥주에 안주를 곁들입니다", "q": ["food-beer-best-general", "food-beer-best-lager", "food-snacks-best-beer-snack"] },
+    { "t": "21:30", "do": "아이스크림을 꺼냅니다", "q": ["food-frozen-best-premium-2"] },
+    { "t": "22:00", "do": "씻습니다", "q": ["beauty-scalp-best-general-3", "beauty-bath-best-general", "beauty-bath-best-body-lotion"] },
+    { "t": "22:30", "do": "자기 전에 바릅니다", "q": ["beauty-lip-best-general-3", "beauty-masks-best-general-3"] },
+    { "t": "23:00", "do": "누워서 여행 계획을 세웁니다", "q": ["travel-booking-best-general", "accommodations-best-family-resort-2"] }
+  ]
+}

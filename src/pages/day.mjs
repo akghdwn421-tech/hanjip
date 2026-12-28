@@ -1,11 +1,12 @@
 // 하루(/day/): 아침부터 밤까지, AI 가 많이 적은 여섯 이름에서 시간마다 하나씩 골라 이은 하루
 import { cnt, escape as esc, josa, num } from '../core.mjs';
-import { clockText, course, sky } from '../day.mjs';
+import { clockText, course, dial, sky } from '../day.mjs';
 import { cast, knob } from '../doors.mjs';
 import { wallOf } from '../houses.mjs';
 import { genrank, idx, linkOf, owners, recordOf, site, WEEK } from './context.mjs';
 import { building } from './homes.mjs';
 import { openUnit } from './parts.mjs';
+import { invite } from './walk.mjs';
 
 const LEAST = 6; // 이만큼 채우는 회사만 싣는다
 const found = owners
@@ -20,15 +21,6 @@ const six = (d) => {
   return Array.from({ length: 6 }, (_, i) => all[Math.round((i * (all.length - 1)) / 5)]);
 };
 const share = (d, title) => ({ title, names: six(d), houses: [{ id: d.owner.id, names: names(d) }], open: true });
-
-/** 그 시각을 가리키는 시계 */
-function dial(t) {
-  const [h, m] = t.split(':').map(Number);
-  if (Number.isNaN(h)) return '';
-  const hand = (turn, long) =>
-    `M12 12L${(12 + long * Math.sin(turn * 2 * Math.PI)).toFixed(1)} ${(12 - long * Math.cos(turn * 2 * Math.PI)).toFixed(1)}`;
-  return `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.4"/><path d="${hand(((h % 12) + m / 60) / 12, 4.6)}${hand(m / 60, 7.4)}"/></svg>`;
-}
 
 function hour({ t, act, ask, name, who }, i, look) {
   const light = sky(t);
@@ -80,7 +72,8 @@ function page(d) {
 ${building(owner, names(d), `/h/${owner.id}/`)}
 <div class="bs"><button class="btn" data-share="${first ? 'AI 말대로 보낸 하루' : esc(owner.name) + ' 이름으로 보낸 하루'}: 문 ${n}개가 한집">이 하루 보내 주기</button><a class="btn line" href="/h/${owner.id}/">${esc(owner.name)} 집 보기</a></div></div>
 <noscript><p class="lead">문 ${n}개가 모두 ${esc(owner.name)} 집입니다. <a href="/h/${owner.id}/">${esc(owner.name)} 이름 전부 보기</a></p></noscript>
-<section><h2>다른 집 하루</h2><ul class="chips">${others.map((x) => `<li><a class="chip" href="${urlOf(x)}">${esc(x === found[0] ? 'AI 말대로 보낸 하루' : x.owner.name)}<small>문 ${x.list.length}</small></a></li>`).join('')}</ul></section>`,
+<section><h2>다른 집 하루</h2><ul class="chips">${others.map((x) => `<li><a class="chip" href="${urlOf(x)}">${esc(x === found[0] ? 'AI 말대로 보낸 하루' : x.owner.name)}<small>문 ${x.list.length}</small></a></li>`).join('')}</ul></section>
+${invite()}`,
   };
 }
 

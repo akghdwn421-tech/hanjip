@@ -44,6 +44,12 @@ export const runs = {
   },
 };
 
+/** 또 만나면 끝: 가장 멀리 간 날 무사히 지난 문의 수 */
+export const far = {
+  get: () => read('far')[0] || 0,
+  add: (doors) => write('far', [Math.max(doors, far.get())]),
+};
+
 /** 지난번에 본 이름과 지금 이름의 차이 */
 export const change = (before, now) => ({
   come: now.filter((n) => !before.includes(n)),

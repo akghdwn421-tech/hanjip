@@ -695,3 +695,288 @@ a.dot:hover {
     transition: none;
   }
 }
+/* 또 만나면 끝: 하늘 아래 골목 하나. 시각이 바뀌면 하늘빛도 바뀐다 */
+.walk {
+  margin: 0 -16px;
+  scroll-margin: 6px;
+}
+.sky {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0 12px;
+  align-items: center;
+  padding: 13px 16px 12px;
+  background: var(--sky);
+  transition:
+    background-color 0.9s,
+    color 0.9s;
+}
+.walk.dark .sky {
+  color: #fff;
+}
+.sky p {
+  margin: 0;
+}
+.sky .t {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font:
+    400 25px/1.1 DoHyeon,
+    sans-serif;
+}
+.sky .t svg {
+  width: 26px;
+  fill: #fffdf7;
+  stroke: #2b2420;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+}
+.sky .did {
+  font-size: 17px;
+  font-weight: 700;
+}
+/* 하루의 문을 작게 줄 세운 것. 지난 문에는 불이 켜져 있다 */
+.way {
+  grid-column: 1/-1;
+  display: flex;
+  gap: 4px;
+  margin: 11px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.way li {
+  flex: 0 1 13px;
+  height: 18px;
+  border: 2px solid #2b2420;
+  border-bottom-width: 3px;
+  border-radius: 2px 2px 0 0;
+  background: rgba(255, 253, 247, 0.55);
+}
+.way .past {
+  background: #ffd451;
+}
+.way .here {
+  background: var(--red);
+}
+.walk.dark .way li {
+  border-color: #fffdf7;
+  background-color: rgba(255, 253, 247, 0.14);
+}
+.walk.dark .way .past {
+  background: #ffd451;
+}
+.walk.dark .way .here {
+  background: var(--red);
+}
+.walk .scene {
+  transition: box-shadow 0.9s;
+  box-shadow: inset 0 0 0 999px rgba(38, 44, 82, 0);
+}
+.walk.dark .scene {
+  box-shadow: inset 0 0 0 999px rgba(38, 44, 82, 0.42);
+}
+#met {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  margin: 2px 0 0;
+}
+#met p {
+  flex: none;
+  margin: 0;
+  font-size: 14px;
+  color: var(--sub);
+}
+#met ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+#met li {
+  padding: 5px 9px 6px;
+  border-radius: 3px;
+  background: #5d5348;
+  color: #fffdf7;
+  font:
+    400 15px/1.1 DoHyeon,
+    sans-serif;
+}
+#met .again {
+  background: #c23a28;
+  animation: rouse 0.5s 3;
+}
+@keyframes rouse {
+  50% {
+    transform: scale(1.14);
+  }
+}
+.homes .body > div p {
+  margin: 6px 0 12px;
+  text-align: center;
+  font:
+    400 17px/1.2 DoHyeon,
+    sans-serif;
+}
+/* 아직 끝나지 않은 하루의 수만큼 높은 집. 바탕은 그 시각의 하늘빛 */
+.skyline {
+  display: flex;
+  margin: 20px -16px 0;
+  padding: 0;
+  list-style: none;
+  border-bottom: 9px solid #8f8778;
+}
+.skyline li {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  height: 236px;
+  background: var(--sky);
+}
+.skyline i {
+  width: 80%;
+  height: calc(var(--n) * 1.5px);
+  border-top: 4px solid #3b3330;
+  background:
+    repeating-linear-gradient(#5d5348 0 5px, transparent 5px 10px),
+    linear-gradient(90deg, transparent 18%, #ffd451 18% 40%, transparent 40% 60%, #ffd451 60% 82%, transparent 82%)
+      #5d5348;
+}
+.skyline span,
+.skyline b {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+.skyline .tick span,
+.skyline .tick b {
+  position: static;
+  width: auto;
+  height: auto;
+  overflow: visible;
+  clip: auto;
+  max-width: 0;
+  margin-left: 2px;
+  display: flex;
+  align-self: flex-start; /* 왼쪽 집이 더 높으니 글자는 오른쪽으로 뻗는다 */
+}
+.skyline .tick b {
+  margin-bottom: 5px;
+  font:
+    400 20px/1.1 DoHyeon,
+    sans-serif;
+}
+.skyline .tick span {
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+.skyline small {
+  font-size: 14px;
+  align-self: flex-end;
+}
+.skyline .dark {
+  color: #fff;
+}
+.skyline .tick {
+  z-index: 1;
+}
+.skyline .tick:first-child :is(b, span) {
+  margin-left: 5px;
+}
+.skyline .tick:last-child :is(b, span) {
+  align-self: flex-end;
+  justify-content: flex-end;
+  margin-right: 5px;
+}
+#result:focus {
+  outline: none;
+}
+#result .bs + section {
+  margin-top: 32px;
+}
+.asked span a + small {
+  margin-bottom: 7px;
+}
+.asked span > a {
+  display: inline-block;
+}
+.row-doors.skies {
+  max-width: none;
+  gap: 0;
+  grid-template-columns: repeat(3, 1fr);
+  border-bottom: 9px solid #8f8778;
+}
+.skies > div {
+  padding: 24px 12px 0;
+  background: var(--sky);
+}
+.skies p {
+  margin: 7px 0 12px;
+  text-align: center;
+  font:
+    400 17px/1.2 DoHyeon,
+    sans-serif;
+}
+.skies .dark {
+  color: #fff;
+}
+@media (min-width: 700px) {
+  .walk {
+    margin: 0;
+  }
+  .sky {
+    padding: 16px 26px 14px;
+  }
+  .sky .t {
+    font-size: 31px;
+  }
+  .sky .t svg {
+    width: 31px;
+  }
+  .sky .did {
+    font-size: 20px;
+  }
+  .way li {
+    flex-basis: 16px;
+    height: 22px;
+  }
+  .row-doors.skies {
+    grid-template-columns: repeat(6, 1fr);
+  }
+  .skyline {
+    margin: 24px 0 0;
+  }
+  .skyline li {
+    height: 270px;
+  }
+  .skyline i {
+    height: calc(var(--n) * 1.8px);
+  }
+  .skyline .tick b {
+    font-size: 26px;
+  }
+  .skyline .tick span {
+    font-size: 14px;
+  }
+  .skies > div {
+    padding: 34px 14px 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sky,
+  .walk .scene {
+    transition: none;
+  }
+  #met .again {
+    animation: none;
+  }
+}

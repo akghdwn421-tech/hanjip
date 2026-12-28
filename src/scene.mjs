@@ -2,12 +2,11 @@
 import { group, index, judge, pack, refill } from './core.mjs';
 import { story, vacant, verdict } from './bits.mjs';
 import { house } from './houses.mjs';
+import { lay, rap, read, shake, talk, wait } from './porch.mjs';
 import { creak, knock } from './sound.mjs';
 import { $, $$, calm, glide } from './ui.mjs';
-import { say, voices, wake } from './voice.mjs';
+import { say, voices } from './voice.mjs';
 
-const wait = (ms) => new Promise((done) => setTimeout(done, calm ? 0 : ms)); // 움직임을 기다린다
-const read = (ms) => new Promise((done) => setTimeout(done, ms)); // 읽을 틈을 준다
 const MATS = ['#a23d2a', '#24573f', '#213c68', '#6d4a7a', '#1f6b72', '#6b4a2c']; // 한집 신발 털개 색
 const ALLDAY = ['네,', '여기도', '또', '이번에도', '계속', '아직도', '역시', '또', '여전히', '오늘은 종일']; // 같은 집 몇 번째 문인지
 const FIST =
@@ -32,15 +31,6 @@ function walk(elements, change) {
       fill: 'backwards',
     });
   });
-}
-
-function shake(unit) {
-  if (calm) return;
-  const steps = ['none', 'translateX(-2px) rotate(-.5deg)', 'translateX(2px) rotate(.5deg)', 'none'];
-  unit.animate(
-    steps.map((transform) => ({ transform })),
-    { duration: 140, iterations: 2 },
-  );
 }
 
 /**
@@ -77,35 +67,12 @@ export function mount(scene, options) {
     else fist.remove();
   }
 
-  /** 문 안에서 나온 말풍선 */
-  function talk(unit, small, big, tail = '') {
-    $('.talk', scene)?.remove();
-    units.forEach((u) => u.classList.toggle('talking', u === unit));
-    const box = document.createElement('span');
-    box.className = 'talk';
-    box.ariaHidden = 'true'; // 같은 말을 장면 아래 글로도 적는다
-    for (const [tag, text] of [
-      ['small', small],
-      ['b', big],
-    ])
-      if (text) box.append(Object.assign(document.createElement(tag), { textContent: text }));
-    if (tail) box.lastChild.append(document.createElement('wbr'), tail);
-    unit.append(box);
-    clearTimeout(talk.timer);
-    talk.timer = setTimeout(() => box.classList.add('gone'), 2600);
-  }
-
   /** 신발 털개에 주인 이름을 적는다. 한집이면 색이 같다 */
-  function lay(unit) {
-    const h = houseOf(unit.dataset.name);
-    const mat = $('.mat', unit);
-    if (!mat) return;
-    const name = vacant(h, shut) ? '빈집' : h.owner?.name || unit.dataset.name;
-    mat.textContent = name;
-    mat.style.setProperty('--w', [...name].length);
-    unit.setAttribute('aria-label', `${unit.dataset.name}, ${name}`);
-    if (h.names.length > 1) mat.style.setProperty('--mat', MATS[houses.indexOf(h) % MATS.length]);
-    unit.classList.add('named');
+  function sign(unit) {
+    const { name } = unit.dataset;
+    const h = houseOf(name);
+    const color = h.names.length > 1 && MATS[houses.indexOf(h) % MATS.length];
+    lay(unit, vacant(h, shut) ? '빈집' : h.owner?.name || name, color);
   }
 
   /** 두드린 문 하나에 주인이 대답한다 */
@@ -115,17 +82,12 @@ export function mount(scene, options) {
     const first = !heard.includes(name);
     if (first) heard.push(name);
     onKnock?.();
-    wake();
-    knock(Number(kind));
-    navigator.vibrate?.([25, 100, 25]);
-    shake(unit);
-    unit.classList.add('knocked');
+    const inside = rap(unit);
     light();
-    await wait(480);
-    unit.classList.remove('knocked');
+    await inside;
     if (shut[name]) {
       unit.classList.add('shut'); // 대답이 없고 종이가 붙어 있다
-      talk(unit, '', '…');
+      talk(scene, unit, '', '…');
     } else {
       if (first) creak(Number(kind));
       unit.classList.add('open');
@@ -134,10 +96,10 @@ export function mount(scene, options) {
       const word = hours && nth === names.length - 1 ? '끝까지' : (hours ? ALLDAY : ALLDAY.slice(0, 3))[nth] || '또';
       await wait(140);
       if (done) return;
-      talk(unit, word, who, '입니다');
+      talk(scene, unit, word, who, '입니다');
       say(`${word} ${who}입니다`, voice.get(h.id));
     }
-    lay(unit);
+    sign(unit);
     onStep?.({ name, house: h, heard: [...heard], shut });
     if (!first || ++opened < names.length) return;
     await read(2300);
@@ -228,7 +190,7 @@ export function mount(scene, options) {
       heard.push(unit.dataset.name);
       unit.classList.remove('knocked');
       unit.classList.add(shut[unit.dataset.name] ? 'shut' : 'open'); // 없어진 집은 열리지 않고 종이가 붙는다
-      lay(unit);
+      sign(unit);
       await wait(130);
     }
     light();

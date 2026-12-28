@@ -13,11 +13,15 @@ import { unit } from '../src/pages/parts.mjs';
 import { questions } from '../src/pages/question.mjs';
 import { shell, slim } from '../src/pages/shell.mjs';
 import { days, today } from '../src/pages/today.mjs';
+import { walk } from '../src/pages/walk.mjs';
 
 if (site.fixture) throw new Error('연습 자료로는 배포본을 만들지 않는다');
 
 // 브라우저로 보내는 파일
-const SCRIPTS = 'app ask bits check core doors gone houses keep read result scene sound tap today ui voice'.split(' ');
+const SCRIPTS =
+  'app ask bits board check core day doors genrank gone houses keep porch read result scene sound stroll tap today ui voice walk'.split(
+    ' ',
+  );
 const code = SCRIPTS.map((name) => [name, fs.readFileSync(`src/${name}.mjs`, 'utf8')]);
 const css = slim(fs.readFileSync('src/page.css', 'utf8'));
 const version = hash(css + code.map(([, text]) => text).join('')).toString(36);
@@ -33,6 +37,7 @@ fs.rmSync('dist', { recursive: true, force: true });
 const pages = [
   home(),
   today(),
+  walk(),
   ...everyday(),
   ...questions(),
   ...categories(),

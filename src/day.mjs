@@ -38,6 +38,15 @@ export function clockText(t) {
   return `${part} ${h > 12 ? h - 12 : h}시${m ? ` ${m}분` : ''}`;
 }
 
+/** 그 시각을 가리키는 시계 */
+export function dial(t) {
+  const [h, m] = t.split(':').map(Number);
+  if (Number.isNaN(h)) return '';
+  const hand = (turn, long) =>
+    `M12 12L${(12 + long * Math.sin(turn * 2 * Math.PI)).toFixed(1)} ${(12 - long * Math.cos(turn * 2 * Math.PI)).toFixed(1)}`;
+  return `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.4"/><path d="${hand(((h % 12) + m / 60) / 12, 4.6)}${hand(m / 60, 7.4)}"/></svg>`;
+}
+
 // 하늘빛: 시각과 색. 사이 시각은 섞어 쓴다
 const SKY = [
   [7, 0xf7dcc0],

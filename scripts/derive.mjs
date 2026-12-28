@@ -144,6 +144,30 @@ const hours = json('data/day.json', []).map(({ q, ...hour }) => ({
     .map(({ slug, text, answers, top, n, gr }) => ({ slug, text, answers, top, n: few(n, top), gr: few(gr, top) })),
 }));
 
+// 또 만나면 끝: 시간마다 질문 후보가 몇 개씩 있고, 문은 여섯이다.
+// 회사 표에 있거나 다른 회사 것이 아님을 사람이 확인한(alone) 이름만 많이 적힌 차례로 세운다.
+// 문 닫은 곳과, 두 회사가 반씩 가져 주인을 하나로 적기 어려운 곳(leave)은 뺀다
+const { alone = [], leave = [], hours: slots = [] } = json('data/walk.json', {});
+const sure = new Set(alone.map(key));
+const out = new Set([...shut, ...leave.map(key)]);
+const doors = (a) =>
+  [...a.top, ...a.more].filter((n) => !out.has(key(n)) && (find(n, idx) || sure.has(key(n)))).slice(0, 6);
+const walk = slots.map(({ q, ...hour }) => ({
+  ...hour,
+  q: q
+    .flatMap((slug) => all.filter((a) => a.slug === slug))
+    .map((a) => ({ a, names: doors(a) }))
+    .filter(({ names: six }) => six.length === 6)
+    .map(({ a, names: six }) => ({
+      slug: a.slug,
+      text: a.text,
+      answers: a.answers,
+      names: six,
+      n: few(a.n, six),
+      gr: few(a.gr, six),
+    })),
+}));
+
 const site = {
   ...(env.FIXTURE ? { fixture: true } : {}),
   week: state.week,
@@ -160,6 +184,7 @@ const site = {
     .map(([n, count]) => [n, count > 3 && n.length > 2]),
   records: Object.fromEntries([...records].map(([n, list]) => [n, [...list].sort((a, b) => b[1] - a[1])[0][0]])),
   hours,
+  walk: walk.filter((h) => h.q.length),
   alleys: picked.map(({ score, known, plain, twins: _, shut: __, ...a }) => a),
 };
 fs.writeFileSync(env.OUT || 'data/site.json', JSON.stringify(site, null, 1));

@@ -523,6 +523,7 @@
 }
 .talk b {
   font-weight: 400;
+  font-size: min(19px, calc((var(--u) + 17px) * 1.3 / var(--w, 1))); /* 긴 이름도 가운데서 끊기지 않게 */
 }
 .talk::after {
   content: '';

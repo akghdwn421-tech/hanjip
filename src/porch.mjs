@@ -39,6 +39,7 @@ export function talk(scene, unit, small, big, tail = '') {
   ])
     if (text) box.append(Object.assign(document.createElement(tag), { textContent: text }));
   if (tail) box.lastChild.append(document.createElement('wbr'), tail);
+  box.style.setProperty('--w', Math.max(...big.split(' ').map((word) => [...word].length))); // 가장 긴 낱말의 글자 수
   unit.append(box);
   clearTimeout(talk.timer);
   talk.timer = setTimeout(() => box.classList.add('gone'), 2600);

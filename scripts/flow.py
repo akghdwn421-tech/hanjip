@@ -1,4 +1,5 @@
 # flow.py : 사람이 하듯 눌러 보는 검사. 휴대폰과 PC, 밝은 기기와 어두운 기기 네 조합에서 모두 통과해야 한다
+import json
 import sys
 import urllib.parse
 from concurrent.futures import ThreadPoolExecutor
@@ -292,6 +293,24 @@ def hand(page):
     expect(page.locator("#say")).to_contain_text("인터파크쇼핑")
 
 
+def names(page):
+    """말풍선: 회사 이름이 아무리 길어도 낱말 가운데서 줄이 끊기지 않는다"""
+    owners = json.load(open("data/owners.json", encoding="utf-8"))
+    go(page, "/walk/")
+    broken = page.evaluate(
+        """async (names) => { const { talk } = await import('/j/porch.mjs');
+        const scene = document.querySelector('.scene'), unit = scene.querySelector('.unit');
+        return names.filter((name) => { talk(scene, unit, '네,', name, '입니다');
+          const text = scene.querySelector('.talk b').firstChild;
+          let at = 0;
+          return name.split(' ').some((word) => { const range = document.createRange();
+            range.setStart(text, at); range.setEnd(text, at + word.length); at += word.length + 1;
+            return new Set([...range.getClientRects()].map((r) => Math.round(r.top))).size > 1; }); }); }""",
+        [o["name"] for o in owners],
+    )
+    assert not broken, f"가운데서 끊긴 이름 {broken}"
+
+
 def around(page):
     """골목 거르기, 옛 이름의 복사 단추, 모든 쪽의 넘침과 단추 크기"""
     go(page, "/alleys/")
@@ -338,7 +357,9 @@ def run(job):
 
 
 SCREENS = [(360, "light"), (360, "dark"), (1280, "light"), (1280, "dark")]
-JOBS = [(*s, step) for s in SCREENS for step in (alley, knock, today, day, walk, watch, paste, hand, around)]
+JOBS = [(*s, step) for s in SCREENS for step in (alley, knock, today, day, walk, watch, paste, hand, names, around)]
+if len(sys.argv) > 1:  # 이름을 주면 그 단계만 본다
+    JOBS = [job for job in JOBS if job[2].__name__ in sys.argv[1:]]
 with ThreadPoolExecutor(5) as pool:
     results = list(pool.map(run, JOBS))
 for r in results:

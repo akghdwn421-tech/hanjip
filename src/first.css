@@ -1,0 +1,318 @@
+/* 모든 쪽의 첫 화면: 바탕, 머리글, 제목, 단추. HTML 안에 넣어 보낸다 */
+@font-face {
+  font-family: DoHyeon;
+  src: url(/f/dohyeon.woff2) format('woff2');
+  font-display: swap;
+}
+:root {
+  color-scheme: only light;
+  --ink: #2b2420;
+  --sub: #6a5f55;
+  --line: #e4ddd2;
+  --red: #d8432f;
+  --sign: #1d5fa8;
+  --paper: #fff;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: only light;
+    --ink: #2b2420;
+    --sub: #6a5f55;
+    --line: #e4ddd2;
+    --paper: #fff;
+  }
+}
+* {
+  box-sizing: border-box;
+}
+[hidden] {
+  display: none !important;
+}
+html {
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+  scroll-behavior: smooth;
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .act .ear {
+    animation: none;
+  }
+}
+body {
+  margin: 0;
+  background: #fff;
+  color: var(--ink);
+  font:
+    400 16px/1.65 'Pretendard Variable',
+    Pretendard,
+    -apple-system,
+    'Apple SD Gothic Neo',
+    'Malgun Gothic',
+    sans-serif;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+a {
+  color: inherit;
+  text-underline-offset: 3px;
+}
+a,
+button {
+  touch-action: manipulation;
+}
+img,
+svg {
+  max-width: 100%;
+}
+.w {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  height: 60px;
+}
+.logo {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  white-space: nowrap;
+  min-height: 44px;
+  padding: 0 11px 1px;
+  border: 2.5px solid var(--ink);
+  border-radius: 3px;
+  font:
+    400 18px/1 DoHyeon,
+    sans-serif;
+  text-decoration: none;
+  background: #fffdf7;
+  box-shadow: 0 3px 0 rgba(43, 36, 32, 0.22);
+}
+.top nav {
+  display: flex;
+  margin-right: -7px;
+}
+.top nav a {
+  padding: 12px 7px;
+  font-weight: 600;
+  font-size: 15px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+@media (min-width: 700px) {
+  .logo {
+    font-size: 21px;
+  }
+  .top nav a {
+    padding: 12px 11px;
+    font-size: 16px;
+  }
+}
+.top nav a[aria-current='page'] {
+  text-decoration: underline;
+  text-decoration-thickness: 2.5px;
+}
+h1,
+h2,
+h3 {
+  line-height: 1.28;
+  letter-spacing: -0.02em;
+  margin: 0;
+  text-wrap: balance;
+}
+p {
+  text-wrap: pretty;
+}
+h1 {
+  font:
+    400 clamp(27px, 7.2vw, 44px)/1.2 DoHyeon,
+    'Pretendard Variable',
+    Pretendard,
+    sans-serif;
+  letter-spacing: -0.01em;
+}
+h2 {
+  font:
+    400 clamp(22px, 5.4vw, 30px)/1.25 DoHyeon,
+    'Pretendard Variable',
+    Pretendard,
+    sans-serif;
+  letter-spacing: 0;
+}
+h3 {
+  font-size: 18px;
+}
+.lead {
+  margin: 10px 0 0;
+  color: var(--sub);
+  font-size: 16px;
+  max-width: 46em;
+}
+#head {
+  padding: 14px 0;
+}
+.link {
+  all: unset;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  color: var(--ink);
+  font-weight: 600;
+}
+.link:focus-visible {
+  outline: 3px solid var(--sign);
+  outline-offset: 3px;
+}
+/* 장면 바로 아래: 방금 연 문이 어느 집인지 */
+.told {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  min-height: 3.1em;
+  margin: 12px 0 0;
+  font-size: 17px;
+  line-height: 1.5;
+}
+.told p {
+  margin: 0;
+}
+.told .link {
+  flex: none;
+  padding: 2px 0;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--sub);
+}
+/* 다른 물건 고르는 줄. 좁은 화면에서는 옆으로 민다 */
+.pick {
+  display: flex;
+  gap: 7px;
+  margin: 12px -16px 0;
+  padding: 0 16px 2px;
+  list-style: none;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.pick::-webkit-scrollbar {
+  display: none;
+}
+.pick li {
+  flex: none;
+}
+.chip {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  border: 1.5px solid #b9ab99;
+  background: #fff;
+  color: var(--ink);
+  border-radius: 3px;
+  padding: 0 13px;
+  font:
+    600 15px/1.2 'Pretendard Variable',
+    Pretendard,
+    sans-serif;
+  text-decoration: none;
+  cursor: pointer;
+}
+#src {
+  padding-bottom: 28px;
+}
+.src {
+  margin: 10px 0 0;
+  font-size: 13.5px;
+  color: var(--sub);
+}
+.act {
+  position: sticky;
+  bottom: 0;
+  z-index: 20;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+  margin: 0 -16px;
+  background: linear-gradient(rgba(255, 255, 255, 0), #fff 22%);
+}
+.btn {
+  appearance: none;
+  border: 0;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 50px;
+  padding: 0 22px;
+  border-radius: 4px;
+  background: var(--ink);
+  color: #fff;
+  font:
+    700 17px/1.2 'Pretendard Variable',
+    Pretendard,
+    sans-serif;
+  text-decoration: none;
+}
+.btn.line {
+  background: #fff;
+  color: var(--ink);
+  box-shadow: inset 0 0 0 2px var(--ink);
+}
+.btn:focus-visible,
+.chip:focus-visible,
+a:focus-visible,
+input:focus-visible,
+summary:focus-visible {
+  outline: 3px solid var(--sign);
+  outline-offset: 3px;
+}
+.act .btn {
+  flex: 3 1 0;
+  padding: 0 12px;
+}
+.act .line {
+  flex-grow: 2;
+}
+/* 휴대폰 두드림을 듣는 중 */
+.act .ear {
+  background: var(--red);
+  animation: ear 1.4s infinite;
+}
+@keyframes ear {
+  50% {
+    box-shadow: 0 0 0 5px rgba(216, 67, 47, 0.24);
+  }
+}
+@media (min-width: 700px) {
+  #head {
+    padding: 22px 0 18px;
+  }
+  .act {
+    position: static;
+    background: none;
+    margin: 0;
+    padding: 16px 0;
+  }
+  .act .btn {
+    flex: none;
+    min-width: 190px;
+  }
+  .told {
+    min-height: 1.6em;
+  }
+  .pick {
+    flex-wrap: wrap;
+    margin: 14px 0 0;
+    padding: 0 0 2px;
+    overflow: visible;
+  }
+}

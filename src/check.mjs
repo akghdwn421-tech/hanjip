@@ -1,11 +1,11 @@
 // /check/ : 붙여 넣은 답이나 적은 이름을 세어 본다
 import { escape as esc, find, group, index, josa, key } from './core.mjs';
-import { cast, door } from './doors.mjs';
+import { cast, knob } from './doors.mjs';
 import { mine } from './keep.mjs';
 import { read } from './read.mjs';
 import { show } from './result.mjs';
 import { mount } from './scene.mjs';
-import { $, load } from './ui.mjs';
+import { $, glide, load, why } from './ui.mjs';
 
 const MOST = 12;
 
@@ -20,7 +20,9 @@ export async function check() {
   async function ready() {
     if (table) return table;
     status.textContent = '회사 표를 불러오는 중입니다';
-    const data = await load('/d/names.json');
+    const data = await load('/d/names.json', () => {
+      status.textContent = '회사 표가 느리게 오고 있습니다. 조금만 더 기다려 주세요.';
+    });
     const others = new Map(data.others.map(([n, often]) => [key(n), { n, often }]));
     table = { ...data, idx: index(data.owners), others, old: new Map(data.gone.map((g) => [key(g.n), g])) };
     status.textContent = '';
@@ -29,8 +31,7 @@ export async function check() {
 
   /** 받지 못했을 때: 이유와 다시 하기 단추 */
   function failed(again) {
-    status.innerHTML =
-      '회사 표를 불러오지 못했습니다. 인터넷 연결을 확인해 주세요. <button class="link" id="retry">다시 불러오기</button>';
+    status.innerHTML = `회사 표를 불러오지 못했습니다. ${why()} <button class="link" id="retry">다시 불러오기</button>`;
     $('#retry').onclick = again;
   }
   const guard = (work) =>
@@ -82,7 +83,7 @@ export async function check() {
         ? '아는 이름을 찾지 못했습니다. 이름만 쉼표로 적어 주시거나 아래 칸에 하나씩 넣어 주세요.'
         : '먼저 글을 붙여 넣어 주세요.';
     }
-    $('#list').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    $('#list').scrollIntoView({ block: 'nearest', behavior: glide });
   });
 
   /** 이름 칸: 치는 대로 비슷한 이름을 내민다 */
@@ -104,10 +105,7 @@ export async function check() {
     const shut = Object.fromEntries(old.filter(([, g]) => g.closed));
     const renamed = Object.fromEntries(old.filter(([, g]) => !g.closed));
     const houses = cast(group(names, table.owners, table.idx));
-    const doors = names.map(
-      (n, i) =>
-        `<button class="unit" data-name="${esc(n)}">${door({ name: n, ...houses.get(n), id: 'm' + i, note: shut[n] })}</button>`,
-    );
+    const doors = names.map((n, i) => knob(n, 'm' + i, houses.get(n), shut[n]));
     const stage = $('#stage');
     stage.innerHTML = `<div class="scene" style="--m:${names.length}"><div class="street">${doors.join('')}</div><div class="homes" hidden></div></div>`;
     stage.hidden = false;
@@ -117,17 +115,20 @@ export async function check() {
     const links = Object.fromEntries(
       names.filter((n) => find(n, table.idx)).map((n) => [n, `/b/${table.slug[find(n, table.idx).n]}/`]),
     );
+    const records = Object.fromEntries(
+      names.filter((n) => table.record[find(n, table.idx)?.n]).map((n) => [n, table.record[find(n, table.idx).n]]),
+    );
     const scene = mount($('.scene', stage), {
       owners: table.owners,
       shut,
       links,
       onResult(r) {
-        show(r, { label: '비교하던', links, renamed });
+        show(r, { label: '비교하던', links, renamed, records });
         const unknown = names.filter((n) => !find(n, table.idx) && !shut[n]);
         if (unknown.length) $('#result').insertAdjacentHTML('beforeend', unsure(unknown));
       },
     });
-    stage.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    stage.scrollIntoView({ block: 'center', behavior: glide });
     setTimeout(scene.open, 700);
   });
   const unsure = (list) =>

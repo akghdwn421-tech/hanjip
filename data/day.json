@@ -1,0 +1,245 @@
+[
+  {
+    "t": "07:00",
+    "do": "이를 닦습니다",
+    "q": [
+      "beauty-oral-best-gum-care",
+      "beauty-oral-best-whitening-toothpaste",
+      "beauty-oral-best-mouthwash",
+      "beauty-oral-best-dental-floss",
+      "beauty-oral-best-toothbrush",
+      "beauty-oral-best-electric-toothbrush"
+    ]
+  },
+  {
+    "t": "07:20",
+    "do": "얼굴에 바릅니다",
+    "q": [
+      "beauty-moisturizer-best-general",
+      "beauty-moisturizer-best-general-4",
+      "beauty-moisturizer-best-general-3",
+      "beauty-moisturizer-best-general-5",
+      "beauty-toner-best-general-3",
+      "beauty-serum-best-general-5",
+      "beauty-suncare-best-tone-up",
+      "beauty-suncare-best-oily-skin",
+      "beauty-suncare-best-physical-chemical",
+      "beauty-mens-best-general-4"
+    ]
+  },
+  {
+    "t": "07:40",
+    "do": "화장을 합니다",
+    "q": [
+      "beauty-base-makeup-best-general",
+      "beauty-base-makeup-best-general-2",
+      "beauty-base-makeup-best-general-4",
+      "beauty-lip-best-general",
+      "beauty-lip-best-general-2",
+      "beauty-lip-best-general-4",
+      "beauty-eye-makeup-best-general-3",
+      "beauty-eye-makeup-best-general-4",
+      "beauty-makeup-best-general",
+      "beauty-mens-best-general-5"
+    ]
+  },
+  {
+    "t": "08:00",
+    "do": "아침을 먹습니다",
+    "q": [
+      "food-instant-best-instant-rice",
+      "food-breakfast-best-general",
+      "food-breakfast-best-granola",
+      "food-breakfast-best-granola-2",
+      "food-breakfast-best-oatmeal",
+      "food-breakfast-best-meal-replacement",
+      "food-softdrinks-best-fruit-juice-2",
+      "food-dairy-best-lactose-free",
+      "food-dairy-best-greek-yogurt",
+      "food-dairy-best-fermented-milk",
+      "food-dairy-best-plant-milk-2"
+    ]
+  },
+  {
+    "t": "08:30",
+    "do": "물을 한 병 챙깁니다",
+    "q": ["food-water-best-general", "food-water-best-general-2", "food-water-best-general-3"]
+  },
+  {
+    "t": "10:00",
+    "do": "커피나 차를 마십니다",
+    "q": [
+      "food-coffee-best-rtd-coffee",
+      "food-coffee-best-instant-coffee",
+      "food-coffee-best-capsule-coffee",
+      "food-coffee-best-drip-bag",
+      "food-coffee-best-decaf-coffee",
+      "food-coffee-best-bean-coffee",
+      "food-tea-best-general",
+      "food-tea-best-green-tea",
+      "food-tea-best-grain-tea-2"
+    ]
+  },
+  {
+    "t": "12:00",
+    "do": "점심을 먹습니다",
+    "q": [
+      "food-instant-best-convenience-store-food",
+      "restaurant-brands-best-general-3",
+      "restaurant-brands-best-general-2",
+      "restaurant-brands-best-general-4",
+      "restaurant-brands-best-general-8",
+      "food-instant-best-spicy-ramen"
+    ]
+  },
+  {
+    "t": "13:00",
+    "do": "음료를 하나 땁니다",
+    "q": [
+      "food-softdrinks-best-zero-soda",
+      "food-softdrinks-best-sparkling-water",
+      "food-softdrinks-best-sparkling-water-2",
+      "food-best-general-6"
+    ]
+  },
+  {
+    "t": "15:00",
+    "do": "과자를 나눠 먹습니다",
+    "q": [
+      "food-snacks-best-office-snack",
+      "food-snacks-best-general-2",
+      "food-snacks-best-general-3",
+      "food-snacks-best-general",
+      "food-snacks-best-diet-snack"
+    ]
+  },
+  {
+    "t": "16:00",
+    "do": "졸음을 쫓습니다",
+    "q": [
+      "food-energy-drinks-best-caffeine-content",
+      "food-energy-drinks-best-stamina-fatigue",
+      "food-energy-drinks-best-sugar-free"
+    ]
+  },
+  {
+    "t": "17:00",
+    "do": "초콜릿을 꺼냅니다",
+    "q": [
+      "food-chocolate-best-dark-chocolate",
+      "food-chocolate-best-milk-chocolate",
+      "food-chocolate-best-sugar-free",
+      "food-chocolate-best-jelly-candy"
+    ]
+  },
+  {
+    "t": "18:00",
+    "do": "장을 봅니다",
+    "q": [
+      "food-best-general",
+      "ecommerce-best-general",
+      "ecommerce-best-general-3",
+      "ecommerce-shopping-best-general",
+      "ecommerce-shopping-best-general-2",
+      "ecommerce-shopping-best-general-6"
+    ]
+  },
+  {
+    "t": "19:00",
+    "do": "저녁을 차립니다",
+    "q": [
+      "food-kimchi-best-general-2",
+      "food-kimchi-best-general",
+      "food-kimchi-best-general-3",
+      "food-condiments-best-pasta-sauce",
+      "food-condiments-best-jang-2",
+      "food-condiments-best-jang",
+      "food-instant-best-frozen-meal-3",
+      "food-best-general-5"
+    ]
+  },
+  {
+    "t": "19:30",
+    "do": "그릇에 담아 먹습니다",
+    "q": [
+      "home-tableware-best-ceramic-tableware",
+      "home-tableware-best-ceramic-tableware-2",
+      "home-tableware-best-cutlery"
+    ]
+  },
+  {
+    "t": "20:00",
+    "do": "설거지와 청소를 합니다",
+    "q": [
+      "home-cleaning-best-dishwashing-detergent",
+      "home-cleaning-best-dish-soap",
+      "home-cleaning-best-bathroom-cleaner",
+      "home-cleaning-best-mold-remover",
+      "home-cleaning-best-laundry-detergent",
+      "home-cleaning-best-fabric-softener",
+      "home-paper-best-general",
+      "home-paper-best-general-2",
+      "home-paper-best-general-3"
+    ]
+  },
+  {
+    "t": "21:00",
+    "do": "맥주에 안주를 곁들입니다",
+    "q": [
+      "food-snacks-best-beer-snack",
+      "food-beer-best-general",
+      "food-beer-best-lager",
+      "food-beer-best-convenience-store-beer",
+      "food-beer-best-non-alcoholic-beer",
+      "food-beer-best-wheat-beer"
+    ]
+  },
+  {
+    "t": "21:30",
+    "do": "아이스크림을 꺼냅니다",
+    "q": [
+      "food-frozen-best-premium-2",
+      "food-frozen-best-premium",
+      "food-frozen-best-general",
+      "food-frozen-best-low-calorie",
+      "food-frozen-best-gelato-soft"
+    ]
+  },
+  {
+    "t": "22:00",
+    "do": "씻습니다",
+    "q": [
+      "beauty-scalp-best-general-3",
+      "beauty-scalp-best-general",
+      "beauty-haircare-best-general",
+      "beauty-haircare-best-hair-oil",
+      "beauty-bath-best-general",
+      "beauty-bath-best-body-wash",
+      "beauty-bath-best-body-lotion",
+      "beauty-bath-best-body-oil",
+      "beauty-cleansing-best-general",
+      "beauty-cleansing-best-general-2"
+    ]
+  },
+  {
+    "t": "22:30",
+    "do": "팩을 붙이고 눕습니다",
+    "q": [
+      "beauty-masks-best-general-3",
+      "beauty-masks-best-general",
+      "beauty-masks-best-general-2",
+      "beauty-masks-best-general-4",
+      "beauty-lip-best-general-3"
+    ]
+  },
+  {
+    "t": "주말 밤",
+    "do": "하룻밤 묵으러 갑니다",
+    "q": [
+      "accommodations-best-hocance",
+      "accommodations-best-family-resort",
+      "accommodations-best-family-resort-2",
+      "accommodations-best-general"
+    ]
+  }
+]

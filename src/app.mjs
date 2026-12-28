@@ -1,29 +1,105 @@
 // 쪽마다 필요한 동작만 켠다
+import { told } from './bits.mjs';
 import { check } from './check.mjs';
 import { escape as esc } from './core.mjs';
 import { change, mine, watch } from './keep.mjs';
 import { show } from './result.mjs';
 import { mount } from './scene.mjs';
 import { quiet, setQuiet } from './sound.mjs';
-import { $, $$, copy, load, share, toast } from './ui.mjs';
+import { canFeel, listen } from './tap.mjs';
+import { bringToday, keepScore } from './today.mjs';
+import { $, $$, copy, glide, load, share, toast } from './ui.mjs';
+import { hush, wake } from './voice.mjs';
 
 const page = JSON.parse($('#d')?.textContent || '{}');
+/** 장면 아래 글. 글 자리가 없는 쪽에서는 잠깐 띄운다 */
+const say = (text) => ($('#told') ? ($('#told').textContent = text) : toast(text));
 
-/** 골목: 두드리고 열기 */
+/** 골목: 문을 두드리면 주인이 대답하고, 다 열면 같은 회사끼리 모인다 */
 function playAlley(stage) {
+  let near = false;
   const scene = mount(stage, {
     ...page,
+    onKnock() {
+      if (!near) stage.scrollIntoView({ block: 'nearest', behavior: glide }); // 아래 단추에 가린 문까지 보이게
+      near = true;
+    },
+    onStep: (step) => say(told(step)),
     onResult(r) {
+      $('.act').hidden = $('.told').hidden = true;
       show(r, page);
       $('#after').hidden = false;
     },
   });
-  stage.addEventListener('pick', (event) => {
-    $('#hint').textContent = event.detail.length ? `${event.detail.length}곳 두드림` : '';
+  knockButton($('#knock'), scene);
+  $('#open').addEventListener('click', () => {
+    wake();
+    scene.open();
+  });
+}
+
+/** 두드리는 단추. 움직임을 아는 휴대폰에서는 뒷면을 두드려 여는 단추가 된다 */
+function knockButton(button, scene) {
+  let ask = canFeel();
+  if (ask) button.textContent = '폰 두드려 열기';
+  button.addEventListener('click', async () => {
+    wake();
+    if (!ask) return scene.next();
+    ask = false;
+    const state = await listen((hits) => (hits > 1 ? scene.next() : scene.half()));
+    if (state === 'on') {
+      button.textContent = '폰 뒷면을 똑똑';
+      button.classList.add('ear');
+      say('듣고 있습니다. 휴대폰 뒷면을 손가락으로 똑똑 두드려 보세요.');
+      return;
+    }
+    button.textContent = '문 두드리기';
+    scene.next();
+    if (state === 'denied') toast('움직임 사용을 허락하지 않아 단추로 두드립니다');
+  });
+}
+
+/** 오늘의 골목: 대답을 듣기 전에 한집을 골라 본다 */
+async function playToday() {
+  const now = await bringToday(page);
+  const scene = mount($('.scene[data-play]'), {
+    ...now,
+    guess: true,
+    onStep: ({ picked }) =>
+      say(picked.length ? `${picked.length}곳을 골랐습니다.` : '같은 회사 같은 문을 눌러 고른 뒤, 문을 열어 보세요.'),
+    onResult(r) {
+      show(r, now);
+      keepScore(now, r.judged);
+      $('#after').hidden = false;
+    },
   });
   $('#open').addEventListener('click', () => {
-    $('#open').closest('.act').hidden = true;
+    wake();
+    $('.act').hidden = $('.told').hidden = true;
     scene.open();
+  });
+}
+
+/** 하루: 시간마다 문 하나. 단추를 누르면 아침부터 밤까지 차례로 두드리며 내려간다 */
+function playDay(stage) {
+  const go = $('#open');
+  const scene = mount(stage, {
+    ...page,
+    hours: true,
+    onStep: ({ heard }) => ($('#tally').innerHTML = `문 <b>${heard.length}</b> 집 <b>1</b>`),
+    onResult() {
+      $('.act').hidden = true;
+      $('#after').hidden = false;
+      $('#after').scrollIntoView({ behavior: glide });
+    },
+  });
+  knockButton($('#knock'), scene);
+  go.addEventListener('click', async () => {
+    wake();
+    if (scene.riding()) return scene.stop();
+    go.textContent = '멈추기';
+    await scene.ride();
+    go.textContent = '이어서 보내기';
   });
 }
 
@@ -100,7 +176,9 @@ function filterSigns(input) {
 }
 
 const stage = $('.scene[data-play]');
-if (stage) playAlley(stage);
+if ($('#topic')) playToday();
+else if (stage) playAlley(stage);
+if ($('.hours')) playDay($('.hours'));
 if ($('#watch')) watchButton($('#watch'));
 if ($('#check')) check();
 if ($('#memory')) memory($('#memory'));
@@ -112,12 +190,13 @@ $('#bring')?.addEventListener('click', () => {
 $$('[data-copy]').forEach((b) => b.addEventListener('click', () => copy($(b.dataset.copy).textContent)));
 $$('[data-share]').forEach((b) => b.addEventListener('click', () => share(b.dataset.share)));
 
-const sound = $('#sound');
-if (sound) {
-  const draw = () => (sound.textContent = quiet() ? '소리 켜기' : '소리 끄기');
-  draw();
-  sound.addEventListener('click', () => {
+const sounds = $$('[data-sound]');
+const drawSound = () => sounds.forEach((b) => (b.textContent = quiet() ? '소리 켜기' : '소리 끄기'));
+drawSound();
+sounds.forEach((b) =>
+  b.addEventListener('click', () => {
     setQuiet(!quiet());
-    draw();
-  });
-}
+    hush();
+    drawSound();
+  }),
+);

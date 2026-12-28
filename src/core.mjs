@@ -140,6 +140,7 @@ export function pack(houses, cap) {
 // ── 우리말 다듬기 ──
 const ALONE = ['영', '하나', '둘', '셋', '넷', '다섯', '여섯', '일곱', '여덟', '아홉', '열'];
 const BEFORE = ['영', '한', '두', '세', '네', '다섯', '여섯', '일곱', '여덟', '아홉', '열'];
+for (let i = 1; i < 10; i++) [ALONE, BEFORE].forEach((list) => list.push('열' + list[i])); // 열하나, 열한
 /** 하나, 둘, 셋 */
 export const num = (n) => ALONE[n] ?? String(n);
 /** 한 곳, 두 곳, 세 곳 */

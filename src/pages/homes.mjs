@@ -7,7 +7,7 @@ import { linkOf, old, oldOf, owners, recordOf, site, slugOf, WEEK } from './cont
 import { alleysWith, bars, openUnit, signs } from './parts.mjs';
 
 /** 이 회사 문을 모두 연 집 */
-function building(owner, names, href = '') {
+export function building(owner, names, href = '') {
   const look = cast([{ id: owner.id, names }]);
   const doors = names.map((n, i) => openUnit(n, 'u' + i, look, linkOf(n)));
   const inner = house({ id: owner.id, name: owner.name, n: names.length, no: 0, href, inner: doors.join('') });

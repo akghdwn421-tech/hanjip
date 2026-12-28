@@ -24,10 +24,13 @@ const ROOF = [
 const TANK =
   '<svg class="tank" viewBox="0 0 60 54" aria-hidden="true"><path d="M10 54V44M50 54V44M30 54V44" stroke="#6e6554" stroke-width="4"/><rect x="5" y="12" width="50" height="34" rx="7" fill="#f0b429"/><path d="M5 24h50M5 35h50" stroke="#cf9112" stroke-width="2.6"/><ellipse cx="30" cy="12" rx="22" ry="6" fill="#ffd05c"/><rect x="24" y="4" width="12" height="7" rx="3" fill="#cf9112"/></svg>';
 /** 집 하나의 껍데기. inner 에 문들을 넣는다. empty 면 사는 사람이 없는 빈집이다 */
+/** 그 집 벽 색 */
+export const wallOf = (id) => BODY[(hash(id) >>> 5) % 8];
+
 export function house({ id, name, n, no, inner = '', href, empty = false }) {
   const h = hash(id);
   const roof = empty ? 2 : h % 4;
-  const wall = empty ? '#cfcac2' : BODY[(h >>> 5) % 8];
+  const wall = empty ? '#cfcac2' : wallOf(id);
   const clip = `r${h % 99999}_${no}`;
   const label = name
     ? `<span class="hname">${esc(name)}</span>`

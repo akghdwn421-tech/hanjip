@@ -37,13 +37,16 @@ def read(path, empty=None):
         return json.load(f) if path.endswith(".json") else f.read()
 
 
-css = read("src/style.css")
+css = read("src/scene.css")
 cards = read("tests/tmp/og.json")
 done = read(INDEX, {})
 mark = lambda card: hashlib.sha1((json.dumps(card, ensure_ascii=False) + css + FRAME).encode()).hexdigest()[:16]
 target = lambda card: f"static/og/{card['f']}.png"
 todo = [c for c in cards if done.get(c["f"]) != mark(c) or not os.path.exists(target(c))]
 os.makedirs("static/og", exist_ok=True)
+for entry in os.scandir("static/og"):  # 이제 쓰지 않는 그림은 지운다
+    if entry.name.endswith(".png") and entry.name[:-4] not in {c["f"] for c in cards}:
+        os.remove(entry.path)
 
 
 def draw(job):

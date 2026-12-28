@@ -3,7 +3,7 @@ import { cnt, escape as esc } from './core.mjs';
 import { again, places } from './ask.mjs';
 import { countLine, proof, vacant } from './bits.mjs';
 import { mine } from './keep.mjs';
-import { $, $$, copy, share, toast } from './ui.mjs';
+import { $, $$, copy, glide, share, toast } from './ui.mjs';
 
 /** 남길 이름 한 칸. 한집이면 그 안에서 고를 수 있다 */
 function keepItem({ now, house, choices }, i) {
@@ -37,7 +37,7 @@ const askSection = `<section>
 <p class="src">바로 묻기: ${places.map(([name], i) => `<a data-place="${i}" href="#" target="_blank" rel="noopener">${name}</a>`).join(', ')}</p>
 </section>`;
 
-function row(house, { shut, links = {}, items = {}, old = {}, renamed = {} }) {
+function row(house, { shut, links = {}, items = {}, old = {}, renamed = {}, records = {} }) {
   const names = house.names.map((n) => {
     const link = links[n] ? `<a href="${links[n]}">${esc(n)}</a>` : esc(n);
     return shut[n] ? `<s>${link}</s>` : link;
@@ -51,6 +51,11 @@ function row(house, { shut, links = {}, items = {}, old = {}, renamed = {} }) {
       .filter((n) => old[n])
       .map((n) => `답 ${old[n].un}개는 옛 이름 <a href="${old[n].href}">${esc(old[n].name)}</a>로 적었습니다`),
     ...house.names.filter((n) => items[n]).map((n) => `AI가 적은 상품: ${esc(items[n])}`),
+    house.names.some((n) => records[n]) &&
+      `GenRank.com 기록: ${house.names
+        .filter((n) => records[n])
+        .map((n) => `<a href="${records[n]}">${esc(n)}</a>`)
+        .join(', ')}`,
     house.owner ? proof(house.owner) : !vacant(house, shut) && '같은 회사로 확인된 이름이 이 표에 없습니다',
   ].filter(Boolean);
   const title = house.owner
@@ -109,5 +114,5 @@ export function show(r, page) {
   };
   head.tabIndex = -1; // 단추가 사라졌으니 읽는 자리를 결과로 옮긴다
   head.focus({ preventScroll: true });
-  head.scrollIntoView({ block: 'start', behavior: 'smooth' });
+  head.scrollIntoView({ block: 'start', behavior: glide });
 }

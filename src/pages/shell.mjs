@@ -1,4 +1,5 @@
 // 모든 쪽의 겉: 머리글, 제목과 공유 그림, 출처
+import fs from 'node:fs';
 import { escape as esc } from '../core.mjs';
 import { BASE, GENRANK, NAME, REPO, WEEK } from './context.mjs';
 
@@ -9,6 +10,18 @@ const MENU = [
 ];
 const FONT =
   'https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css';
+
+/** 주석과 빈칸을 뺀 모양 */
+export const slim = (css) =>
+  css
+    .replace(/\/\*[\s\S]*?\*\//g, '')
+    .replace(/\s+/g, ' ')
+    .replace(/ ?([{};,]) ?/g, '$1')
+    .replace(/: /g, ':')
+    .replace(/;}/g, '}')
+    .trim();
+// 첫 화면을 그리는 모양(글자, 단추, 골목 장면)은 쪽마다 HTML 안에 넣어, 다른 파일을 기다리지 않고 바로 보이게 한다
+const FIRST = slim(['first', 'scene'].map((name) => fs.readFileSync(`src/${name}.css`, 'utf8')).join('\n'));
 
 const crumbs = (list) => ({
   '@context': 'https://schema.org',
@@ -38,7 +51,7 @@ export function shell(page, version) {
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
@@ -58,7 +71,10 @@ ${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" hr
 ${[48, 96, 144, 192].map(icon).join('\n')}
 <link rel="apple-touch-icon" href="/i/icon-180.png">
 <link rel="preload" href="/f/dohyeon.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="manifest" href="/site.webmanifest">
 <link rel="stylesheet" href="${FONT}">
+<style>/* 첫 화면 모양. 폭 320부터 맞추고 700부터 한 줄에 문 여섯 */
+${FIRST}</style>
 <link rel="stylesheet" href="/s.css?${version}">
 ${ld ? `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>` : ''}
 </head>
@@ -72,7 +88,7 @@ ${body}
 <footer><div class="w">
 <p>출처: <a href="${GENRANK}">GenRank.com</a>, ${WEEK} 측정. 순위는 AI가 답에서 이름을 적은 결과이며 품질이나 판매 순위가 아닙니다.</p>
 <p>회사 정보는 각 회사 공식 자료와 보도로 확인했고, 이름마다 근거와 확인 날짜를 적었습니다.</p>
-<p><a href="/moves/">이사 소식</a> / <a href="/about/">자료와 기준</a> / <a href="${REPO}/issues">틀린 곳 알리기</a> / <button class="link" id="sound">소리 끄기</button></p>
+<p><a href="/today/">오늘의 골목</a> / <a href="/day/">AI 말대로 보낸 하루</a> / <a href="/moves/">이사 소식</a> / <a href="/about/">자료와 기준</a> / <a href="${REPO}/issues">틀린 곳 알리기</a> / <button class="link" data-sound>소리 끄기</button></p>
 </div></footer>
 ${data ? `<script type="application/json" id="d">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>` : ''}
 <script type="module" src="/j/app.mjs?${version}"></script>

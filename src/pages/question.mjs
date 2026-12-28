@@ -1,8 +1,9 @@
 // 질문 하나가 골목 하나
 import { cnt, escape as esc, josa } from '../core.mjs';
 import { alleys, lastWeek, old } from './context.mjs';
+import { story } from '../bits.mjs';
 import { change } from '../keep.mjs';
-import { byModel, next, play, sceneData, signs, summary } from './parts.mjs';
+import { byModel, next, play, recorded, sceneData, signs } from './parts.mjs';
 
 /** 이 질문의 답에 나온 옛 이름 */
 function oldHere(alley) {
@@ -29,22 +30,22 @@ const page = (alley) => {
   const { label, top, homes } = alley;
   const items = Object.entries(alley.item).filter(([n]) => top.includes(n));
   const goods = items.length
-    ? `<section><h2>AI가 적은 상품</h2><ul class="rows">${items.map(([n, item]) => `<li><b>${esc(n)}</b><span>${esc(item)}</span></li>`).join('')}</ul></section>`
+    ? `<section><h2>AI가 적은 상품</h2><ul class="rows">${items.map(([n, item]) => `<li><b>${recorded([n])}</b><span>${esc(item)}</span></li>`).join('')}</ul></section>`
     : '';
   return {
     url: `/q/${alley.slug}/`,
     title: `${label} ${top.length}곳은 ${homes}개 회사`,
-    desc: `AI에게 "${alley.text}"라고 물으면 나오는 ${josa(top.join(', '), '은', '는')} 회사로 세면 ${homes}곳입니다. ${summary(alley)}`,
+    desc: `AI에게 "${alley.text}"라고 물으면 나오는 ${josa(top.join(', '), '은', '는')} 회사로 세면 ${homes}곳입니다. ${story(alley.houses, alley.shut)}`,
     og: `/og/q-${alley.slug}.png`,
     trail: [[alley.catName, `/c/${alley.cat}/`]],
     data: sceneData(alley),
     share: { title: `${label} ${cnt(top.length)} 곳은 ${cnt(homes)} 집`, names: top, houses: alley.houses },
     body: `${play(alley, `<h1>${esc(label)} 골목</h1>`)}
 <div id="after" hidden><section><h2>이 골목 지켜보기</h2><p class="lead">AI가 적는 이름은 매주 달라집니다. 지켜보기를 눌러 두고 다시 오시면 새로 들어온 이름과 빠진 이름을 보여 드립니다.</p><div class="bs"><button class="btn line" id="watch" aria-pressed="false">이 골목 지켜보기</button></div></section>
-<section><h2>다음 문</h2>${signs(next(alley))}</section></div>
+<section><h2>다음 문</h2>${signs(next(alley))}<p class="src"><a href="/today/">오늘의 골목</a>에서는 대답을 듣기 전에 한집을 맞혀 봅니다.</p></section></div>
 ${oldHere(alley)}${sinceLast(alley)}${byModel(alley)}${goods}
 <p class="src"><a href="/c/${alley.cat}/">${esc(alley.catName)} 골목 전부</a></p>
-<noscript><p>${esc(summary(alley))}</p></noscript>`,
+<noscript><p>${esc(story(alley.houses, alley.shut))}</p></noscript>`,
   };
 };
 

@@ -41,6 +41,13 @@ export function all() {
     url: '/alleys/',
     title: '골목 전부',
     desc: `AI에게 물은 질문 ${site.questions}개 가운데 ${site.twin}개에서, 가장 많이 적힌 여섯 이름 안에 같은 회사가 둘 이상 있었습니다.`,
+    og: '/og/alleys.png',
+    share: {
+      title: `질문 ${site.questions}개 중 ${site.twin}개에 한집`,
+      names: ordered[0].top,
+      houses: ordered[0].houses,
+      open: true,
+    },
     body: `<section class="first"><h1>골목 전부</h1><p class="lead">질문 ${site.questions}개 가운데 ${site.twin}개에 한집이 있습니다. 표지판의 숫자는 AI가 가장 많이 적은 이름의 수와 그 이름들의 회사 수입니다.</p>${legend}
 <div class="find"><label class="sr" for="filter">찾는 물건</label><input id="filter" autocomplete="off" placeholder="선크림, 캐리어, 증권사"></div>
 <p class="lead" id="none" hidden>그런 골목이 없습니다. <a href="/check/">이름을 직접 넣어</a> 세어 보실 수 있습니다.</p>

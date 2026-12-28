@@ -12,10 +12,18 @@ ANSWER = """숙소 예약할 때 비교할 만한 앱입니다.
 2. **부킹닷컴**: 무료 취소가 되는 방이 많습니다.
 3. **야놀자**: 국내 모텔이 많습니다.
 4. 여기어때: 후기가 많습니다."""
-PAGES = ["/", "/alleys/", "/gone/", "/gone/발란/", "/check/", "/moves/", "/about/", "/h/lvmh/", "/b/jbl/"]
+PAGES = ["/", "/today/", "/day/", "/day/cj/", "/alleys/", "/gone/", "/gone/발란/", "/check/", "/moves/", "/about/", "/h/lvmh/", "/b/jbl/"]
 PAGES += ["/c/products-beauty/", "/q/ecommerce-shopping-best-general/", "/404.html"]
-SMALL = """[...document.querySelectorAll('a.btn,button.btn,.chip,.top a,.signs a')]
-  .filter((e) => e.offsetParent && e.getBoundingClientRect().height < 36).map((e) => e.textContent)"""
+SMALL = """[...document.querySelectorAll('a.btn,button.btn,.chip,.top a,.signs li > a')]
+  .filter((e) => e.offsetParent && e.getBoundingClientRect().height < 44).map((e) => e.textContent)"""
+# 휴대폰이 60Hz 로 보내는 움직임을 흉내 낸다. knocks 는 두드리는 때(ms)
+MOTION = """(knocks) => { const start = performance.now();
+  const timer = setInterval(() => { const t = performance.now() - start;
+    const v = knocks.reduce((s, k) => s + (t < k ? 0 : 9 * Math.exp((k - t) / 16) * Math.cos((t - k) / 3.5)), 0);
+    const wave = 0.1 * Math.sin(t / 17);
+    dispatchEvent(new DeviceMotionEvent('devicemotion', { interval: 16,
+      accelerationIncludingGravity: { x: wave, y: 4 + wave + v * 0.2, z: 8.5 + wave + v } }));
+    if (t > 60000) clearInterval(timer); }, 16); }"""
 
 
 def go(page, path):
@@ -27,25 +35,33 @@ def clip(page):
 
 
 def alley(page):
-    """첫 화면: 두드리고, 열고, 남길 이름을 바꾸고, 목록을 담는다"""
+    """첫 화면: 두드리면 주인이 대답하고, 다 열면 모이고, 남길 이름을 바꿔 목록에 담는다"""
     go(page, "/")
     assert page.evaluate("getComputedStyle(document.body).backgroundColor") == "rgb(255, 255, 255)", "흰 화면"
+    told = page.locator("#told")
     doors = page.locator(".scene .unit")
     count = doors.count()
-    doors.nth(0).click()
-    expect(doors.nth(0)).to_have_class("unit knocked")
-    doors.nth(0).click()
-    expect(doors.nth(0)).to_have_class("unit")
-    doors.nth(1).focus()
+    lit = page.locator(".unit.lit")
+    expect(lit).to_have_attribute("data-name", "아고다")
+    page.click("#knock")  # 움직임 값이 오지 않는 휴대폰에서는 단추로 두드린다
+    expect(told).to_have_text("아고다는 부킹홀딩스 집입니다.")
+    expect(page.locator("#knock")).to_have_text("문 두드리기")
+    expect(page.locator(".talk b")).to_have_text("부킹홀딩스입니다")
+    lit.click()
+    expect(told).to_have_text("아고다, 부킹닷컴은 한집입니다. 주인은 부킹홀딩스입니다.")
+    mats = page.locator(".mat", has_text="부킹홀딩스")
+    expect(mats).to_have_count(2)
+    colors = mats.evaluate_all("(list) => list.map((e) => getComputedStyle(e).backgroundColor)")
+    assert colors[0] == colors[1], "한집은 신발 털개 색이 같다"
+    page.locator("[data-name=여기어때]").focus()
     page.keyboard.press("Enter")
-    doors.nth(3).click()
-    expect(page.locator("#hint")).to_have_text("2곳 두드림")
+    expect(told).to_have_text("여기어때는 같은 회사로 확인된 이름이 없습니다.")
     page.click("#open")
-    expect(page.locator(".count")).to_contain_text("문은 여섯")
-    expect(page.locator(".say")).to_contain_text("맞습니다")
+    expect(page.locator(".count")).to_contain_text("집은 다섯")
+    expect(page.locator(".say")).to_have_text("아고다, 부킹닷컴은 부킹홀딩스 집입니다.")
     expect(page.locator("#open")).to_be_hidden()
     expect(page.locator("#after")).to_be_visible()
-    assert page.locator(".house .unit").count() == count, "문이 모두 집으로 옮겨 갔는지"
+    expect(page.locator(".house .unit:visible")).to_have_count(count)  # 문이 모두 집으로 옮겨 가 보이는지
     said = page.locator("#say").inner_text()
     other = page.locator(".keep [aria-pressed=false]").first
     name = other.inner_text()
@@ -62,11 +78,99 @@ def alley(page):
     expect(page.locator("#my-list")).to_contain_text(name)
 
 
+def knock(page):
+    """휴대폰 뒷면 두드리기로 문을 끝까지 연다. PC 는 단추로만 연다"""
+    go(page, "/q/vehicles-accessories-best-general-2/")
+    if page.locator("#knock").inner_text() == "폰 두드려 열기":
+        page.evaluate(MOTION, [700, 900, 2600, 4200, 4440])
+        page.click("#knock")
+        expect(page.locator("#told")).to_contain_text("듣고 있습니다")
+        expect(page.locator("#told")).to_have_text("브이쿨은 이스트만 집입니다.")  # 똑똑
+        page.wait_for_timeout(1500)
+        expect(page.locator(".unit.open")).to_have_count(1)  # 똑 한 번으로는 열리지 않는다
+        expect(page.locator("#told")).to_have_text("브이쿨, 후퍼옵틱은 한집입니다. 주인은 이스트만입니다.")
+    while page.locator(".unit.lit").count():
+        page.click("#knock")
+    expect(page.locator(".count")).to_contain_text("집은 넷")
+    expect(page.locator(".house .unit.open")).to_have_count(6)
+
+
+def right(page):
+    """지금 골목에서 한집인 문을 전부 고른다"""
+    expect(page.locator(".scene[aria-busy]")).to_have_count(0)
+    slug = page.locator(".road").get_attribute("href").strip("/").split("/")[-1]
+    names = page.evaluate(
+        """async (slug) => { const { group } = await import('/j/core.mjs');
+        const doc = new DOMParser().parseFromString(await (await fetch(`/q/${slug}/`)).text(), 'text/html');
+        const data = JSON.parse(doc.querySelector('#d').textContent);
+        return group(data.top, data.owners).filter((h) => h.names.length > 1).flatMap((h) => h.names); }""",
+        slug,
+    )
+    for name in names:
+        page.locator(f'.unit[data-name="{name}"]').click()
+    expect(page.locator("#told")).to_have_text(f"{len(names)}곳을 골랐습니다.")
+    page.click("#open")
+    return slug
+
+
+def today(page):
+    """오늘의 골목: 날이 바뀌면 골목도 바뀌고, 이어 맞힌 날을 센다"""
+    page.clock.set_fixed_time("2027-02-01T12:00:00+09:00")
+    go(page, "/today/")
+    expect(page.locator("#day")).to_have_text("2월 1일")
+    first = right(page)
+    expect(page.locator(".say")).to_have_text("고른 문이 전부 맞았습니다.")
+    expect(page.locator("#streak")).to_contain_text("1일째")
+    page.clock.set_fixed_time("2027-02-02T12:00:00+09:00")
+    go(page, "/today/")
+    expect(page.locator("#day")).to_have_text("2월 2일")
+    assert right(page) != first, "골목이 바뀌었는지"
+    expect(page.locator("#streak")).to_contain_text("2일째")
+    page.clock.set_fixed_time("2027-02-03T12:00:00+09:00")
+    page.route("**/d/now.json", lambda r: r.abort())
+    go(page, "/today/")
+    expect(page.locator("#told")).to_contain_text("불러오지 못해")
+    page.unroute("**/d/now.json")
+    page.click("#again")
+    expect(page.locator("#day")).to_have_text("2월 3일")
+    expect(page.locator(".scene[aria-busy]")).to_have_count(0)
+    expect(page.locator("#told")).to_contain_text("같은 회사 같은 문")
+    page.click("#open")
+    expect(page.locator("#streak")).to_contain_text("다 맞히지 못했습니다")
+
+
+def day(page):
+    """하루: 한 번 두드리면 한 칸, 누르면 밤까지 이어서 간다. 도중에 멈출 수 있다"""
+    go(page, "/")
+    page.click('a[href="/day/"].btn')
+    page.wait_for_url("**/day/")
+    count = page.locator(".hours > li").count()
+    assert count > 5, "하루가 채워졌는지"
+    expect(page.locator("#after")).to_be_hidden()
+    page.click("#knock")  # 움직임 값이 오지 않는 휴대폰에서는 단추로 두드린다
+    expect(page.locator("#tally")).to_have_text("문 1 집 1")
+    page.click("#open")
+    expect(page.locator("#open")).to_have_text("멈추기")
+    expect(page.locator("#tally")).to_have_text("문 2 집 1")
+    page.click("#open")
+    expect(page.locator("#open")).to_have_text("이어서 보내기")
+    page.wait_for_timeout(900)
+    expect(page.locator(".hours .unit.open")).to_have_count(2)
+    page.click("#open")
+    expect(page.locator("#after")).to_be_visible(timeout=20000)
+    expect(page.locator(".hours .unit.open")).to_have_count(count)
+    expect(page.locator("#after .count")).to_contain_text("집은 하나")
+    expect(page.locator("#after .house .unit")).to_have_count(count)
+    owners = set(page.locator(".hours .mat").all_inner_texts())
+    assert len(owners) == 1, f"전부 한집인지 {owners}"
+
+
 def watch(page):
     """골목 지켜보기: 눌러 두면 첫 화면에 나온다"""
     go(page, "/q/ecommerce-shopping-best-general/")
     page.click("#open")
     expect(page.locator(".count")).to_contain_text("빈집 하나")
+    expect(page.locator(".house .unit:visible")).to_have_count(6)  # 하나도 두드리지 않고 모두 연 때
     expect(page.locator(".house .unit.shut")).to_have_count(1)
     page.click("#watch")
     expect(page.locator("#watch")).to_have_attribute("aria-pressed", "true")
@@ -111,6 +215,11 @@ def hand(page):
     page.click("#paste button.btn >> nth=0")
     expect(page.locator("#status")).to_contain_text("불러오지 못했습니다")
     page.unroute("**/d/names.json")
+    page.route("**/d/names.json", lambda r: (page.wait_for_timeout(3600), r.abort()))
+    page.click("#retry")
+    expect(page.locator("#status")).to_contain_text("느리게 오고 있습니다")
+    expect(page.locator("#status")).to_contain_text("불러오지 못했습니다")
+    page.unroute("**/d/names.json")
     page.click("#retry")
     expect(page.locator("#status")).to_contain_text("먼저 글을 붙여 넣어 주세요")
     expect(page.locator("#go")).to_be_disabled()
@@ -143,8 +252,8 @@ def around(page):
     go(page, "/gone/발란/")
     page.click("[data-copy]")
     assert "발란은 2026년 2월에 파산 선고를 받았으니" in clip(page), "옛 이름 문장 복사"
-    page.click("#sound")
-    expect(page.locator("#sound")).to_have_text("소리 켜기")
+    page.click("[data-sound]")
+    expect(page.locator("[data-sound]")).to_have_text("소리 켜기")
     for path in PAGES:
         go(page, path)
         over = page.evaluate("document.documentElement.scrollWidth - innerWidth")
@@ -179,7 +288,7 @@ def run(job):
 
 
 SCREENS = [(360, "light"), (360, "dark"), (1280, "light"), (1280, "dark")]
-JOBS = [(*s, step) for s in SCREENS for step in (alley, watch, paste, hand, around)]
+JOBS = [(*s, step) for s in SCREENS for step in (alley, knock, today, day, watch, paste, hand, around)]
 with ThreadPoolExecutor(5) as pool:
     results = list(pool.map(run, JOBS))
 for r in results:

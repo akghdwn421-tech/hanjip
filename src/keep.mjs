@@ -31,6 +31,19 @@ export const watch = {
   },
 };
 
+/** 오늘의 골목 기록: 마지막 날, 이어 맞힌 날 수, 가장 긴 기록. 같은 날 두 번째부터는 세지 않는다 */
+export const runs = {
+  add(day, won) {
+    const [last] = read('runs');
+    if (last?.day === day) return last;
+    const before = new Date(Date.parse(day) - 864e5).toISOString().slice(0, 10);
+    const streak = won ? (last?.day === before ? last.streak : 0) + 1 : 0;
+    const now = { day, streak, best: Math.max(last?.best || 0, streak) };
+    write('runs', [now]);
+    return now;
+  },
+};
+
 /** 지난번에 본 이름과 지금 이름의 차이 */
 export const change = (before, now) => ({
   come: now.filter((n) => !before.includes(n)),

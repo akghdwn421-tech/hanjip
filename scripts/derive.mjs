@@ -135,6 +135,15 @@ for (const { names: list } of heardNames) {
   for (const n of new Set(list)) if (!find(n, idx) && n.length < 16) others.set(n, (others.get(n) || 0) + 1);
 }
 
+// 하루: 시간마다 볼 질문은 사람이 data/day.json 에 적어 두고, 이번 주 여섯 이름은 여기서 붙인다
+const few = (o, top) => Object.fromEntries(top.map((n) => [n, o[n]]));
+const hours = json('data/day.json', []).map(({ q, ...hour }) => ({
+  ...hour,
+  q: q
+    .flatMap((slug) => all.filter((a) => a.slug === slug))
+    .map(({ slug, text, answers, top, n, gr }) => ({ slug, text, answers, top, n: few(n, top), gr: few(gr, top) })),
+}));
+
 const site = {
   ...(env.FIXTURE ? { fixture: true } : {}),
   week: state.week,
@@ -150,6 +159,7 @@ const site = {
     .sort((a, b) => b[1] - a[1])
     .map(([n, count]) => [n, count > 3 && n.length > 2]),
   records: Object.fromEntries([...records].map(([n, list]) => [n, [...list].sort((a, b) => b[1] - a[1])[0][0]])),
+  hours,
   alleys: picked.map(({ score, known, plain, twins: _, shut: __, ...a }) => a),
 };
 fs.writeFileSync(env.OUT || 'data/site.json', JSON.stringify(site, null, 1));

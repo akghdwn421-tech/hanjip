@@ -2,22 +2,24 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { cast, hash } from '../src/doors.mjs';
-import { alleys, BASE, old, owners, shutOf, site, slugOf } from '../src/pages/context.mjs';
+import { alleys, BASE, old, owners, recordOf, shutOf, site, slugOf } from '../src/pages/context.mjs';
 import { all, categories } from '../src/pages/areas.mjs';
+import { everyday } from '../src/pages/day.mjs';
 import { home } from '../src/pages/home.mjs';
 import { brands, companies } from '../src/pages/homes.mjs';
 import { alone, each, index } from '../src/pages/old.mjs';
 import { about, check, missing, news } from '../src/pages/others.mjs';
 import { unit } from '../src/pages/parts.mjs';
 import { questions } from '../src/pages/question.mjs';
-import { shell } from '../src/pages/shell.mjs';
+import { shell, slim } from '../src/pages/shell.mjs';
+import { days, today } from '../src/pages/today.mjs';
 
 if (site.fixture) throw new Error('연습 자료로는 배포본을 만들지 않는다');
 
 // 브라우저로 보내는 파일
-const SCRIPTS = 'app ask bits check core doors gone houses keep read result scene sound ui'.split(' ');
+const SCRIPTS = 'app ask bits check core doors gone houses keep read result scene sound tap today ui voice'.split(' ');
 const code = SCRIPTS.map((name) => [name, fs.readFileSync(`src/${name}.mjs`, 'utf8')]);
-const css = ['page', 'style'].map((name) => fs.readFileSync(`src/${name}.css`, 'utf8')).join('\n');
+const css = slim(fs.readFileSync('src/page.css', 'utf8'));
 const version = hash(css + code.map(([, text]) => text).join('')).toString(36);
 
 const write = (file, text) => {
@@ -30,6 +32,8 @@ fs.rmSync('dist', { recursive: true, force: true });
 // 쪽
 const pages = [
   home(),
+  today(),
+  ...everyday(),
   ...questions(),
   ...categories(),
   all(),
@@ -61,8 +65,16 @@ const gone = old.map(({ n, d, find, only, knew, now, closed, paper, title, ask, 
   ask,
   href,
 }));
-write('d/names.json', JSON.stringify({ owners, others: site.others, gone, slug }));
-write('d/now.json', JSON.stringify({ week: site.week, top: Object.fromEntries(alleys.map((a) => [a.slug, a.top])) }));
+const record = Object.fromEntries(
+  Object.keys(slug)
+    .map((n) => [n, recordOf(n)])
+    .filter(([, url]) => url),
+);
+write('d/names.json', JSON.stringify({ owners, others: site.others, gone, slug, record }));
+write(
+  'd/now.json',
+  JSON.stringify({ week: site.week, days, top: Object.fromEntries(alleys.map((a) => [a.slug, a.top])) }),
+);
 
 // 모양과 코드. 파일 이름이 그대로라 주소 뒤에 판 번호를 붙여 옛것이 남지 않게 한다
 write('s.css', css);
@@ -85,7 +97,7 @@ function card({ title, names, houses, open, shut }) {
   const doors = names.map((n, i) => {
     const closed = shut === true || shut === n;
     return unit(n, 'g' + i, look, {
-      state: closed ? ' shut' : open || shut ? ' open' : '',
+      state: closed ? ' shut' : open || shut ? ' open' : ' ',
       note: closed ? notes[n] || old.find((g) => g.n === n) : undefined,
     });
   });

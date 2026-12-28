@@ -1,16 +1,20 @@
 // 세어 보기, 이사 소식, 자료와 기준, 없는 쪽
 import fs from 'node:fs';
-import { day, escape as esc, josa } from '../core.mjs';
-import { GENRANK, genrank, moves, ordered, owners, REPO, site, WEEK } from './context.mjs';
+import { day, escape as esc, group, josa } from '../core.mjs';
+import { GENRANK, genrank, idx, moves, ordered, owners, REPO, site, WEEK } from './context.mjs';
 import { moveList, signs } from './parts.mjs';
 
 // 처음 온 사람이 눌러 볼 글: GenRank.com 이 받은 실제 답 하나의 앞부분
 const sample = JSON.parse(fs.readFileSync('data/sample.json', 'utf8'));
+/** 공유 그림에 세울 문 */
+const picture = (title, names, open) => ({ title, names, houses: group(names, owners, idx), open });
 
 export const check = () => ({
   url: '/check/',
   title: '비교하던 이름은 몇 회사인가',
   desc: 'AI 답을 통째로 붙여 넣거나 견적 받은 곳을 적으면 같은 회사끼리 묶고, 문 닫은 곳을 가려냅니다. 넣은 글은 브라우저 밖으로 나가지 않습니다.',
+  og: '/og/check.png',
+  share: picture('비교하던 이름은 몇 회사', ['아고다', '부킹닷컴', '여기어때']),
   body: `<div id="check"><section class="first"><h1>비교하던 이름 세어 보기</h1>
 <p class="lead">AI 답을 통째로 붙여 넣으면 이름을 찾아 같은 회사끼리 묶고, 없어진 이름을 가려냅니다. 이름만 쉼표로 적어도 됩니다. 넣은 글은 이 브라우저 밖으로 나가지 않습니다.</p>
 <form class="paste" id="paste"><label class="sr" for="answer">AI 답이나 이름</label><textarea id="answer" placeholder="아고다, 부킹닷컴, 여기어때"></textarea>
@@ -28,6 +32,8 @@ export const news = () => ({
   url: '/moves/',
   title: '이사 소식: 주인이 바뀐 브랜드',
   desc: '최근 인수와 합병으로 주인이 바뀐 브랜드를 날짜와 근거로 정리했습니다.',
+  og: '/og/moves.png',
+  share: picture('뉴트로지나가 크리넥스 집으로', ['뉴트로지나', '리스테린', '아비노', '크리넥스', '좋은느낌'], true),
   body: `<section class="first"><h1>이사 소식</h1><p class="lead">인수와 합병으로 주인이 바뀐 이름입니다. 예전에 다른 회사라고 알고 있던 곳이 지금은 한집일 수 있습니다.</p>${moveList(moves)}</section>`,
 });
 

@@ -31,13 +31,15 @@ export const watch = {
   },
 };
 
+/** 하루 앞. 2027-01-01 -> 2026-12-31 */
+const before = (day) => new Date(Date.parse(day) - 864e5).toISOString().slice(0, 10);
+
 /** 오늘의 골목 기록: 마지막 날, 이어 맞힌 날 수, 가장 긴 기록. 같은 날 두 번째부터는 세지 않는다 */
 export const runs = {
   add(day, won) {
     const [last] = read('runs');
     if (last?.day === day) return last;
-    const before = new Date(Date.parse(day) - 864e5).toISOString().slice(0, 10);
-    const streak = won ? (last?.day === before ? last.streak : 0) + 1 : 0;
+    const streak = won ? (last?.day === before(day) ? last.streak : 0) + 1 : 0;
     const now = { day, streak, best: Math.max(last?.best || 0, streak) };
     write('runs', [now]);
     return now;
@@ -48,6 +50,28 @@ export const runs = {
 export const far = {
   get: (day) => read('far-' + day)[0] || 0,
   add: (day, doors) => write('far-' + day, [Math.max(doors, far.get(day))]),
+};
+
+/**
+ * 날마다 걸은 길: [{ day, end: { work: 8 }, live }]. end 는 하루(work, trip, kid)마다 무사히 지난 문의 수이고,
+ * live 는 그 길이 열린 날에 걸었다는 뜻이다. 지난 길을 나중에 걸으면 불은 켜지지만 이어 걸은 날로 세지 않는다
+ */
+export const walked = {
+  get: (day, id) => read('walked').find((w) => w.day === day)?.end[id],
+  add(day, id, doors, live) {
+    const list = read('walked');
+    const old = list.find((w) => w.day === day);
+    const end = { ...old?.end, [id]: Math.max(doors, old?.end[id] || 0) };
+    const now = { day, end, live: live || !!old?.live };
+    write('walked', [now, ...list.filter((w) => w !== old)].slice(0, 90));
+  },
+  /** 이어 걸은 날의 수. 오늘 아직 걷지 않았으면 어제까지 센다 */
+  streak(today) {
+    const days = new Set(read('walked').flatMap((w) => (w.live ? [w.day] : [])));
+    let n = 0;
+    for (let day = days.has(today) ? today : before(today); days.has(day); day = before(day)) n++;
+    return n;
+  },
 };
 
 /** 지난번에 본 이름과 지금 이름의 차이 */

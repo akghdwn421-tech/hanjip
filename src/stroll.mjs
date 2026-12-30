@@ -1,10 +1,10 @@
 // 또 만나면 끝: 문을 두드리면 주인이 대답한다. AI 여섯도 저마다 가장 먼저 추천한 문을 두드리며 같은 길을 걷는다.
 // 처음 만난 주인이면 다음 시간으로 넘어가고, 한 번 만난 주인을 또 만나면 그 자리에서 끝난다
-import { finale, heaven, lately, leaving, wall } from './board.mjs';
-import { cnt, escape as esc, josa, num } from './core.mjs';
+import { calendar, finale, heaven, leaders, leaving, wall } from './board.mjs';
+import { and, cnt, escape as esc, josa, num } from './core.mjs';
 import { clockText, dayText, sky } from './day.mjs';
 import { figure, nick } from './folk.mjs';
-import { far } from './keep.mjs';
+import { far, walked } from './keep.mjs';
 import { lay, rap, read, talk, wait } from './porch.mjs';
 import { creak } from './sound.mjs';
 import { kst } from './today.mjs';
@@ -15,6 +15,7 @@ import { favorite, odds, path, race, ranked, route, stroll, week } from './walk.
 const RED = '#c23a28'; // 또 만난 집 신발 털개
 const RUNS = 4000;
 const AGAIN = Symbol('새로 시작');
+const DATE = /^\d{4}-\d\d-\d\d$/; // 길 번호가 날짜면 그날 누구나 걸은 길이다
 
 /** root 는 하늘과 담이 든 칸, page 는 그 하루의 자료 { id, name, url, hours, homes, who, links, ais } */
 export function playWalk(root, page) {
@@ -24,7 +25,7 @@ export function playWalk(root, page) {
   const follow = $('#follow');
   const told = $('#told');
   const ask = told.textContent;
-  let seed, steps, hour, day, runners, voice, busy, over;
+  let seed, live, steps, hour, day, runners, voice, busy, over;
   let watching = false; // AI 여섯만 보내는 중인지
   let turn = 0;
 
@@ -69,6 +70,7 @@ export function playWalk(root, page) {
   function start(next, drawn = false) {
     turn++;
     seed = next;
+    live = seed === kst(); // 자정을 넘겨 끝내도 시작한 날의 길로 센다
     steps = path(hours, seed);
     hour = 0;
     day = stroll(steps, homes);
@@ -130,6 +132,7 @@ export function playWalk(root, page) {
   async function visit(unit) {
     if (busy) return;
     busy = true;
+    root.classList.remove('hint');
     const { name, kind } = unit.dataset;
     const again = (day.again = day.knock(name));
     const home = homes[name];
@@ -200,6 +203,10 @@ export function playWalk(root, page) {
       await still(read(calm ? 0 : 1700));
     }
     watching = false;
+    if (me && DATE.test(seed)) {
+      walked.add(seed, page.id, me.end, live);
+      drawWeek();
+    }
     show(me);
   }
 
@@ -237,7 +244,24 @@ export function playWalk(root, page) {
     const before = far.get(page.id);
     far.add(page.id, end);
     const best = before > end && `전에는 ${clockText(hours[Math.min(before, hours.length - 1)].t)}까지 갔습니다.`;
-    return [than, luck, best].filter(Boolean).join(' ');
+    return [than, luck, best, live && '내일 0시에 새 길이 열립니다.'].filter(Boolean).join(' ');
+  }
+
+  /** 이번 주 길: 걸은 날에는 불을 켜고, 이어 걸은 날과 내일 길까지 남은 시간을 적는다 */
+  function drawWeek() {
+    const date = kst();
+    const mine = (day) => walked.get(day, page.id);
+    $('#week').innerHTML = calendar(week(hours, homes, date), { date, steps: path(hours, date) }, page, mine);
+    const done = mine(date) !== undefined;
+    const n = walked.streak(date);
+    const kept = done
+      ? n > 1 && `${n}일째 이어 걷고 계십니다.`
+      : n && `${n > 1 ? `어제까지 ${n}일 이어` : '어제 길을'} 걸으셨습니다. 오늘 길을 걸으면 ${n + 1}일째입니다.`;
+    const left = Math.ceil((Date.parse(date) + 15 * 3600e3 - Date.now()) / 6e4); // 한국 자정까지 남은 분
+    const rest = [Math.floor(left / 60) && `${Math.floor(left / 60)}시간`, left % 60 && `${left % 60}분`];
+    $('#streak').textContent = [kept, `내일 길까지 ${rest.filter(Boolean).join(' ')} 남았습니다.`]
+      .filter(Boolean)
+      .join(' ');
   }
 
   /** 보낼 글: 걸은 사람마다 한 줄 */
@@ -266,17 +290,26 @@ export function playWalk(root, page) {
     if (watching) walking(ride());
   });
 
-  // 주소에 길 번호가 있으면 친구가 보낸 길이다. 없으면 오늘의 길로, 누구에게나 같다
-  const from = new URLSearchParams(location.search);
-  if (from.get('r')) {
-    const at = hours[Number(from.get('n'))];
-    const text = at ? `${clockText(at.t)}에 끝났습니다` : '밤까지 갔습니다';
-    $('#from').textContent = `친구가 보낸 길입니다.${from.has('n') ? ` 친구는 ${text}.` : ''}`;
+  /** 끝난 때를 한마디로 */
+  const reached = (end) => (end < hours.length ? `${clockText(hours[end].t)}에 끝났습니다` : '밤까지 갔습니다');
+  /** 오늘 길이 아니면 어떤 길인지 적는다. to 는 친구가 간 데까지의 문의 수다 */
+  function announce(walk, to) {
+    const day = DATE.test(walk) ? `${dayText(walk)} ` : '';
+    let text = `${day && to === null ? '' : '친구가 보낸 '}${day}길입니다.`;
+    if (to !== null) text += ` 친구는 ${reached(Number(to))}.`;
+    else if (day) {
+      const top = leaders(race(path(hours, walk), homes));
+      text += ` 그날은 ${josa(and(top.map((r) => nick(ais[r.ai]))), '이', '가')} 가장 멀리 가서 ${reached(top[0].end)}.`;
+    }
+    $('#from').innerHTML = `${esc(text)} <a href="${page.url}">오늘 길 걷기</a>`;
     $('#from').hidden = false;
   }
-  start(from.get('r') || kst(), true); // 첫 시간은 질문이 하나라 어느 길이든 서버가 그려 둔 문 그대로다
 
-  // 날마다 가장 멀리 간 AI. 쪽을 만든 날보다 오늘이 뒤면 다시 센다
-  const list = $('#lately');
-  if (list) list.innerHTML = lately(week(hours, homes, kst()), ais);
+  // 주소에 길 번호가 있으면 지난 길이나 친구가 보낸 길이다. 없으면 오늘의 길로, 누구에게나 같다
+  const from = new URLSearchParams(location.search);
+  const asked = from.get('r');
+  if (asked && (asked !== kst() || from.has('n'))) announce(asked, from.get('n'));
+  start(asked || kst(), true); // 첫 시간은 질문이 하나라 어느 길이든 서버가 그려 둔 문 그대로다
+  drawWeek();
+  setInterval(drawWeek, 6e4); // 남은 시간이 줄고, 자정이 지나면 오늘 문이 바뀐다
 }

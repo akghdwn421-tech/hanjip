@@ -112,7 +112,7 @@
 .folk svg,
 .race svg,
 .lane svg,
-.lately svg {
+.week svg {
   display: block;
   width: 100%;
   overflow: visible;
@@ -189,11 +189,121 @@
 .folk .rest svg {
   opacity: 0.5;
 }
+/* 이번 주 길: 지난 엿새와 오늘, 내일의 문. 걸은 날에는 불이 켜지고, 그날 가장 멀리 간 AI 가 문 앞에 선다 */
+.week {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  margin: 16px -16px 0;
+  padding: 14px 8px 0;
+  list-style: none;
+  text-align: center;
+  background: linear-gradient(#ded4c4 70px, #b8ad9b 70px 74px, #8f8778 74px 82px, #fff 82px);
+}
+.week a,
+.week li > span {
+  display: block;
+  text-decoration: none;
+}
+.week i {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  width: 34px;
+  height: 58px;
+  margin: 0 auto;
+  border: 3px solid #6e6154;
+  border-bottom: 0;
+  background: #8a5a36;
+}
+/* 손잡이 */
+.week i::after {
+  content: '';
+  position: absolute;
+  right: 3px;
+  top: 27px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #f2d36b;
+}
+.week i svg {
+  flex: none;
+  width: 18px;
+  margin: 0 -2px -5px;
+}
+.week .lit i {
+  background: linear-gradient(#fff6d2, #ffd451);
+}
+.week .lit i::after {
+  background: #8a5a36;
+}
+.week .now i {
+  border-color: var(--ink);
+}
+.week .now:not(.lit) i {
+  background: var(--sign);
+}
+.week .next i {
+  background: #b9b2a6;
+}
+.week b {
+  display: block;
+  margin-top: 13px;
+  font:
+    400 17px/1.2 DoHyeon,
+    sans-serif;
+}
+.week .now b {
+  color: var(--red);
+}
+.week small {
+  display: block;
+  font-size: 13px;
+  line-height: 1.3;
+  color: var(--sub);
+}
+.week .lit small {
+  color: var(--ink);
+  font-weight: 700;
+}
+/* 아직 아무 문도 두드리지 않았을 때: 문마다 차례로 똑똑 소리가 난다 */
+.hint .unit::after {
+  animation: invite 7.2s infinite;
+}
+.hint .unit:nth-child(2)::after {
+  animation-delay: 1.2s;
+}
+.hint .unit:nth-child(3)::after {
+  animation-delay: 2.4s;
+}
+.hint .unit:nth-child(4)::after {
+  animation-delay: 3.6s;
+}
+.hint .unit:nth-child(5)::after {
+  animation-delay: 4.8s;
+}
+.hint .unit:nth-child(6)::after {
+  animation-delay: 6s;
+}
+@keyframes invite {
+  0%,
+  17%,
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) rotate(-11deg) scale(1.3);
+  }
+  3%,
+  14% {
+    opacity: 1;
+    transform: translate(-50%, -50%) rotate(-11deg);
+  }
+}
 #met {
   display: flex;
   gap: 12px;
   align-items: baseline;
-  margin: 2px 0 0;
+  margin: 2px 0 26px;
 }
 #met p {
   flex: none;
@@ -268,6 +378,34 @@
   .folk small {
     font-size: 14px;
   }
+  .week {
+    margin: 18px 0 0;
+    padding: 18px 20px 0;
+    background: linear-gradient(#ded4c4 104px, #b8ad9b 104px 109px, #8f8778 109px 119px, #fff 119px);
+  }
+  .week i {
+    width: 52px;
+    height: 88px;
+    border-width: 4px;
+    border-bottom: 0;
+  }
+  .week i::after {
+    right: 5px;
+    top: 42px;
+    width: 7px;
+    height: 7px;
+  }
+  .week i svg {
+    width: 27px;
+    margin-bottom: -7px;
+  }
+  .week b {
+    margin-top: 17px;
+    font-size: 20px;
+  }
+  .week small {
+    font-size: 14.5px;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   .sky,
@@ -277,7 +415,12 @@
   }
   .crowd .me,
   .crowd .out,
-  #met .again {
+  #met .again,
+  .hint .unit::after {
     animation: none;
+  }
+  .hint .unit:first-child::after {
+    opacity: 1;
+    transform: translate(-50%, -50%) rotate(-11deg);
   }
 }

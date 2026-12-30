@@ -1,5 +1,5 @@
 // 또 만나면 끝: 하루마다 놀이 한 판, 셈한 결과, 모든 질문. 출근하는 날은 첫 화면(/)에 있고 나머지는 /walk/ 아래에 있다
-import { folk, heaven, lanes, lately, wall } from '../board.mjs';
+import { calendar, folk, heaven, lanes, wall } from '../board.mjs';
 import { and, escape as esc, josa, key, num } from '../core.mjs';
 import { clockText, sky } from '../day.mjs';
 import { cast } from '../doors.mjs';
@@ -52,7 +52,17 @@ const days = site.walks.map(({ id, name, hours }) => {
     return { ends, night: of100(ends.at(-1)), end: middle(ends), often, why: pairs[0] && cause(pairs[0]) };
   };
   return {
-    play: { id, name, url: URLS[id] || `/walk/${id}/`, hours, homes, who, links, ais: site.ais },
+    play: {
+      id,
+      name,
+      url: URLS[id] || `/walk/${id}/`,
+      week: WEEK.replace(/^\d+년 /, ''),
+      hours,
+      homes,
+      who,
+      links,
+      ais: site.ais,
+    },
     asks: hours.reduce((s, h) => s + h.q.length, 0),
     any: try100(),
     each: site.ais
@@ -72,32 +82,37 @@ const chips = (now) =>
     )
     .join('')}</ul>`;
 
-/** 놀이 한 판. head 는 제목과 설명이다 */
-export function game({ play }, head) {
-  const { hours, url } = play;
+/** 놀이 한 판과 이번 주 길. head 는 제목과 한 줄이다. 읽지 않고도 두드릴 수 있게 문을 바로 아래에 세운다 */
+export function game(day, head) {
+  const { play, any } = day;
+  const { hours, homes, url } = play;
   const steps = path(hours, TODAY);
   return `${wardrobe(site.ais)}<div id="head">${head}
-${days.length > 1 ? chips(url) : ''}
 <p class="say" id="from" hidden></p></div>
-<div class="walk" style="--sky:${sky(hours[0].t).sky}"><div class="sky">${heaven(steps, 0)}</div>
+<div class="walk hint" style="--sky:${sky(hours[0].t).sky}"><div class="sky">${heaven(steps, 0)}</div>
 <div class="scene" style="--m:6">${wall(steps[0], 0, play)}</div></div>
 ${folk(site.ais)}
-<div class="told"><p id="told" aria-live="polite">두드릴 문을 하나 고르세요.</p><button class="link" data-sound>소리 끄기</button></div>
+<div class="told"><p id="told" aria-live="polite">문을 누르면 주인이 대답합니다.</p><button class="link" data-sound>소리 끄기</button></div>
 <div id="met" hidden><p>만난 주인</p><ul></ul></div>
 <div id="result" hidden></div>
-<div class="bs"><button class="btn line" id="follow">AI 여섯만 보내기</button></div>
 <noscript><p class="lead">이 놀이는 자바스크립트를 켜야 할 수 있습니다. <a href="/walk/">놀이에 쓰는 질문과 이름</a>은 그대로 보실 수 있습니다.</p></noscript>
-<p class="src" id="src">출처: GenRank.com (${WEEK} 측정). 문은 AI가 많이 적은 이름 가운데 주인을 확인한 여섯 곳입니다. 문 앞에 선 사람은 그 문을 가장 먼저 적은 AI이고, 여섯을 하나도 적지 않은 AI는 쉽니다. 표지판을 누르면 그 질문이 열립니다.</p>`;
+<section class="daily"><h2>길은 0시마다 바뀝니다</h2>
+<p class="lead" id="streak">내일 0시에 새 길이 열립니다. 같은 날에는 누구나 같은 길을 걷습니다.</p>
+<ol class="week" id="week" aria-label="이번 주 길">${calendar(week(hours, homes, TODAY), { date: TODAY, steps }, play)}</ol>
+<p class="src">걸은 날에는 불이 켜집니다. 지난 문을 누르면 그날 길을 걷고, 그 앞에 선 AI가 그날 가장 멀리 갔습니다. 아무 문이나 두드리면 밤까지 가는 날은 100번에 ${any.night}번입니다.</p>
+${chips(url)}
+<div class="bs"><button class="btn line" id="follow">AI 여섯만 보내기</button></div>
+<p class="src" id="src">출처: GenRank.com (${WEEK} 측정). 문은 AI가 많이 적은 이름 가운데 주인을 확인한 여섯 곳입니다. 문 앞에 선 사람은 그 문을 가장 먼저 적은 AI이고, 같은 길을 함께 걷습니다. 표지판을 누르면 그 질문이 열립니다.</p></section>`;
 }
 
-/** 셈에 쓴 질문마다 GenRank.com 기록으로 가는 줄. 접어 둔다 */
-export const sources = ({ play: { hours }, asks }) => {
+/** 그 하루에 쓰는 질문마다 GenRank.com 기록으로 가는 줄. 접어 둔다 */
+export const sources = ({ play: { name, hours }, asks }) => {
   const links = hours.flatMap(({ q }) => q.map((x) => `<a href="${genrank.question(x.slug)}">${esc(x.text)}</a>`));
-  return `<details class="out"><summary class="link">셈에 쓴 GenRank.com 질문 ${asks}개</summary><p class="src">${links.join(', ')}</p></details>`;
+  return `<details class="out"><summary class="link">${esc(name)}에 쓰는 GenRank.com 질문 ${asks}개</summary><p class="src">${links.join(', ')}</p></details>`;
 };
 
-/** AI 여섯은 보통 어디까지 가나. more 는 끝에 붙일 줄이다 */
-export function fate(day, more = '') {
+/** AI 여섯은 보통 어디까지 가나 */
+export function fate(day) {
   const { play, each, any } = day;
   const [best, last] = [each[0], each.at(-1)];
   const name = ({ ai }) => nick(site.ais[ai]);
@@ -108,13 +123,8 @@ export function fate(day, more = '') {
   return `<section><h2>${hard ? '어느 AI 말만 따라도 같은 회사를 또 만납니다' : '어느 AI를 따라가느냐에 따라 끝나는 시각이 다릅니다'}</h2>
 <p class="lead">길을 10만 번 새로 뽑아 ${esc(play.name)}을 보내 보았습니다. AI마다 가장 먼저 추천한 문만 두드리게 하고, 보통 끝나는 시각에 세웠습니다. ${found}</p>
 ${lanes(each, play.hours, site.ais)}
-<p class="src">아무 문이나 두드리면 100번에 ${any.night}번 밤까지 갑니다. 이 놀이에 담은 질문 ${day.asks}개의 답(GenRank.com, ${WEEK} 측정)을 회사로 묶어 셈한 수이고, 어느 AI가 낫다는 뜻은 아닙니다.</p>${more}</section>`;
+<p class="src">아무 문이나 두드리면 100번에 ${any.night}번 밤까지 갑니다. 이 놀이에 담은 질문 ${day.asks}개의 답(GenRank.com, ${WEEK} 측정)을 회사로 묶어 셈한 수이고, 어느 AI가 낫다는 뜻은 아닙니다.</p></section>`;
 }
-
-/** 날마다 가장 멀리 간 AI */
-export const diary = ({ play: { hours, homes } }) => `<section><h2>날마다 가장 멀리 간 AI</h2>
-<p class="lead">길은 자정마다 바뀌고, 같은 날에는 누구나 같은 길을 걷습니다.</p>
-<ol class="lately" id="lately">${lately(week(hours, homes, TODAY), site.ais)}</ol></section>`;
 
 /** 시간마다 그때까지 끝나지 않은 하루가 100번에 몇 번인지. 밤으로 갈수록 집이 낮아진다 */
 function skyline({ play: { hours }, any: { ends } }) {
@@ -197,10 +207,9 @@ const one = (day) => ({
   share: share(day, title(day)),
   data: day.play,
   walk: true,
-  body: `${game(day, `<h1>${esc(day.play.name)}<br>같은 회사를 또 만나면 끝</h1>\n<p class="lead">${LEAD[day.play.id]} AI 여섯도 저마다 가장 먼저 추천한 문을 두드리며 같은 길을 걷습니다.</p>`)}
+  body: `${game(day, `<h1>${esc(day.play.name)}<br>같은 회사를 또 만나면 끝</h1>\n<p class="lead">${LEAD[day.play.id]}</p>`)}
 ${fate(day)}
 ${chance(day)}
-${diary(day)}
 ${asked(day)}
 ${days
   .filter((d) => d !== day)
@@ -218,6 +227,7 @@ const every = () => ({
   body: `<div id="head"><h1>또 만나면 끝</h1>
 <p class="lead">아침부터 밤까지 시간마다 문 하나만 두드립니다. 한 번 만난 주인을 또 만나면 그 자리에서 하루가 끝납니다. AI 여섯도 저마다 가장 먼저 추천한 문을 두드리며 같은 길을 걷습니다.</p></div>
 ${days.map(invite).join('\n')}
+${fate(work)}
 ${chance(work)}
 ${asked(work)}
 <section><h2>길을 뽑는 방법</h2>

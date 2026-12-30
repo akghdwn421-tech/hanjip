@@ -2,6 +2,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import test from 'node:test';
+import { calendar, leaders } from '../src/board.mjs';
 import { find, index, key } from '../src/core.mjs';
 import { ending, favorite, follow, middle, odds, path, race, ranked, route, stroll, week } from '../src/walk.mjs';
 
@@ -124,15 +125,32 @@ test('밤까지 가는 길: 앞에서 고른 문 때문에 막히면 앞의 문�
   }
 });
 
-test('지난 이레는 어제부터 거꾸로이고, 그날의 길 그대로다', () => {
+test('이번 주 길: 지난 엿새는 그날의 길 그대로이고, 걸은 날에만 불이 켜진다', () => {
   const { hours } = walks[0];
   const homes = homesOf(hours);
-  const days = week(hours, homes, '2027-01-02');
+  const today = '2027-01-02';
+  const days = week(hours, homes, today);
   assert.deepEqual(
     days.map((d) => d.date),
-    ['1월 1일', '12월 31일', '12월 30일', '12월 29일', '12월 28일', '12월 27일', '12월 26일'],
+    ['2026-12-27', '2026-12-28', '2026-12-29', '2026-12-30', '2026-12-31', '2027-01-01'],
   );
-  assert.deepEqual(days[1].runners, race(path(hours, '2026-12-31'), homes));
+  assert.deepEqual(days[4].runners, race(path(hours, '2026-12-31'), homes));
+  const top = leaders(days[4].runners);
+  assert.ok(top.length && days[4].runners.every((r) => r.end <= top[0].end));
+
+  const page = { url: '/', ais };
+  const draw = (mine) => calendar(days, { date: today, steps: path(hours, today) }, page, mine);
+  const cells = (html) => html.split('<li ').slice(1);
+  const blank = cells(draw());
+  assert.equal(blank.length, 8);
+  assert.ok(!blank.some((li) => li.startsWith('class="lit') || li.includes('now lit')));
+  assert.match(blank[4], /href="\/\?r=2026-12-31".*<b>31일<\/b>/);
+  assert.match(blank[6], /class="now"><a href="\/">.*오늘/);
+  assert.match(blank[7], /class="next"><span>.*내일/); // 내일 문은 눌리지 않는다
+  const some = cells(draw((day) => ({ '2026-12-31': 3, [today]: hours.length })[day]));
+  assert.match(some[4], /class="lit".*#f-me/);
+  assert.match(some[6], /class="now lit".*밤<br>까지/);
+  assert.equal(some.filter((li) => li.startsWith('class="lit"')).length, 1);
 });
 
 test('끝난 까닭을 적는다', () => {
@@ -178,8 +196,11 @@ test('문은 늘 여섯이고, 주인을 확인하지 않은 이름은 쓰지 �
 
 test('쪽에 적은 확률은 다른 주사위로 다시 셈해도 맞다', () => {
   for (const { id, name, hours } of walks) {
-    const html = fs.readFileSync(id === 'work' ? 'dist/index.html' : `dist/walk/${id}/index.html`, 'utf8');
-    const { homes } = JSON.parse(html.match(/<script type="application\/json" id="d">([\s\S]*?)<\/script>/)[1]);
+    // 출근하는 날의 놀이는 첫 화면에, 셈한 결과는 /walk/ 에 있다
+    const [game, html] = (id === 'work' ? ['', 'walk/'] : [`walk/${id}/`, `walk/${id}/`]).map((at) =>
+      fs.readFileSync(`dist/${at}index.html`, 'utf8'),
+    );
+    const { homes } = JSON.parse(game.match(/<script type="application\/json" id="d">([\s\S]*?)<\/script>/)[1]);
     assert.deepEqual(homes, homesOf(hours));
     const night = (choose) => odds((i) => path(hours, 'x' + i * 7), homes, 20000, choose).ends.at(-1) / 200;
     const said = Number(html.match(/아무 문이나 두드리면 100번에 (\d+)번 밤까지 갑니다/)[1]);

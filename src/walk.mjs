@@ -1,6 +1,6 @@
 // 또 만나면 끝: 시간마다 문 하나를 두드리고, 한 번 만난 주인을 또 만나면 하루가 끝난다.
 // 화면을 모르는 셈만 둔다. 쪽을 만들 때와 브라우저, 시험이 같은 파일을 쓴다
-import { clockText, dayText } from './day.mjs';
+import { clockText } from './day.mjs';
 import { hash } from './doors.mjs';
 
 /** 길 번호로 시간마다 질문을 하나씩 고른다. 번호가 같으면 누구에게나 같은 길이다 */
@@ -46,12 +46,12 @@ export function follow(steps, homes, ai) {
 export const race = (steps, homes) => steps[0].ask.first.map((_, ai) => follow(steps, homes, ai));
 export const ranked = (runners) => [...runners].sort((a, b) => b.end - a.end || a.ai - b.ai);
 
-/** 오늘 앞의 이레. 날마다 AI 여섯이 어디까지 갔는지 */
+/** 오늘 앞의 엿새, 먼저 지나간 날부터. 날마다 AI 여섯이 어디까지 갔는지 */
 export const week = (hours, homes, today) =>
-  Array.from({ length: 7 }, (_, i) => {
-    const date = new Date(Date.parse(today) - (i + 1) * 864e5).toISOString().slice(0, 10);
+  [6, 5, 4, 3, 2, 1].map((ago) => {
+    const date = new Date(Date.parse(today) - ago * 864e5).toISOString().slice(0, 10);
     const steps = path(hours, date);
-    return { date: dayText(date), steps, runners: race(steps, homes) };
+    return { date, steps, runners: race(steps, homes) };
   });
 
 /**

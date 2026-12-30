@@ -30,13 +30,13 @@ function crowd(here, ais) {
 }
 
 /** 담: AI 에게 한 질문이 적힌 표지판과 문 여섯. walking 은 그 AI 가 아직 걷고 있는지 알려 준다 */
-export function wall({ ask }, i, { homes, ais }, walking = () => true) {
+export function wall({ ask }, i, { homes, ais, week }, walking = () => true) {
   const look = looks(ask.names, homes);
   const doors = ask.names.map((n, j) => {
     const here = Object.keys(ais).filter((ai) => walking(ai) && favorite(ask, ai) === n);
     return knob(n, `s${i}_${j}`, look[j], '', crowd(here, ais));
   });
-  return `<a class="road" href="${genrank.question(ask.slug)}" target="_blank" rel="noopener"><q>${esc(ask.text)}</q><small>GenRank.com 질문, AI가 많이 적은 여섯 이름</small></a><div class="street">${doors.join('')}</div>`;
+  return `<a class="road" href="${genrank.question(ask.slug)}" target="_blank" rel="noopener"><q>${esc(ask.text)}</q><small>AI가 많이 적은 여섯 이름, GenRank.com ${week}</small></a><div class="street">${doors.join('')}</div>`;
 }
 
 /** 같은 길을 걷는 사람들: 나와 AI 여섯. 끝나면 이름에 줄이 그이고 끝난 시각이 적힌다 */
@@ -151,17 +151,48 @@ export function leaving(out, { ais, who }) {
   return `${names} ${owner}끝났습니다.`;
 }
 
-/** 지난 며칠 동안 날마다 가장 멀리 간 AI. days: [{ date: '12월 28일', runners, steps }] */
-export const lately = (days, ais) =>
-  days
-    .map(({ date, runners, steps }) => {
-      const [first, ...rest] = ranked(runners);
-      const top = [first, ...rest.filter((r) => r.end === first.end)];
-      const names = and(top.map((r) => esc(nick(ais[r.ai]))));
-      const when = first.again ? `${clockText(steps[first.end].t)}에 끝났습니다` : '밤까지 갔습니다';
-      return `<li><b>${date}</b><i>${top.map((r) => figure(r.ai)).join('')}</i><span>${names}<small>${when}</small></span></li>`;
-    })
-    .join('');
+/** 하루의 끝을 문 아래 두 줄로 적는다. 분은 뺀다 */
+const until = (steps, end) =>
+  end < steps.length
+    ? clockText(steps[end].t)
+        .replace(/ \d+분$/, '')
+        .replace(' ', '<br>')
+    : '밤<br>까지';
+const ended = (steps, end) => (end < steps.length ? `${clockText(steps[end].t)}에 끝났습니다` : '밤까지 갔습니다');
+
+/** 그날 가장 멀리 간 AI 들 */
+export const leaders = (runners) => ranked(runners).filter((r, _, [first]) => r.end === first.end);
+
+/**
+ * 이번 주 길: 지난 엿새와 오늘, 내일의 문. 지난 문 앞에는 그날 가장 멀리 간 AI 가 서 있고, 걸은 날에는 불이 켜진다.
+ * days 는 week 이 준 엿새, today 는 오늘 날짜와 길, mine 은 그날 내가 무사히 지난 문의 수를 준다
+ */
+export function calendar(days, today, { url, ais }, mine = () => undefined) {
+  const cell = ({ kind, to, people = [], name, when, said = '' }) => {
+    const inner = `<i>${people.map(figure).join('')}</i><b>${name}</b><small${said && ' aria-hidden="true"'}>${when}</small>${said && `<span class="sr">${said}</span>`}`;
+    return `<li class="${kind}">${to ? `<a href="${to}">${inner}</a>` : `<span>${inner}</span>`}</li>`;
+  };
+  const past = days.map(({ date, steps, runners }) => {
+    const top = leaders(runners);
+    const me = mine(date);
+    const went = me !== undefined;
+    return cell({
+      kind: went ? 'lit' : 'past',
+      to: `${url}?r=${date}`,
+      people: [...top.slice(0, went ? 1 : 2).map((r) => r.ai), ...(went ? ['me'] : [])],
+      name: `${Number(date.slice(8))}일`,
+      when: until(steps, went ? me : top[0].end),
+      said: went
+        ? `나는 ${ended(steps, me)}.`
+        : `${josa(and(top.map((r) => esc(nick(ais[r.ai])))), '이', '가')} 가장 멀리 가서 ${ended(steps, top[0].end)}.`,
+    });
+  });
+  const me = mine(today.date);
+  const now =
+    me === undefined ? { kind: 'now', when: '지금<br>열림' } : { kind: 'now lit', when: until(today.steps, me) };
+  const next = { kind: 'next', name: '내일', when: '0시에<br>열림' };
+  return [...past, cell({ ...now, to: url, people: ['me'], name: '오늘' }), cell(next)].join('');
+}
 
 /** AI 마다 보통 어디까지 가는지. rows: [{ ai, end, night, why }] 를 하루의 하늘 아래 줄 세운다. why 는 자주 끝난 까닭이다 */
 export function lanes(rows, hours, ais) {

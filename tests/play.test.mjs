@@ -4,7 +4,7 @@ import test from 'node:test';
 import { story, told } from '../src/bits.mjs';
 import { group, index } from '../src/core.mjs';
 import { clockText, course, sky } from '../src/day.mjs';
-import { runs } from '../src/keep.mjs';
+import { runs, walked } from '../src/keep.mjs';
 import { Knocks } from '../src/tap.mjs';
 import { kst, order, pick } from '../src/today.mjs';
 import { voices } from '../src/voice.mjs';
@@ -133,10 +133,41 @@ test('오늘의 골목은 한국 시간 자정에 바뀌고, 한 바퀴를 돌 �
   assert.equal(new Set(shown).size, days.length);
 });
 
-test('이어 맞힌 날을 센다. 같은 날 두 번은 세지 않고, 하루를 거르면 다시 하루다', () => {
+/** 비어 있는 브라우저 저장소 */
+function freshStore() {
   const kept = new Map();
   const value = { getItem: (k) => kept.get(k) ?? null, setItem: (k, v) => kept.set(k, v) };
   Object.defineProperty(globalThis, 'localStorage', { value, configurable: true });
+}
+
+test('이어 걸은 날을 센다. 오늘 아직이면 어제까지 세고, 지난 길을 나중에 걸은 날은 세지 않는다', () => {
+  freshStore();
+  assert.equal(walked.streak('2027-01-01'), 0);
+  walked.add('2026-12-30', 'work', 5, true);
+  walked.add('2026-12-31', 'trip', 3, true); // 어느 하루를 걸어도 그날은 걸은 날이다
+  assert.equal(walked.streak('2027-01-01'), 2);
+  walked.add('2027-01-01', 'work', 2, true);
+  assert.equal(walked.streak('2027-01-01'), 3);
+  assert.equal(walked.streak('2027-01-03'), 0); // 하루를 거르면 다시 처음부터
+  walked.add('2027-01-02', 'work', 9, false);
+  walked.add('2027-01-03', 'work', 1, true);
+  assert.equal(walked.streak('2027-01-03'), 1);
+  assert.equal(walked.get('2027-01-02', 'work'), 9);
+});
+
+test('같은 길을 여러 번 걸으면 가장 멀리 간 것이 남고, 하루마다 따로 적는다', () => {
+  freshStore();
+  walked.add('2027-01-01', 'work', 7, true);
+  walked.add('2027-01-01', 'work', 4, false);
+  walked.add('2027-01-01', 'kid', 2, false);
+  assert.equal(walked.get('2027-01-01', 'work'), 7);
+  assert.equal(walked.get('2027-01-01', 'kid'), 2);
+  assert.equal(walked.get('2027-01-01', 'trip'), undefined);
+  assert.equal(walked.streak('2027-01-01'), 1);
+});
+
+test('이어 맞힌 날을 센다. 같은 날 두 번은 세지 않고, 하루를 거르면 다시 하루다', () => {
+  freshStore();
   const add = (day, won) => runs.add(day, won).streak;
   assert.equal(add('2026-12-30', true), 1);
   assert.equal(add('2026-12-31', true), 2);

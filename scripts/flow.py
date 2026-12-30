@@ -166,9 +166,12 @@ def day(page):
     assert len(owners) == 1, f"전부 한집인지 {owners}"
 
 
+FAST = "{ const real = setTimeout; window.setTimeout = (f, ms, ...a) => real(f, ms / 12, ...a); }"
+
+
 def walk(page):
     """첫 화면의 놀이: 처음 만난 주인이면 다음 시간으로, 또 만나면 끝. 결과를 보내면 같은 길을 걷는다"""
-    page.add_init_script("{ const real = setTimeout; window.setTimeout = (f, ms, ...a) => real(f, ms / 12, ...a); }")
+    page.add_init_script(FAST)
     go(page, "/")
     expect(page.locator(".walk .crowd i")).to_have_count(6)  # AI 여섯이 저마다 먼저 추천한 문 앞에 서 있다
     data = page.evaluate("JSON.parse(document.querySelector('#d').textContent)")
@@ -218,6 +221,48 @@ def walk(page):
     expect(page.locator("#result details .rows li")).to_have_count(hours)  # 같은 회사 없이 밤까지 가는 길
     page.click("#other")
     expect(page.locator(".sky .t")).to_contain_text("오전 7시")
+
+
+def week(page):
+    """이번 주 길: 걸은 날에 불이 켜지고 이어 걸은 날을 센다. 지난 문을 누르면 그날 길을 걷는다"""
+    page.add_init_script(FAST)
+    note, lit, done = page.locator("#streak"), page.locator(".week .lit"), page.locator("#result")
+
+    def open_day(day):
+        page.clock.set_fixed_time(f"2027-02-{day:02}T12:00:00+09:00")
+        go(page, "/")
+
+    def play():
+        """첫 문만 두드리며 끝날 때까지 간다"""
+        for step in range(18):
+            expect(page.locator(".way .past")).to_have_count(step)
+            page.locator(".walk .unit").first.click()
+            page.wait_for_function("(n) => document.querySelectorAll('.way .past').length > n || !document.querySelector('#result').hidden", arg=step)
+            if done.is_visible():
+                return
+
+    open_day(1)
+    expect(page.locator(".week li")).to_have_count(8)
+    expect(note).to_have_text("내일 길까지 12시간 남았습니다.")
+    expect(page.locator(".walk.hint")).to_have_count(1)
+    play()
+    expect(page.locator(".walk.hint")).to_have_count(0)
+    expect(page.locator(".week .now.lit")).to_have_count(1)
+    expect(done).to_contain_text("내일 0시에 새 길이 열립니다.")
+    open_day(2)
+    expect(lit).to_have_count(1)
+    expect(note).to_contain_text("오늘 길을 걸으면 2일째입니다.")
+    play()
+    expect(note).to_contain_text("2일째 이어 걷고 계십니다.")
+    page.locator(".week a", has_text="31일").click()
+    expect(page.locator("#from")).to_contain_text("1월 31일 길입니다. 그날은")
+    play()
+    expect(lit).to_have_count(3)
+    expect(note).to_contain_text("2일째")  # 지난 길을 걸어도 이어 걸은 날은 늘지 않는다
+    page.click("#from a")
+    expect(page.locator("#from")).to_be_hidden()
+    open_day(4)
+    expect(note).to_have_text("내일 길까지 12시간 남았습니다.")  # 하루를 거르면 다시 처음부터
 
 
 def watch(page):
@@ -361,7 +406,7 @@ def run(job):
 
 
 SCREENS = [(360, "light"), (360, "dark"), (1280, "light"), (1280, "dark")]
-JOBS = [(*s, step) for s in SCREENS for step in (alley, knock, today, day, walk, watch, paste, hand, names, around)]
+JOBS = [(*s, step) for s in SCREENS for step in (alley, knock, today, day, walk, week, watch, paste, hand, names, around)]
 if len(sys.argv) > 1:  # 이름을 주면 그 단계만 본다
     JOBS = [job for job in JOBS if job[2].__name__ in sys.argv[1:]]
 with ThreadPoolExecutor(5) as pool:

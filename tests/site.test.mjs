@@ -90,6 +90,15 @@ test('옛 이름은 날짜, 근거, AI가 적은 말을 함께 보인다', () =>
   }
 });
 
+test('놀이가 있는 쪽은 제목과 한 줄 바로 아래가 문이다', () => {
+  for (const at of ['', 'walk/trip/', 'walk/kid/']) {
+    const { html } = pages.find((p) => p.file === `dist/${at}index.html`);
+    const before = html.slice(html.indexOf('</h1>'), html.indexOf('class="walk hint"'));
+    const text = words(before).replace(/\s+/g, ' ').trim();
+    assert.ok(text.length < 60 && !/<(a|button|ul|h2)\b/.test(before), `${at} ${text}`);
+  }
+});
+
 test('화면의 수는 자료의 수와 같다', () => {
   const home = words(pages.find((p) => p.file === 'dist/index.html').html);
   assert.ok(home.includes(`질문 ${many(site.questions)}개 가운데 ${site.twin}개에 한집이 있습니다`));
@@ -97,6 +106,7 @@ test('화면의 수는 자료의 수와 같다', () => {
   const alleys = words(pages.find((p) => p.file === 'dist/alleys/index.html').html);
   const [answers, twice] = ['answers', 'twice'].map((k) => site.models.reduce((s, m) => s + m[k], 0));
   assert.ok(alleys.includes(`AI 답 ${many(answers)}개 가운데 ${twice}개가 한 회사를 두 번 적었습니다`));
+  assert.ok(home.includes(`AI 답 ${many(answers)}개 가운데 ${many(twice)}개가 한 회사의 이름을 둘 이상`));
 });
 
 test('사이트맵은 색인할 쪽과 같다', () => {

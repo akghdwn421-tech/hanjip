@@ -199,7 +199,7 @@ export function playWalk(root, page) {
         lay(unit, ownerOf(unit.dataset.name), known.has(home) && (me.again || home !== me.met.at(-1).home) && RED);
         await still(wait(70));
       }
-      if (me.again) told.textContent += ' 털개가 붉은 문은 이미 만난 주인입니다.';
+      if (me.again) told.textContent += ' 발판이 붉은 문은 이미 만난 주인입니다.';
       await still(read(calm ? 0 : 1700));
     }
     watching = false;

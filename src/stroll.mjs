@@ -67,7 +67,7 @@ export function playWalk(root, page) {
     }
     knock(Number(unit.dataset.kind), 1);
     shake(unit);
-    point(point.at, 1000);
+    point(point.at, 1500); // 천천히 이어 두드려도 그 문이 열리게 기다린다
   }
   /** 두드림을 듣기 시작한다. 움직임 값을 볼 수 없으면 그 말을 지우고 손으로 누르게 둔다 */
   async function hear(how) {

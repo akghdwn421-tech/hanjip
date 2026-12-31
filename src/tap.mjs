@@ -1,21 +1,24 @@
 // 휴대폰 뒷면을 똑똑 두드리면 알아챈다. 마이크는 쓰지 않고 움직임 값만 보며, 값은 화면 밖으로 나가지 않는다
 
 /** 놀이를 하는 동안: 지하철의 흔들림을 두드림으로 듣지 않는다 */
-export const PLAY = { floor: 0.8, ratio: 4.6 };
+export const PLAY = { floor: 0.6, ratio: 4.6 };
 /** 묻지 않고 바로 듣는 안드로이드의 첫 화면: 첫 문이 열릴 때까지는 또렷한 두드림만 듣는다 */
-export const CAREFUL = { floor: 1.1, ratio: 5.5, table: true, later: PLAY };
+export const CAREFUL = { floor: 0.9, ratio: 5.5, table: true, later: PLAY };
+
+const WAIT = 600; // 두 번째 '똑'을 기다리는 시간(ms)
+const BRISK = 300; // 이보다 빨리 이어진 둘은 걸음일 리 없다
+const STEP = 1300; // 걸음이 멎고 이만큼 지나야 다시 듣는다
 
 /**
  * 움직임 값을 하나씩 받아 '똑'이면 1, 이어서 '똑똑'이면 2 를 준다. 아니면 0.
- * 두드림은 앞뒤로 튀었다가 바로 가라앉는다. 걷기는 천천히 바뀌고, 흔들기는 튄 채로 이어진다.
+ * 손에 든 폰을 두드리면 한 번 튀고 잠깐 출렁인다. 조용하다가 갑자기 튄 것만 두드림이고 뒤따르는 출렁임은 아니다.
  */
 export class Knocks {
   constructor(how = {}) {
-    Object.assign(this, { floor: 0.6, ratio: 4, gap: 620, fade: 45, shake: 0.65, along: 0.7, ...how });
+    Object.assign(this, { floor: 0.6, ratio: 4, ...how });
     this.noise = 0.2; // 평소 떨림
     this.pace = 17; // 값이 오는 사이(ms)
-    this.tail = 0; // 앞선 두드림이 남긴 울림
-    this.busy = 0; // 요즘 튄 비율. 흔드는 중이면 1 에 가깝다
+    this.recent = []; // 방금 지나간 값들이 튄 크기
     this.first = this.second = 0; // 두드린 시각
     this.deaf = -1e9; // 이때까지는 듣지 않는다
   }
@@ -23,6 +26,11 @@ export class Knocks {
   mute(until) {
     this.deaf = Math.max(this.deaf, until);
     this.first = this.second = 0;
+    this.walking = false;
+  }
+  /** 요 몇 밀리초 사이에 가장 크게 튄 값 */
+  loudest(at, within) {
+    return this.recent.reduce((most, [when, jump]) => (at - when < within ? Math.max(most, jump) : most), 0);
   }
   add(at, x, y, z) {
     const { before, when } = this;
@@ -34,33 +42,51 @@ export class Knocks {
     this.pace += (Math.min(at - when, 100) - this.pace) * 0.05;
     if (missed) return 0;
     const jump = Math.hypot(x - before[0], y - before[1], z - before[2]);
-    const limit = Math.max(this.floor, this.noise * this.ratio);
-    const rest = this.tail * Math.exp((when - at) / this.fade);
-    this.tail = Math.max(jump, rest);
+    const limit = Math.max(this.floor, this.noise * this.ratio); // 평소 떨림보다 또렷한 것만
     const loud = jump > limit;
-    this.busy += (loud - this.busy) * 0.09;
-    if (!loud) this.noise += (jump - this.noise) * 0.06;
-    if (at < this.deaf) return 0;
-    if (this.busy > this.shake) {
-      this.first = this.second = 0;
+    this.noise += (Math.min(jump, limit) - this.noise) * (loud ? 0.02 : 0.06);
+    const sudden = loud && jump > this.loudest(at, 80) * 1.5; // 출렁이던 끝이 아니라 새로 튀었다
+    this.recent = [...this.recent.filter(([t]) => at - t < 80), [at, jump]];
+    if (at < this.deaf) {
+      if (this.walking && loud) this.deaf = at + STEP;
       return 0;
     }
-    if (this.second) {
-      if (at - this.second < 90) return 0; // 흔들기의 시작일 수 있어 잠깐 더 본다
-      this.mute(at + 220);
-      if (this.table && z > 9.4 && Math.hypot(x, y) < 1) return 0; // 책상에 내려놓으며 튄 것이다
-      Object.assign(this, this.later);
-      return 2;
-    }
-    const straight = Math.abs(z - before[2]) > jump * this.along; // 뒷면을 두드리면 앞뒤로 튄다
+    if (this.second) return this.settle(at, jump);
+    const straight = Math.abs(z - before[2]) > jump * 0.7; // 뒷면을 두드리면 앞뒤로 튄다
     const since = at - this.first;
-    if (!loud || !straight || jump < rest * 1.6 || since < 85) return 0;
-    if (since <= this.gap) {
-      this.second = at;
+    if (!sudden || !straight || since < 85) return 0;
+    if (since > WAIT) {
+      this.first = at;
+      return 1;
+    }
+    this.second = at;
+    this.peak = jump;
+    this.calm = false;
+    return 0;
+  }
+  /** 두 번째 '똑' 뒤에 가라앉으면 똑똑이다. 튄 채로 이어지면 흔들기, 같은 사이로 셋째가 이어지면 걸음이다 */
+  settle(at, jump) {
+    const past = at - this.second;
+    const gap = this.second - this.first;
+    if (past < 60) this.peak = Math.max(this.peak, jump);
+    if (past < 90) return 0;
+    this.calm ||= this.loudest(at, 75) < this.peak / 2;
+    if (!this.calm) {
+      if (past > 200) this.mute(at + 220);
       return 0;
     }
-    this.first = at;
-    return 1;
+    if (gap > BRISK && past < gap * 1.25) {
+      if (jump > this.peak * 0.4) {
+        this.mute(at + STEP);
+        this.walking = true;
+      }
+      return 0;
+    }
+    this.mute(at + 220);
+    const [x, y, z] = this.before;
+    if (this.table && z > 9.4 && Math.hypot(x, y) < 1) return 0; // 책상에 내려놓으며 튄 것이다
+    Object.assign(this, this.later);
+    return 2;
   }
 }
 

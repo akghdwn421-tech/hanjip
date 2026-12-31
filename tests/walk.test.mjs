@@ -136,6 +136,11 @@ test('보낼 글은 같은 회사였던 두 이름으로 시작한다', () => {
     news({ met: [first, last], again: first }, who),
     '갑1과 갑2가 둘 다 갑회사입니다. 오후 3시 30분에 끝났습니다.',
   );
+  const head = { ...first, name: '갑회사' }; // 한쪽 이름이 곧 회사 이름이면 회사를 다시 적지 않는다
+  assert.equal(
+    news({ met: [head, last], again: head }, who),
+    '갑회사와 갑2가 같은 회사입니다. 오후 3시 30분에 끝났습니다.',
+  );
   assert.equal(
     news({ met: [last, { ...last, t: '20:00' }], again: last }, who),
     '갑2를 두 번 골라 저녁 8시에 끝났습니다.',

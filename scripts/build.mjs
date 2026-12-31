@@ -21,7 +21,7 @@ if (site.fixture) throw new Error('연습 자료로는 배포본을 만들지 �
 
 // 브라우저로 보내는 파일
 const SCRIPTS =
-  'app ask bits board check core day doors folk genrank gone houses keep porch read result scene sound stroll tap today ui voice walk'.split(
+  'app ask bits board card check core day doors folk genrank gone houses keep porch read result scene sound stroll tap today ui voice walk'.split(
     ' ',
   );
 const code = SCRIPTS.map((name) => [name, fs.readFileSync(`src/${name}.mjs`, 'utf8')]);
@@ -86,7 +86,8 @@ write(
 
 // 모양과 코드. 파일 이름이 그대로라 주소 뒤에 판 번호를 붙여 옛것이 남지 않게 한다
 write('s.css', css);
-for (const [name, text] of code) write(`j/${name}.mjs`, text.replace(/(from '\.\/\w+\.mjs)'/g, `$1?${version}'`));
+for (const [name, text] of code)
+  write(`j/${name}.mjs`, text.replace(/((?:from |import\()'\.\/\w+\.mjs)'/g, `$1?${version}'`));
 fs.cpSync('static', 'dist', { recursive: true });
 
 // 검색

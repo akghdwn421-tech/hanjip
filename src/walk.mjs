@@ -146,11 +146,14 @@ export function ending({ met, again }, who) {
   };
 }
 
+/** 두 이름이 한 회사라는 말. 한쪽이 곧 회사 이름이면 회사를 다시 적지 않는다 */
+export const bond = (names, owner) => (names.includes(owner) ? '같은 회사' : `둘 다 ${owner}`);
+
 /** 친구에게 보낼 첫 줄: 어떤 두 이름이 한 회사였는지 */
 export function news({ met, again }, who) {
   if (!again) return `문 ${met.length}개의 주인이 모두 달라 밤까지 갔습니다.`;
   const last = met.at(-1);
   const when = clockText(last.t);
   if (last.name === again.name) return `${josa(last.name, '을', '를')} 두 번 골라 ${when}에 끝났습니다.`;
-  return `${josa(again.name, '과', '와')} ${josa(last.name, '이', '가')} 둘 다 ${who[last.home]}입니다. ${when}에 끝났습니다.`;
+  return `${josa(again.name, '과', '와')} ${josa(last.name, '이', '가')} ${bond([again.name, last.name], who[last.home])}입니다. ${when}에 끝났습니다.`;
 }

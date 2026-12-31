@@ -9,7 +9,7 @@ import { house } from './houses.mjs';
 import { ending, favorite, ranked } from './walk.mjs';
 
 /** 문 모양은 이름마다, 방은 회사마다 정한다. 몇 시간 뒤에 다시 만나도 벽지와 살림이 같다 */
-function looks(names, homes) {
+export function looks(names, homes) {
   const kinds = cast(names.map((n) => ({ id: n, names: [n] })));
   return names.map((n) => ({ ...kinds.get(n), room: hash('room ' + homes[n]) % 64 }));
 }
@@ -134,7 +134,8 @@ export function finale({ me, runners, steps, picks, lead }, page) {
   return `<section class="first"><p class="count">${esc(title)}</p>${text ? `<p class="say">${esc(text)}</p>` : ''}
 ${lead ? `<p class="lead">${esc(lead)}</p>` : ''}</section>
 ${shown ? reunion(again, last, page) : ''}
-<div class="bs"><button class="btn" id="retry">${me ? '이 길 다시 걷기' : '나도 이 길 걷기'}</button><button class="btn line" id="other">다른 길로</button><button class="btn line" id="send">결과 보내기</button></div>
+<div class="bs"><button class="btn" id="retry">${me ? '이 길 다시 걷기' : '나도 이 길 걷기'}</button><button class="btn line" id="other">다른 길로</button><button class="btn line" id="send">결과 보내기</button><button class="btn line" id="picture" hidden></button></div>
+<figure class="card" id="card" hidden></figure>
 <section><h2>멀리 간 차례</h2>${standing(runners, me, steps, page)}</section>
 ${again ? askAgain(again, last, page) : ''}
 ${picks ? wayOut(picks, steps, page) : ''}

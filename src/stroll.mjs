@@ -1,6 +1,6 @@
 // 또 만나면 끝: 문을 두드리면 주인이 대답한다. AI 여섯도 저마다 가장 먼저 적은 문을 두드리며 같은 길을 걷는다.
 // 처음 만난 주인이면 다음 시간으로 넘어가고, 한 번 만난 주인을 또 만나면 그 자리에서 끝난다
-import { calendar, finale, heaven, leaders, leaving, walker, wall } from './board.mjs';
+import { calendar, finale, heaven, leaders, leaving, looks, walker, wall } from './board.mjs';
 import { and, cnt, escape as esc, josa, num } from './core.mjs';
 import { clockText, dayText, sky } from './day.mjs';
 import { figure, nick, PAL } from './folk.mjs';
@@ -9,7 +9,7 @@ import { lay, rap, read, shake, talk, wait } from './porch.mjs';
 import { buzz, creak, knock } from './sound.mjs';
 import { asks, canFeel, CAREFUL, listen, PLAY } from './tap.mjs';
 import { kst } from './today.mjs';
-import { $, $$, calm, copy, glide, share, toast } from './ui.mjs';
+import { $, $$, calm, copy, glide, picture, share, toast } from './ui.mjs';
 import { say, voices, wake } from './voice.mjs';
 import { favorite, news, odds, path, race, ranked, route, stroll, together, trace, week } from './walk.mjs';
 
@@ -267,10 +267,24 @@ export function playWalk(root, page) {
     $('#other').onclick = () => begin(Math.random().toString(36).slice(2, 8));
     const link = `${location.origin}${page.url}?r=${encodeURIComponent(seed)}${me ? `&d=${trace(me)}` : ''}`;
     $('#send').onclick = () => share(report(me), link);
+    if (me) frame(me);
     $$('[data-take]', box).forEach((b) => (b.onclick = () => copy($('#' + b.dataset.take).textContent)));
     box.tabIndex = -1;
     box.focus({ preventScroll: true });
     box.scrollIntoView({ block: 'start', behavior: glide });
+  }
+
+  /** 결과를 그림 한 장으로. 누르자마자 보낼 수 있게 끝난 때 미리 그려 둔다. 그리지 못하면 단추를 켜지 않는다 */
+  async function frame(me) {
+    const [button, spot] = [$('#picture'), $('#card')];
+    try {
+      const { paint, plan } = await import('./card.mjs');
+      const canvas = await paint(plan(me, page, (names) => looks(names, homes), seed));
+      const blob = await new Promise((done) => canvas.toBlob(done, 'image/png'));
+      picture(button, spot, canvas, blob, { name: `알고보니한집_${seed}.png`, alt: news(me, who) });
+    } catch (error) {
+      console.warn('결과 그림을 그리지 못했습니다', error);
+    }
   }
 
   /** 친구, AI 여섯, 아무 문이나 두드린 하루, 전에 걸은 날과 견준다 */

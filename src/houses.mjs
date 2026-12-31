@@ -23,10 +23,13 @@ const ROOF = [
 ];
 const TANK =
   '<svg class="tank" viewBox="0 0 60 54" aria-hidden="true"><path d="M10 54V44M50 54V44M30 54V44" stroke="#6e6554" stroke-width="4"/><rect x="5" y="12" width="50" height="34" rx="7" fill="#f0b429"/><path d="M5 24h50M5 35h50" stroke="#cf9112" stroke-width="2.6"/><ellipse cx="30" cy="12" rx="22" ry="6" fill="#ffd05c"/><rect x="24" y="4" width="12" height="7" rx="3" fill="#cf9112"/></svg>';
-/** 집 하나의 껍데기. inner 에 문들을 넣는다. empty 면 사는 사람이 없는 빈집이다 */
 /** 그 집 벽 색 */
 export const wallOf = (id) => BODY[(hash(id) >>> 5) % 8];
+/** 그 집 지붕. clip 은 쪽 안에서 겹치지 않는 번호, kind 를 주면 그 모양으로 그린다 */
+export const roofOf = (id, clip, kind = hash(id) % 4) =>
+  `<svg viewBox="0 0 300 58" preserveAspectRatio="none" aria-hidden="true">${ROOF[kind]().replaceAll('CID', clip)}</svg>`;
 
+/** 집 하나의 껍데기. inner 에 문들을 넣는다. empty 면 사는 사람이 없는 빈집이다 */
 export function house({ id, name, n, no, inner = '', href, empty = false }) {
   const h = hash(id);
   const roof = empty ? 2 : h % 4;
@@ -35,7 +38,7 @@ export function house({ id, name, n, no, inner = '', href, empty = false }) {
   const label = name
     ? `<span class="hname">${esc(name)}</span>`
     : `<span class="hname solo">${empty ? '빈집' : '단독주택'}</span>`;
-  const art = `<svg viewBox="0 0 300 58" preserveAspectRatio="none" aria-hidden="true">${ROOF[roof]().replaceAll('CID', clip)}</svg>`;
+  const art = roofOf(id, clip, roof);
   return `<div class="house${empty ? ' empty' : ''}" data-house="${esc(id)}" style="--n:${n};--wall:${wall}">
 <div class="roof">${roof === 2 && !empty ? TANK : ''}${art}${href ? `<a href="${esc(href)}">${label}</a>` : label}</div>
 <div class="body">${inner}</div></div>`;

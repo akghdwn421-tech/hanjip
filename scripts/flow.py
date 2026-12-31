@@ -210,6 +210,24 @@ def walk(page):
     link = sent[-1]
     assert "/?r=" in link and "&d=" in link, link
     assert first in sent[0] and again in sent[0] and "입니다" in sent[0], sent  # 같은 회사였던 두 이름이 첫 줄에 온다
+    with page.expect_download() as got:
+        page.get_by_role("button", name="그림 저장").click()  # 결과를 그림 한 장으로
+    with open(got.value.path(), "rb") as f:
+        png = f.read()
+    assert png[1:4] == b"PNG" and png[16:24] == b"\0\0\x04\x38\0\0\x05\x46" and len(png) > 50000, len(png)  # 1080 x 1350
+    page.evaluate("""() => { navigator.canShare = () => true;
+      navigator.share = async ({ files: [f] }) => { window.sent = f.type + ' ' + f.name; }; }""")
+    page.click("#retry")
+    play(True)
+    page.get_by_role("button", name="그림 보내기").click()  # 공유 창이 파일을 받는 휴대폰
+    assert page.evaluate("window.sent").startswith("image/png 알고보니한집_"), page.evaluate("window.sent")
+    page.evaluate("""() => { navigator.canShare = navigator.share = undefined;
+      Object.defineProperty(navigator, 'userAgent', { get: () => 'Android KAKAOTALK 25.9.1' }); }""")
+    page.click("#retry")
+    play(True)
+    page.get_by_role("button", name="그림 보기").click()  # 내려받지 못하는 카톡 안 브라우저
+    expect(page.locator("#card img")).to_have_js_property("naturalWidth", 1080)
+    expect(page.locator("#card")).to_contain_text("그림을 길게 누르면 저장할 수 있습니다.")
     page.click("#retry")
     expect(page.locator("#result")).to_be_hidden()
     expect(page.locator(".sky .t")).to_contain_text("오전 7시")

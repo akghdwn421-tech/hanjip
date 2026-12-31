@@ -119,6 +119,8 @@ function arch(n) {
   };
 }
 const KIND = [gate, wood, apt, shop, hanok, arch];
+/** 문짝과 차양 그림만. 결과 그림(card.mjs)이 쓴다 */
+export const face = (kind, tint) => KIND[kind](tint);
 
 // ── 방: 벽지와 살림 하나. 한집이면 벽지도 살림도 같다 ──
 const PAPER = [

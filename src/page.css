@@ -126,6 +126,24 @@ section.first {
     min-width: 200px;
   }
 }
+/* 앱 안 브라우저에서 펼쳐 보이는 결과 그림 */
+.card {
+  margin: 14px 0 0;
+  text-align: center;
+  scroll-margin-top: 12px;
+}
+.card img {
+  display: block;
+  width: 100%;
+  max-width: 420px;
+  height: auto;
+  margin: 0 auto;
+  border: 1px solid var(--line);
+}
+.card figcaption {
+  margin: 10px 0 0;
+  font-size: 15px;
+}
 .signs {
   list-style: none;
   margin: 18px 0 0;
@@ -765,7 +783,8 @@ a.dot:hover {
     400 clamp(15px, calc(var(--u) * 0.175), 19px)/1.2 DoHyeon,
     sans-serif;
 }
-#result .bs + section {
+#result .bs + section,
+#result .card + section {
   margin-top: 32px;
 }
 .race {

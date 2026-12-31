@@ -84,7 +84,7 @@
 .walk.dark .scene {
   box-shadow: inset 0 0 0 999px rgba(38, 44, 82, 0.42);
 }
-/* 그 문을 가장 먼저 추천한 AI 들. 문 아래쪽에 겹쳐 서고, 수가 많을수록 바짝 붙는다 */
+/* 그 문을 가장 먼저 적은 AI 들. 문 아래쪽에 겹쳐 서고, 수가 많을수록 바짝 붙는다 */
 .crowd {
   position: absolute;
   z-index: 3;

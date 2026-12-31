@@ -35,7 +35,7 @@ export function openUnit(name, id, look, to, paper) {
 export function street(alley) {
   const look = cast(alley.houses);
   const units = alley.top.map((n, i) => unit(n, 'u' + i, look, { note: alley.shut[n] }));
-  return `<div class="scene" data-play style="--m:${alley.top.length}"><a class="road" href="${genrank.question(alley.slug)}" target="_blank" rel="noopener"><q>${esc(alley.text)}</q><small>AI가 많이 적은 ${cnt(alley.top.length)} 곳, GenRank.com ${WEEK.replace(/^\d+년 /, '')}</small></a><div class="street">${units.join('')}</div><div class="homes" hidden></div></div>`;
+  return `<div class="scene" data-play style="--m:${alley.top.length}"><a class="road" href="${genrank.question(alley.slug)}" target="_blank" rel="noopener"><q>${esc(alley.text)}</q><small>AI 답에 많이 나온 ${cnt(alley.top.length)} 곳, GenRank.com ${WEEK.replace(/^\d+년 /, '')}</small></a><div class="street">${units.join('')}</div><div class="homes" hidden></div></div>`;
 }
 
 const color = (a) => (Object.keys(a.shut).length ? ' class="shut"' : a.twins ? '' : ' class="same"');
@@ -149,7 +149,7 @@ export function windows() {
   const answers = site.models.reduce((s, m) => s + m.answers, 0);
   const worst = ordered.filter((a) => a.by.some((x) => x.twice)).slice(0, 5);
   return `<section><h2>AI 답 ${many(answers)}개 가운데 ${twice}개가 한 회사를 두 번 적었습니다</h2>
-<p class="lead">창 하나가 답 하나입니다. 불 켜진 창은 주인이 같은 이름을 둘 이상 다른 곳처럼 적은 답입니다. 같은 회사라고 알아챌 말이 한마디라도 있는 답은 ${site.models.reduce((s, m) => s + m.told, 0)}개입니다. 이름만 봐도 한 회사인 경우(KT와 KT M모바일)는 세지 않았습니다. <a href="/versus/">비교하라더니 한집</a></p>
+<p class="lead">창 하나가 답 하나입니다. 불 켜진 창은 주인이 같은 이름을 둘 이상 다른 곳처럼 적은 답입니다. 같은 회사라고 알아챌 말이 있는 답은 ${site.models.reduce((s, m) => s + m.told, 0)}개입니다. 이름만 봐도 한 회사인 경우(KT와 KT M모바일)는 세지 않았습니다. <a href="/versus/">비교하라더니 한집</a></p>
 <ul class="blocks">${site.models.map(building).join('')}</ul>
 <p class="src">그런 답이 나온 GenRank.com 질문: ${worst.map((a) => `<a href="${genrank.question(a.slug)}">${esc(a.label)}</a>`).join(', ')} 등 (질문 ${many(site.questions)}개, ${WEEK} 측정). 회사로 묶어 센 수는 이 사이트의 계산입니다.</p></section>`;
 }

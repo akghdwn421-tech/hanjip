@@ -107,8 +107,8 @@ test('화면의 수는 자료의 수와 같다', () => {
   const [answers, twice, told] = ['answers', 'twice', 'told'].map((k) => site.models.reduce((s, m) => s + m[k], 0));
   assert.ok(alleys.includes(`AI 답 ${many(answers)}개 가운데 ${twice}개가 한 회사를 두 번 적었습니다`));
   assert.ok(home.includes(`답 ${many(answers)}개 가운데 ${many(twice)}개가 한 회사의 이름을 둘 이상`));
-  assert.ok(home.includes(`그중 ${twice - told}개는 같은 회사라는 말을 한마디도 적지 않았습니다`));
-  assert.ok(alleys.includes(`알아챌 말이 한마디라도 있는 답은 ${told}개입니다`));
+  assert.ok(home.includes(`그중 ${twice - told}개에는 같은 회사라고 알아챌 말이 없었습니다`));
+  assert.ok(alleys.includes(`알아챌 말이 있는 답은 ${told}개입니다`));
 });
 
 test('비교하라더니 한집: AI 가 적은 문장이 글자 그대로 실려 있고 질문 원문으로 이어진다', () => {

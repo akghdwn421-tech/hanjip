@@ -55,6 +55,27 @@ export function versus(text, names, owner) {
     .trim();
 }
 
+/** 특징, 대표 모델처럼 딱지로 시작하는 줄. 바로 위에서 이름을 적은 줄에 딸려 있다 */
+const LABEL = /^(?:[-•*]\s*)?(?:주요 |추천 |대표 )?(?:특징|설명|소개|장점|강점|이유|모델|제품|가격대?)\s*[:：]/;
+/** 한 이름을 다른 이름의 무엇이라고 소개한 줄. 점핏: 사람인이 운영하는 서비스, 탐사: 쿠팡의 PB 브랜드, 튜더: 롤렉스의 동생 브랜드 */
+function kin(text, each) {
+  let head = '';
+  for (const line of body(text).split(/\n+/)) {
+    if (!line.trim()) continue;
+    if (!LABEL.test(line.trim())) head = line;
+    for (const a of each) {
+      const named = new RegExp(any(a), 'i').exec(head.slice(0, 40));
+      const rest = named && (head === line ? line.slice(named.index + named[0].length) : line);
+      if (!rest) continue;
+      const other = any(each.filter((b) => b !== a).flat());
+      const run = `(?:이|가|에서)\\s*(?:직접\\s*)?(?:운영|만든|만드는|내놓은|선보인|개발)`;
+      const own = `(?:의|에\\s*속한)\\s*(?:[가-힣]+\\s+){0,2}(?:PB|세컨드|서브|동생|하위|자체)?\\s*(?:브랜드|버전)`;
+      if (new RegExp(`${other}(?:사|\\s*그룹)?\\s*(?:${run}|${own})`, 'i').test(rest)) return line.trim();
+    }
+  }
+  return null;
+}
+
 /**
  * text 는 답 원문, names 는 그 답이 적은 한 회사의 이름들, owner 는 회사 표의 그 회사다.
  * 같은 회사라는 말이 있거나, 한 이름이 다른 이름에 딸려 적혔거나, 이름 둘 이상에 저마다 회사 이름이 붙었으면
@@ -83,6 +104,8 @@ export function ties(text, names, owner) {
   const plainly =
     first((l) => same.test(l)) || first((l) => merged.test(l) && spots.filter((s) => s.test(l)).length > 1);
   if (plainly) return plainly;
+  const kind = kin(text, each);
+  if (kind) return kind;
 
   // 한 이름이 다른 이름에 딸려 있다: 카카오VX (프렌즈 스크린), 코스트코 커클랜드, CJ제일제당의 해찬들
   for (const a of each) {

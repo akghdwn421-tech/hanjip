@@ -40,7 +40,7 @@ function moments() {
   });
   const { answers, twice, silent } = silence;
   return `<section><h2>견적이나 예약을 비교하기 전에도 두드려 봅니다</h2>
-<p class="lead">AI는 주인이 같은 두 곳을 서로 비교해 보라고 적기도 합니다. 답 ${many(answers)}개 가운데 ${many(twice)}개가 한 회사의 이름을 둘 이상 적었고, 그중 ${silent}개는 같은 회사라는 말을 한마디도 적지 않았습니다. 같은 집은 한 곳으로 세고, 빈자리에 다른 회사를 넣어 비교하시면 됩니다.</p>
+<p class="lead">AI는 주인이 같은 두 곳을 서로 비교해 보라고 적기도 합니다. 답 ${many(answers)}개 가운데 ${many(twice)}개가 한 회사의 이름을 둘 이상 적었고, 그중 ${silent}개에는 같은 회사라고 알아챌 말이 없었습니다. 같은 집은 한 곳으로 세고, 빈자리에 다른 회사를 넣어 비교하시면 됩니다.</p>
 <ul class="moments">${rows.join('')}</ul>
 <p class="src"><a href="/versus/">비교하라더니 한집, 전부 보기</a> (출처: GenRank.com, ${WEEK} 측정)</p></section>`;
 }
@@ -56,7 +56,7 @@ export function home() {
   const lost = lostOf(work);
   const body = `${game(
     work,
-    `<h1>AI가 추천한 것만 쓰는 하루<br>같은 회사를 또 만나면 끝</h1>
+    `<h1>AI가 추천한 것만 쓰는 하루<br>이름이 달라도 같은 회사면 끝</h1>
 <p class="lead">출근길 지하철에서 <span class="phone">폰 뒤를 <b>똑똑</b> 두드려 보세요.</span> <span class="pc">오늘 하루를 먼저 걸어 보세요.</span></p>`,
   )}
 ${moments()}
@@ -70,7 +70,7 @@ ${moments()}
 <noscript><p class="src">이 기능은 자바스크립트를 켜야 쓸 수 있습니다.</p></noscript></section>
 ${glimpse()}
 <section><h2>질문 ${many(site.questions)}개 가운데 ${site.twin}개에 한집이 있습니다</h2>
-<p class="lead">${site.cats.length}개 분야의 질문마다 AI가 가장 많이 적은 여섯 이름을 회사로 다시 세었습니다. 골목을 고르면 문을 두드려 볼 수 있습니다.</p>
+<p class="lead">${site.cats.length}개 분야의 질문마다 AI 답에 가장 많이 나온 여섯 이름을 회사로 다시 세었습니다. 골목을 고르면 문을 두드려 볼 수 있습니다.</p>
 ${topics()}
 ${legend}${signs(ordered.slice(0, 6))}
 <div class="bs"><a class="btn line" href="/alleys/">골목 전부 보기</a><a class="btn line" href="/today/">오늘의 골목 맞히기</a></div></section>
@@ -84,7 +84,7 @@ ${sources(work)}`;
     url: '/',
     title: NAME,
     fullTitle: `${NAME}: AI가 추천한 것만 쓰는 하루`,
-    desc: `폰 뒤를 똑똑 두드리면 AI가 추천한 문이 열리고 주인이 대답합니다. 출근길에 먼저 걸어 보는 오늘 하루, 같은 회사를 또 만나면 끝입니다. 길은 0시마다 바뀌고, 아무 문이나 두드리면 100번에 ${lost}번은 밤까지 가지 못합니다.`,
+    desc: `폰 뒤를 똑똑 두드리면 AI가 추천한 문이 열리고 주인이 대답합니다. 출근길에 먼저 걸어 보는 오늘 하루, 이름이 달라도 같은 회사를 또 만나면 끝입니다. 길은 0시마다 바뀌고, 아무 문이나 두드리면 100번에 ${lost}번은 밤까지 가지 못합니다.`,
     ld: {
       '@context': 'https://schema.org',
       '@type': 'WebSite',

@@ -93,7 +93,7 @@ export function game(day, head) {
 <div class="scene" style="--m:6">${wall(steps[0], 0, play)}</div></div>
 <button class="btn" id="ear" hidden>폰 두드려 열기</button>
 ${folk(site.ais)}
-<div class="told"><p id="told" aria-live="polite">문을 누르면 주인이 대답합니다.</p><button class="link" data-sound>소리 끄기</button></div>
+<div class="told"><p id="told" aria-live="polite">문을 누르면 그 이름의 주인 회사가 대답합니다.</p><button class="link" data-sound>소리 끄기</button></div>
 <div id="met" hidden><p>만난 주인</p><ul></ul></div>
 <div id="result" hidden></div>
 <noscript><p class="lead">이 놀이는 자바스크립트를 켜야 할 수 있습니다. <a href="/walk/">놀이에 쓰는 질문과 이름</a>은 그대로 보실 수 있습니다.</p></noscript>
@@ -103,7 +103,7 @@ ${folk(site.ais)}
 <p class="src">걸은 날에는 불이 켜집니다. 지난 문을 누르면 그날 길을 걷고, 그 앞에 선 AI가 그날 가장 멀리 갔습니다. 아무 문이나 두드리면 밤까지 가는 날은 100번에 ${any.night}번입니다.</p>
 ${chips(url)}
 <div class="bs"><button class="btn line" id="follow">AI 여섯만 보내기</button></div>
-<p class="src" id="src">출처: GenRank.com (${WEEK} 측정). 문은 AI가 많이 적은 이름 가운데 주인을 확인한 여섯 곳입니다. 문 앞에 선 사람은 그 문을 가장 먼저 적은 AI이고, 같은 길을 함께 걷습니다. 표지판을 누르면 그 질문이 열립니다.</p></section>`;
+<p class="src" id="src">출처: GenRank.com (${WEEK} 측정). 문은 AI 답에 많이 나온 이름 가운데 주인을 확인한 여섯 곳입니다. 문 앞에 선 사람은 여섯 가운데 그 문을 가장 먼저 적은 AI이고, 같은 길을 함께 걷습니다. 표지판을 누르면 그 질문이 열립니다.</p></section>`;
 }
 
 /** 그 하루에 쓰는 질문마다 GenRank.com 기록으로 가는 줄. 접어 둔다 */
@@ -122,7 +122,7 @@ export function fate(day) {
     ? `밤까지 가장 자주 간 ${name(best)}도 100번에 ${best.night}번입니다.`
     : `밤까지 간 날은 ${josa(name(best), '이', '가')} 100번에 ${best.night}번으로 가장 많고, ${josa(name(last), '이', '가')} ${last.night}번으로 가장 적습니다.`;
   return `<section><h2>${hard ? '어느 AI 말만 따라도 같은 회사를 또 만납니다' : '어느 AI를 따라가느냐에 따라 끝나는 시각이 다릅니다'}</h2>
-<p class="lead">길을 10만 번 새로 뽑아 ${esc(play.name)}을 보내 보았습니다. AI마다 가장 먼저 추천한 문만 두드리게 하고, 보통 끝나는 시각에 세웠습니다. ${found}</p>
+<p class="lead">길을 10만 번 새로 뽑아 ${esc(play.name)}을 보내 보았습니다. AI마다 여섯 문 가운데 가장 먼저 적은 문만 두드리게 하고, 보통 끝나는 시각에 세웠습니다. ${found}</p>
 ${lanes(each, play.hours, site.ais)}
 <p class="src">아무 문이나 두드리면 100번에 ${any.night}번 밤까지 갑니다. 이 놀이에 담은 질문 ${day.asks}개의 답(GenRank.com, ${WEEK} 측정)을 회사로 묶어 셈한 수이고, 어느 AI가 낫다는 뜻은 아닙니다.</p></section>`;
 }
@@ -226,17 +226,17 @@ const every = () => ({
   og: '/og/walk.png',
   share: share(work, '또 만나면 끝'),
   body: `<div id="head"><h1>또 만나면 끝</h1>
-<p class="lead">아침부터 밤까지 시간마다 문 하나만 두드립니다. 한 번 만난 주인을 또 만나면 그 자리에서 하루가 끝납니다. AI 여섯도 저마다 가장 먼저 추천한 문을 두드리며 같은 길을 걷습니다.</p></div>
+<p class="lead">아침부터 밤까지 시간마다 문 하나만 두드립니다. 한 번 만난 주인을 또 만나면 그 자리에서 하루가 끝납니다. AI 여섯도 여섯 문 가운데 저마다 가장 먼저 적은 문을 두드리며 같은 길을 걷습니다.</p></div>
 ${days.map(invite).join('\n')}
 ${fate(work)}
 ${chance(work)}
 ${asked(work)}
 <section><h2>길을 뽑는 방법</h2>
-<p class="lead">날짜로 시간마다 질문을 하나씩 고릅니다. 자정마다 길이 바뀌고, 같은 날에는 누구나 같은 길을 걷습니다. 문은 AI가 많이 적은 이름 가운데 주인을 확인한 여섯 곳이고, 문을 닫은 곳과 두 회사가 반씩 가진 곳은 뺐습니다.</p>
+<p class="lead">날짜로 시간마다 질문을 하나씩 고릅니다. 자정마다 길이 바뀌고, 같은 날에는 누구나 같은 길을 걷습니다. 문은 AI 답에 많이 나온 이름 가운데 주인을 확인한 여섯 곳이고, 문을 닫은 곳과 두 회사가 반씩 가진 곳은 뺐습니다.</p>
 <div class="bs"><a class="btn line" href="/day/">한 회사 이름만으로 보낸 하루</a></div></section>`,
 });
 
 export const walks = () => [every(), ...days.slice(1).map(one)];
 /** 첫 화면의 공유 그림 */
-export const card = () => share(work, '같은 회사를 또 만나면 끝');
+export const card = () => share(work, '이름이 달라도 같은 회사면 끝');
 export { lostOf };

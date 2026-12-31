@@ -1,5 +1,6 @@
 // 또 만나면 끝: 시간마다 문 하나를 두드리고, 한 번 만난 주인을 또 만나면 하루가 끝난다.
 // 화면을 모르는 셈만 둔다. 쪽을 만들 때와 브라우저, 시험이 같은 파일을 쓴다
+import { josa } from './core.mjs';
 import { clockText } from './day.mjs';
 import { hash } from './doors.mjs';
 
@@ -45,6 +46,20 @@ export function follow(steps, homes, ai) {
 /** 같은 길을 걷는 AI 모두. 멀리 간 차례로 세우려면 ranked 를 쓴다 */
 export const race = (steps, homes) => steps[0].ask.first.map((_, ai) => follow(steps, homes, ai));
 export const ranked = (runners) => [...runners].sort((a, b) => b.end - a.end || a.ai - b.ai);
+
+/** 걸은 하루를 문 번호로 적는다. 시간마다 한 글자라 주소에 실어 보낸다 */
+export const trace = ({ met }) => met.map(({ ask, name }) => ask.names.indexOf(name)).join('');
+
+/**
+ * 친구가 걸은 하루(trace 로 적은 것)를 같은 길에 얹는다. 친구는 AI 들 뒤에 붙은 한 사람이 된다.
+ * 그 길에 없는 문이거나 끝나기 전에 그친 기록이면 null
+ */
+export function together(steps, homes, doors) {
+  const joined = steps.map((s, i) => ({ ...s, ask: { ...s.ask, first: [...s.ask.first, doors[i]] } }));
+  const { met, again } = follow(joined, homes, steps[0].ask.first.length);
+  const full = again ? met.length : steps.length;
+  return met.length === full && doors.length === full ? joined : null;
+}
 
 /** 오늘 앞의 엿새, 먼저 지나간 날부터. 날마다 AI 여섯이 어디까지 갔는지 */
 export const week = (hours, homes, today) =>
@@ -129,4 +144,13 @@ export function ending({ met, again }, who) {
     title,
     text: `${last.name} 주인은 ${who[last.home]}입니다. ${before} ${again.name} 문에서 이미 만났습니다.`,
   };
+}
+
+/** 친구에게 보낼 첫 줄: 어떤 두 이름이 한 회사였는지 */
+export function news({ met, again }, who) {
+  if (!again) return `문 ${met.length}개의 주인이 모두 달라 밤까지 갔습니다.`;
+  const last = met.at(-1);
+  const when = clockText(last.t);
+  if (last.name === again.name) return `${josa(last.name, '을', '를')} 두 번 골라 ${when}에 끝났습니다.`;
+  return `${josa(again.name, '과', '와')} ${josa(last.name, '이', '가')} 둘 다 ${who[last.home]}입니다. ${when}에 끝났습니다.`;
 }

@@ -3,7 +3,7 @@ import { instead, places } from './ask.mjs';
 import { and, escape as esc, josa } from './core.mjs';
 import { clockText, dial, sky } from './day.mjs';
 import { cast, door, hash, knob } from './doors.mjs';
-import { figure, nick } from './folk.mjs';
+import { figure, nick, PAL } from './folk.mjs';
 import { genrank } from './genrank.mjs';
 import { house } from './houses.mjs';
 import { ending, favorite, ranked } from './walk.mjs';
@@ -22,11 +22,12 @@ export function heaven(steps, i) {
 <ol class="way" aria-label="문 ${steps.length}개 가운데 ${i + 1}번째">${way.join('')}</ol>`;
 }
 
-/** 그 문을 가장 먼저 적은 AI 들이 문 앞에 서 있다 */
+/** 그 문을 가장 먼저 적은 AI 들과 그 문을 고른 친구가 문 앞에 서 있다 */
 function crowd(here, ais) {
   const names = and(here.map((ai) => esc(nick(ais[ai]))));
+  const picked = here.some((ai) => ais[ai] === PAL) ? '고른' : '먼저 적은';
   const people = here.map((ai) => `<i data-ai="${ai}">${figure(ai)}</i>`).join('');
-  return `<span class="crowd" style="--n:${here.length}" aria-hidden="true">${people}</span>${here.length ? `<span class="sr">${josa(names, '이', '가')} 먼저 추천한 문</span>` : ''}`;
+  return `<span class="crowd" style="--n:${here.length}" aria-hidden="true">${people}</span>${here.length ? `<span class="sr">${josa(names, '이', '가')} ${picked} 문</span>` : ''}`;
 }
 
 /** 담: AI 에게 한 질문이 적힌 표지판과 문 여섯. walking 은 그 AI 가 아직 걷고 있는지 알려 준다 */
@@ -36,14 +37,13 @@ export function wall({ ask }, i, { homes, ais, week }, walking = () => true) {
     const here = Object.keys(ais).filter((ai) => walking(ai) && favorite(ask, ai) === n);
     return knob(n, `s${i}_${j}`, look[j], '', crowd(here, ais));
   });
-  return `<a class="road" href="${genrank.question(ask.slug)}" target="_blank" rel="noopener"><q>${esc(ask.text)}</q><small>AI가 많이 적은 여섯 이름, GenRank.com ${week}</small></a><div class="street">${doors.join('')}</div>`;
+  return `<a class="road" href="${genrank.question(ask.slug)}" target="_blank" rel="noopener"><q>${esc(ask.text)}</q><small>AI 답에 많이 나온 여섯 이름, GenRank.com ${week}</small></a><div class="street">${doors.join('')}</div>`;
 }
 
 /** 같은 길을 걷는 사람들: 나와 AI 여섯. 끝나면 이름에 줄이 그이고 끝난 시각이 적힌다 */
+export const walker = (id, name) => `<li data-who="${id}">${figure(id)}<b>${esc(name)}</b><small></small></li>`;
 export const folk = (ais) =>
-  `<ul class="folk" id="folk" aria-label="같은 길을 걷는 사람들">${[['me', '나'], ...ais.map((m, ai) => [ai, nick(m)])]
-    .map(([id, name]) => `<li data-who="${id}">${figure(id)}<b>${esc(name)}</b><small></small></li>`)
-    .join('')}</ul>`;
+  `<ul class="folk" id="folk" aria-label="같은 길을 걷는 사람들">${walker('me', '나')}${ais.map((m, ai) => walker(ai, nick(m))).join('')}</ul>`;
 
 /** 또 만난 집: 먼저 두드린 문과 방금 두드린 문이 한 지붕 아래에 있다 */
 function reunion(first, last, { homes, who, links }) {

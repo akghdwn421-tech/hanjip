@@ -36,6 +36,9 @@ const nth = (model) => KNOWN.findIndex(([is]) => is.test(model));
 export const lineup = (models) =>
   [...new Set(models)].sort((a, b) => ((nth(a) + 99) % 99) - ((nth(b) + 99) % 99) || a.localeCompare(b));
 
+/** 친구가 보낸 길에서 AI 들 뒤에 붙는 사람 */
+export const PAL = '친구';
+
 /** Claude Haiku 5.5 -> Claude */
 export const nick = (model) => KNOWN[nth(model)]?.[1] || model;
 
@@ -43,5 +46,5 @@ export const nick = (model) => KNOWN[nth(model)]?.[1] || model;
 export const wardrobe = (models) =>
   `<svg class="wardrobe" aria-hidden="true">${person('me', '#d8432f', 'wool', '#9c2c1c')}${models
     .map((m, i) => person(i, ...(KNOWN[nth(m)] || [0, 0, '#8a7f74', 'short', '#5d5348']).slice(2)))
-    .join('')}</svg>`;
+    .join('')}${person(models.length, '#2c8c86', 'wool', '#1c625d')}</svg>`;
 export const figure = (id) => `<svg viewBox="0 -1.5 30 52.5" aria-hidden="true"><use href="#f-${id}"/></svg>`;

@@ -4,7 +4,22 @@ import fs from 'node:fs';
 import test from 'node:test';
 import { calendar, leaders } from '../src/board.mjs';
 import { find, index, key, solo } from '../src/core.mjs';
-import { ending, favorite, follow, middle, odds, path, race, ranked, route, stroll, week } from '../src/walk.mjs';
+import {
+  ending,
+  favorite,
+  follow,
+  middle,
+  news,
+  odds,
+  path,
+  race,
+  ranked,
+  route,
+  stroll,
+  together,
+  trace,
+  week,
+} from '../src/walk.mjs';
 
 const read = (file) => JSON.parse(fs.readFileSync('data/' + file, 'utf8'));
 const { walks, ais } = read('site.json');
@@ -83,6 +98,49 @@ test('AI 는 가장 먼저 적은 문만 두드리고, 적은 이름이 없는 �
     ranked([gap, second, late]).map((r) => r.ai),
     [1, 2, 0],
   );
+});
+
+test('친구가 보낸 길: 고른 문을 번호로 적어 보내면, 받은 쪽에서 친구가 AI 들과 나란히 걷는다', () => {
+  const walkBy = (...names) => {
+    const day = stroll(TWO, HOMES);
+    let again;
+    for (const name of names) again = day.knock(name);
+    return { met: day.met, again };
+  };
+  const lost = walkBy('갑1', '갑2');
+  assert.equal(trace(lost), '00');
+  const friend = race(together(TWO, HOMES, '00'), HOMES).at(-1);
+  assert.deepEqual([friend.ai, friend.end, friend.again.name], [3, 1, '갑1']);
+  assert.equal(race(together(TWO, HOMES, '01'), HOMES).at(-1).end, 2); // 밤까지 간 친구
+  for (const broken of ['', '0', '09', '010', '가나']) assert.equal(together(TWO, HOMES, broken), null, broken);
+  // 실제 길에서도 아무 문이나 고른 하루가 그대로 되살아난다
+  for (const { hours } of walks) {
+    const homes = homesOf(hours);
+    for (let seed = 0; seed < 40; seed++) {
+      const steps = path(hours, seed);
+      const day = stroll(steps, homes);
+      let again;
+      for (let i = 0; i < steps.length && !again; i++) again = day.knock(steps[i].ask.names[(seed * 7 + i * 5) % 6]);
+      const back = race(together(steps, homes, trace(day)), homes);
+      assert.equal(back.length, ais.length + 1);
+      assert.deepEqual(back.at(-1).met.map((m) => m.name), day.met.map((m) => m.name)); // prettier-ignore
+      assert.deepEqual(back.slice(0, -1).map((r) => r.end), race(steps, homes).map((r) => r.end)); // prettier-ignore
+    }
+  }
+});
+
+test('보낼 글은 같은 회사였던 두 이름으로 시작한다', () => {
+  const who = { a: '갑회사' };
+  const [first, last] = [{ t: '07:00', name: '갑1', home: 'a' }, { t: '15:30', name: '갑2', home: 'a' }]; // prettier-ignore
+  assert.equal(
+    news({ met: [first, last], again: first }, who),
+    '갑1과 갑2가 둘 다 갑회사입니다. 오후 3시 30분에 끝났습니다.',
+  );
+  assert.equal(
+    news({ met: [last, { ...last, t: '20:00' }], again: last }, who),
+    '갑2를 두 번 골라 저녁 8시에 끝났습니다.',
+  );
+  assert.equal(news({ met: [first, last] }, who), '문 2개의 주인이 모두 달라 밤까지 갔습니다.');
 });
 
 test('확률은 손으로 센 값과 같고, 만들 때마다 같다', () => {

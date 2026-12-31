@@ -20,7 +20,7 @@ function keepSection(keep, add, gone) {
     keep.some((k) => k.choices.length > 1) &&
       '한집은 하나만 남겼습니다. 같은 칸에서 다른 이름을 누르면 남길 곳이 바뀝니다.',
     gone.length && `없어진 곳은 뺐습니다.`,
-    add.length && `노란 ${cnt(add.length)} 곳은 AI가 그다음으로 많이 적은 다른 회사입니다.`,
+    add.length && `노란 ${cnt(add.length)} 곳은 AI 답에 그다음으로 많이 나온 다른 회사입니다.`,
   ].filter(Boolean);
   return `<section class="first">
 <h2>${add.length ? `다시 짠 ${total} 곳` : `실제로 비교할 ${total} 곳`}</h2>

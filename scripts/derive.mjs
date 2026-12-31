@@ -66,6 +66,13 @@ const answers = raw.flatMap(({ q, result }) =>
     text: body(r.response_text),
   })),
 );
+// 규칙(ties)이 놓친 답: 하나씩 읽고 같은 회사라는 단서가 있는 것을 그 문장과 함께 data/told.json 에 적어 두었다. 답이 바뀌면 빠진다
+for (const { slug, m, t } of json('data/told.json', [])) {
+  const said = answers.find((a) => a.slug === slug && a.model === m)?.text.includes(t);
+  const row = all.find((a) => a.slug === slug)?.by.find((b) => b.m === m);
+  if (said && row?.twice && !row.told) row.told = true;
+  else console.log('단서 문장이 없거나 이미 셌음', slug, m);
+}
 const heard = new Set(); // 없어진 이름이 나온 답
 const missed = new Set(); // 그 가운데 바뀐 사실을 적지 않은 이름이 하나라도 있는 답
 const names = gone.map(({ find: _, knew: __, only, ...item }, i) => {

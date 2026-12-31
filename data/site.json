@@ -8,37 +8,37 @@
    "m": "Gemini 3.5 Flash-Lite",
    "answers": 1351,
    "twice": 179,
-   "told": 41
+   "told": 50
   },
   {
    "m": "Claude Haiku 5.5",
    "answers": 1325,
    "twice": 172,
-   "told": 21
+   "told": 24
   },
   {
    "m": "Google AI Overviews",
    "answers": 1333,
    "twice": 151,
-   "told": 19
+   "told": 23
   },
   {
    "m": "Naver AI Briefing",
    "answers": 1215,
    "twice": 117,
-   "told": 4
+   "told": 6
   },
   {
    "m": "Naver AI Tab",
    "answers": 1101,
    "twice": 99,
-   "told": 8
+   "told": 10
   },
   {
    "m": "GPT-6 Luna",
    "answers": 1160,
    "twice": 93,
-   "told": 4
+   "told": 5
   }
  ],
  "cats": [
@@ -31524,7 +31524,7 @@
      ],
      "homes": 7,
      "twice": true,
-     "told": false
+     "told": true
     },
     {
      "m": "Google AI Overviews",
@@ -31831,7 +31831,7 @@
      ],
      "homes": 6,
      "twice": true,
-     "told": false
+     "told": true
     },
     {
      "m": "GPT-6 Luna",
@@ -32125,7 +32125,7 @@
      ],
      "homes": 3,
      "twice": true,
-     "told": false
+     "told": true
     },
     {
      "m": "Naver AI Tab",
@@ -36003,7 +36003,7 @@
      ],
      "homes": 1,
      "twice": true,
-     "told": false
+     "told": true
     },
     {
      "m": "Naver AI Briefing",
@@ -37494,7 +37494,7 @@
      ],
      "homes": 4,
      "twice": true,
-     "told": false
+     "told": true
     },
     {
      "m": "GPT-6 Luna",
@@ -39535,7 +39535,7 @@
      ],
      "homes": 9,
      "twice": true,
-     "told": false
+     "told": true
     },
     {
      "m": "GPT-6 Luna",
@@ -42552,7 +42552,7 @@
      ],
      "homes": 3,
      "twice": true,
-     "told": false
+     "told": true
     },
     {
      "m": "GPT-6 Luna",
@@ -44378,7 +44378,7 @@
      ],
      "homes": 3,
      "twice": true,
-     "told": false
+     "told": true
     },
     {
      "m": "GPT-6 Luna",
@@ -45062,7 +45062,7 @@
      ],
      "homes": 5,
      "twice": true,
-     "told": false
+     "told": true
     },
     {
      "m": "GPT-6 Luna",
@@ -46944,7 +46944,7 @@
      ],
      "homes": 4,
      "twice": true,
-     "told": false
+     "told": true
     },
     {
      "m": "Google AI Overviews",
@@ -49286,7 +49286,7 @@
      ],
      "homes": 2,
      "twice": true,
-     "told": false
+     "told": true
     },
     {
      "m": "GPT-6 Luna",
@@ -49331,7 +49331,7 @@
      ],
      "homes": 3,
      "twice": true,
-     "told": false
+     "told": true
     }
    ],
    "label": "전기 SUV",
@@ -56987,7 +56987,7 @@
      ],
      "homes": 5,
      "twice": true,
-     "told": false
+     "told": true
     },
     {
      "m": "GPT-6 Luna",
@@ -57601,7 +57601,7 @@
      ],
      "homes": 8,
      "twice": true,
-     "told": false
+     "told": true
     },
     {
      "m": "Gemini 3.5 Flash-Lite",
@@ -57644,7 +57644,7 @@
      ],
      "homes": 5,
      "twice": true,
-     "told": false
+     "told": true
     },
     {
      "m": "Naver AI Briefing",
@@ -59873,7 +59873,7 @@
      ],
      "homes": 8,
      "twice": true,
-     "told": false
+     "told": true
     },
     {
      "m": "Naver AI Tab",

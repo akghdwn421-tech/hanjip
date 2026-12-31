@@ -173,7 +173,7 @@ def walk(page):
     """첫 화면의 놀이: 처음 만난 주인이면 다음 시간으로, 또 만나면 끝. 결과를 보내면 같은 길을 걷는다"""
     page.add_init_script(FAST)
     go(page, "/")
-    expect(page.locator(".walk .crowd i")).to_have_count(6)  # AI 여섯이 저마다 먼저 추천한 문 앞에 서 있다
+    expect(page.locator(".walk .crowd i")).to_have_count(6)  # AI 여섯이 저마다 먼저 적은 문 앞에 서 있다
     data = page.evaluate("JSON.parse(document.querySelector('#d').textContent)")
     homes, hours = data["homes"], len(data["hours"])
     nth = page.locator(".way .past")
@@ -206,16 +206,28 @@ def walk(page):
     page.click("[data-take=ask]")
     assert "것은 빼 줘" in clip(page), "다시 물을 말이 복사됐는지"
     page.click("#send")
-    link = clip(page).split("\n")[-1]
-    assert "/?r=" in link, link
+    sent = clip(page).split("\n")
+    link = sent[-1]
+    assert "/?r=" in link and "&d=" in link, link
+    assert first in sent[0] and again in sent[0] and "입니다" in sent[0], sent  # 같은 회사였던 두 이름이 첫 줄에 온다
     page.click("#retry")
     expect(page.locator("#result")).to_be_hidden()
     expect(page.locator(".sky .t")).to_contain_text("오전 7시")
     assert play(False) is None
     expect(page.locator("#result .count")).to_contain_text("밤 11시까지 왔습니다")
     page.goto(link)
-    expect(page.locator("#from")).to_contain_text("친구는")
+    expect(page.locator("#from")).to_contain_text("친구가 고른 문마다 친구가 서 있습니다.")
+    pal = page.locator('#folk [data-who="6"]')
+    expect(pal).to_contain_text("친구")
+    expect(page.locator('.walk .crowd [data-ai="6"]')).to_have_count(1)  # 친구가 고른 문 앞에 친구가 서 있다
+    assert play(False) is None
+    expect(pal).to_have_class("out")  # 친구는 끝난 시간에 멈추고 나는 밤까지 간다
+    expect(page.locator("#result .lead").first).to_contain_text("친구보다 멀리 갔습니다.")
+    expect(page.locator("#result .race li")).to_have_count(8)
+    page.click("#retry")
+    expect(page.locator('.walk .crowd [data-ai="6"]')).to_have_count(1)  # 다시 걸어도 친구가 함께 걷는다
     page.click("#follow")  # AI 여섯만 보낸다
+    expect(pal).to_have_count(0)
     expect(page.locator("#result .race li")).to_have_count(6, timeout=20000)
     page.click("#result summary")
     expect(page.locator("#result details .rows li")).to_have_count(hours)  # 같은 회사 없이 밤까지 가는 길
@@ -229,7 +241,7 @@ def door(page):
     mine = page.locator(".walk .crowd .me")
     go(page, "/")
     expect(ear).to_be_hidden()
-    expect(told).to_have_text("문을 누르면 주인이 대답합니다.")
+    expect(told).to_have_text("문을 누르면 그 이름의 주인 회사가 대답합니다.")
     expect(lead).to_have_text("출근길 지하철에서 오늘 하루를 먼저 걸어 보세요.", use_inner_text=True, timeout=3000)
     if page.viewport_size["width"] > 600:
         return
@@ -248,7 +260,7 @@ def door(page):
     go(page, "/")
     page.evaluate(MOTION, [1500, 1720])
     expect(ear).to_have_css("position", "fixed")
-    expect(told).to_have_text("문을 누르면 주인이 대답합니다.")
+    expect(told).to_have_text("문을 누르면 그 이름의 주인 회사가 대답합니다.")
     page.wait_for_timeout(2500)
     expect(page.locator(".walk .unit.open")).to_have_count(0)  # 허락을 받기 전에는 듣지 않는다
     page.evaluate(MOTION, [1700, 1930])

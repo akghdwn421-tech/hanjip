@@ -1,4 +1,4 @@
-// 하루(/day/): 아침부터 밤까지, AI 가 많이 적은 여섯 이름에서 시간마다 하나씩 골라 이은 하루
+// 하루(/day/): 아침부터 밤까지, AI 답에 많이 나온 여섯 이름에서 시간마다 하나씩 골라 이은 하루
 import { cnt, escape as esc, josa, num } from '../core.mjs';
 import { clockText, course, dial, sky } from '../day.mjs';
 import { cast, knob } from '../doors.mjs';
@@ -32,7 +32,7 @@ function hour({ t, act, ask, name, who }, i, look) {
   return `<li${light.dark ? ' class="dark"' : ''} style="--sky:${light.sky}"><div class="front">${knob(who, 'd' + i, look.get(who))}</div>
 <div class="hour"><p class="t">${dial(t)}${clockText(t)}</p><p class="did">${esc(act)}</p>
 <p><q><a href="${genrank.question(ask.slug)}">${esc(ask.text)}</a></q><br>AI 답 ${ask.answers}개 중 ${ask.n[name]}개가 ${linked(name, who)}${josa(who, '을', '를').slice(who.length)} 적었습니다</p></div>
-<ol class="six" aria-label="AI가 많이 적은 여섯 이름">${others.join('')}</ol></li>`;
+<ol class="six" aria-label="AI 답에 많이 나온 여섯 이름">${others.join('')}</ol></li>`;
 }
 
 function page(d) {
@@ -49,8 +49,8 @@ function page(d) {
     url: urlOf(d),
     title: first ? 'AI 말대로 보낸 하루' : `${owner.name} 이름으로 보낸 하루`,
     desc: first
-      ? `아침부터 밤까지 AI가 많이 적은 이름에서 하나씩 골랐더니 ${josa(all, '이', '가')} 한집입니다. 시간마다 문을 두드려 보세요.`
-      : `AI가 많이 적은 이름 가운데 ${owner.name} 이름만 골라 ${from}부터 ${to}까지 채웠습니다. ${josa(all, '이', '가')} 한집입니다.`,
+      ? `아침부터 밤까지 AI 답에 많이 나온 이름에서 하나씩 골랐더니 ${josa(all, '이', '가')} 한집입니다. 시간마다 문을 두드려 보세요.`
+      : `AI 답에 많이 나온 이름 가운데 ${owner.name} 이름만 골라 ${from}부터 ${to}까지 채웠습니다. ${josa(all, '이', '가')} 한집입니다.`,
     trail: first ? undefined : [['AI 말대로 보낸 하루', '/day/']],
     og: `/og/day${first ? '' : '-' + owner.id}.png`,
     share: share(d, first ? '아침부터 밤까지 한집' : `${owner.name} 하루`),
@@ -58,15 +58,15 @@ function page(d) {
     body: `<section class="first"><h1>${first ? 'AI 말대로 보낸 하루' : `${esc(owner.name)} 이름으로<br>보낸 하루`}</h1>
 <p class="lead">${
       first
-        ? `${from}부터 ${to}까지, AI가 많이 적은 여섯 이름에서 시간마다 하나씩 골랐습니다. 문을 두드리면 주인이 대답합니다.`
-        : `AI가 많이 적은 여섯 이름 가운데 ${esc(owner.name)} 이름만 골라 ${from}부터 ${to}까지 채웠습니다.`
+        ? `${from}부터 ${to}까지, AI 답에 많이 나온 여섯 이름에서 시간마다 하나씩 골랐습니다. 문을 두드리면 주인이 대답합니다.`
+        : `AI 답에 많이 나온 여섯 이름 가운데 ${esc(owner.name)} 이름만 골라 ${from}부터 ${to}까지 채웠습니다.`
     }</p>
 <p class="src">출처: GenRank.com (${WEEK} 측정). 질문과 이름을 누르면 그 기록이 열립니다. <button class="link" data-sound>소리 끄기</button></p></section>
 <ol class="hours" style="--wall:${wallOf(owner.id)}">${list.map((x, i) => hour(x, i, look)).join('')}</ol>
 <div class="act day"><p id="tally" aria-live="polite">문 <b>0</b> 집 <b>0</b></p><button class="btn" id="open">하루 보내기</button><button class="btn line" id="knock">문 두드리기</button></div>
 <div id="after" hidden><section class="first"><p class="count"><span>문은 ${num(n)}</span> <span>집은 <i>하나</i></span></p>
 <p class="say">${from} ${esc(list[0].who)}부터 ${to} ${esc(list.at(-1).who)}까지 전부 ${esc(owner.name)} 집입니다.</p>
-<p class="lead">시간마다 볼 질문을 정해 두고(모두 ${asked}개), AI가 많이 적은 여섯 이름 안에 ${esc(owner.name)} 이름이 있으면 하나를 골랐습니다. 같은 이름은 한 번만 썼습니다.${
+<p class="lead">시간마다 볼 질문을 정해 두고(모두 ${asked}개), AI 답에 많이 나온 여섯 이름 안에 ${esc(owner.name)} 이름이 있으면 하나를 골랐습니다. 같은 이름은 한 번만 썼습니다.${
       rest.length ? ` 고르지 않은 이름이 ${cnt(rest.length)} 개 더 있습니다: ${esc(rest.join(', '))}.` : ''
     }</p></section>
 ${building(owner, names(d), `/h/${owner.id}/`)}
@@ -91,7 +91,7 @@ export function glimpse() {
       `<div>${openUnit(n, 'y' + i, look, linkOf(n))}<p>${clockText(when.get(n)).replace(/ \d+분$/, '')}</p></div>`,
   );
   return `<section><h2>AI 말대로 보낸 하루, 문은 ${num(d.list.length)} 집은 하나</h2>
-<p class="lead">AI가 많이 적은 여섯 이름 안에서만 골라도 ${clockText(d.list[0].t)}부터 ${clockText(d.list.at(-1).t)}까지 전부 ${esc(d.owner.name)}일 수 있습니다.</p>
+<p class="lead">AI 답에 많이 나온 여섯 이름 안에서만 골라도 ${clockText(d.list[0].t)}부터 ${clockText(d.list.at(-1).t)}까지 전부 ${esc(d.owner.name)}일 수 있습니다.</p>
 <div class="row-doors same" style="--wall:${wallOf(d.owner.id)}">${doors.join('')}</div>
 <p class="src">GenRank.com 기록: ${recorded(row)} (${WEEK} 측정)</p>
 <div class="bs"><a class="btn line" href="/day/">하루 보내기</a></div></section>`;

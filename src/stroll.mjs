@@ -1,9 +1,9 @@
-// 또 만나면 끝: 문을 두드리면 주인이 대답한다. AI 여섯도 저마다 가장 먼저 추천한 문을 두드리며 같은 길을 걷는다.
+// 또 만나면 끝: 문을 두드리면 주인이 대답한다. AI 여섯도 저마다 가장 먼저 적은 문을 두드리며 같은 길을 걷는다.
 // 처음 만난 주인이면 다음 시간으로 넘어가고, 한 번 만난 주인을 또 만나면 그 자리에서 끝난다
-import { calendar, finale, heaven, leaders, leaving, wall } from './board.mjs';
+import { calendar, finale, heaven, leaders, leaving, walker, wall } from './board.mjs';
 import { and, cnt, escape as esc, josa, num } from './core.mjs';
 import { clockText, dayText, sky } from './day.mjs';
-import { figure, nick } from './folk.mjs';
+import { figure, nick, PAL } from './folk.mjs';
 import { far, walked } from './keep.mjs';
 import { lay, rap, read, shake, talk, wait } from './porch.mjs';
 import { buzz, creak, knock } from './sound.mjs';
@@ -11,7 +11,7 @@ import { asks, canFeel, CAREFUL, listen, PLAY } from './tap.mjs';
 import { kst } from './today.mjs';
 import { $, $$, calm, copy, glide, share, toast } from './ui.mjs';
 import { say, voices, wake } from './voice.mjs';
-import { favorite, odds, path, race, ranked, route, stroll, week } from './walk.mjs';
+import { favorite, news, odds, path, race, ranked, route, stroll, together, trace, week } from './walk.mjs';
 
 const RED = '#c23a28'; // 또 만난 집 신발 털개
 const RUNS = 4000;
@@ -28,6 +28,8 @@ export function playWalk(root, page) {
   const told = $('#told');
   let ask = told.textContent;
   let seed, live, steps, hour, day, runners, voice, busy, over;
+  let friend = null; // 친구가 보낸 길: { seed, doors }
+  let party = page; // 같은 길을 걷는 이들. 친구가 보낸 길이면 AI 여섯 뒤에 친구가 붙는다
   let watching = false; // AI 여섯만 보내는 중인지
   let turn = 0;
 
@@ -88,7 +90,7 @@ export function playWalk(root, page) {
     root.style.setProperty('--sky', light.sky);
     root.classList.toggle('dark', light.dark);
     $('.sky', root).innerHTML = heaven(steps, hour);
-    scene.innerHTML = wall(steps[hour], hour, page, (ai) => runners[ai].end >= hour);
+    scene.innerHTML = wall(steps[hour], hour, party, (ai) => runners[ai].end >= hour);
   }
 
   /** 걷는 사람 줄. 끝난 사람에게는 끝난 시각을, 적은 이름이 없어 쉬는 AI 에게는 쉼이라고 적는다 */
@@ -109,7 +111,12 @@ export function playWalk(root, page) {
     turn++;
     seed = next;
     live = seed === kst(); // 자정을 넘겨 끝내도 시작한 날의 길로 센다
-    steps = path(hours, seed);
+    const plain = path(hours, seed);
+    const joined = !watching && friend?.seed === seed && together(plain, homes, friend.doors);
+    steps = joined || plain;
+    party = joined ? { ...page, ais: [...ais, PAL] } : page;
+    $('#folk [data-who="6"]')?.remove();
+    if (joined) $('#folk li').insertAdjacentHTML('afterend', walker(ais.length, PAL));
     hour = 0;
     day = stroll(steps, homes);
     runners = race(steps, homes);
@@ -121,7 +128,7 @@ export function playWalk(root, page) {
     follow.hidden = false;
     follow.textContent = watching ? '그만 보기' : follow.dataset.go;
     told.textContent = watching ? 'AI 여섯이 출발합니다.' : ask;
-    if (!drawn) paint();
+    if (!drawn || joined) paint();
     roll();
     point();
   }
@@ -201,7 +208,7 @@ export function playWalk(root, page) {
     }
     await still(wait(again ? 900 : 420));
     const out = await openOthers();
-    if (out.length && !again) told.textContent += ` ${leaving(out, page)}${left() ? '' : ' 이제 혼자 걷습니다.'}`;
+    if (out.length && !again) told.textContent += ` ${leaving(out, party)}${left() ? '' : ' 이제 혼자 걷습니다.'}`;
     if (again || hour === steps.length - 1) return finish(mine());
     await still(read(out.length ? 1700 : hour > 2 ? 800 : 1200)); // 익숙해지면 걸음이 빨라진다
     await walkOn();
@@ -254,11 +261,11 @@ export function playWalk(root, page) {
   /** 끝난 뒤의 글과 단추 */
   function show(me) {
     const box = $('#result');
-    box.innerHTML = finale({ me, runners, steps, picks: route(steps, homes), lead: me && compare(me) }, page);
+    box.innerHTML = finale({ me, runners, steps, picks: route(steps, homes), lead: me && compare(me) }, party);
     box.hidden = false;
     $('#retry').onclick = () => begin(seed);
     $('#other').onclick = () => begin(Math.random().toString(36).slice(2, 8));
-    const link = `${location.origin}${page.url}?r=${encodeURIComponent(seed)}${me ? `&n=${me.end}` : ''}`;
+    const link = `${location.origin}${page.url}?r=${encodeURIComponent(seed)}${me ? `&d=${trace(me)}` : ''}`;
     $('#send').onclick = () => share(report(me), link);
     $$('[data-take]', box).forEach((b) => (b.onclick = () => copy($('#' + b.dataset.take).textContent)));
     box.tabIndex = -1;
@@ -266,16 +273,21 @@ export function playWalk(root, page) {
     box.scrollIntoView({ block: 'start', behavior: glide });
   }
 
-  /** AI 여섯, 아무 문이나 두드린 하루, 전에 걸은 날과 견준다 */
+  /** 친구, AI 여섯, 아무 문이나 두드린 하루, 전에 걸은 날과 견준다 */
   function compare({ end, again }) {
-    const beaten = runners.filter((r) => r.end < end).length;
-    const ahead = runners.filter((r) => r.end > end).length;
+    const six = runners.slice(0, ais.length);
+    const pal = runners[ais.length];
+    const beaten = six.filter((r) => r.end < end).length;
+    const ahead = six.filter((r) => r.end > end).length;
     const all = beaten === ais.length ? 'AI 여섯 모두보다' : beaten && `AI 여섯 가운데 ${num(beaten)}보다`;
     const than = all
       ? `${all} 멀리 갔습니다.`
       : ahead < ais.length
         ? '가장 먼저 끝난 AI와 같은 시각입니다.'
         : 'AI 여섯이 모두 더 멀리 갔습니다.';
+    const both = again ? '친구와 같은 시각에 끝났습니다.' : '친구와 함께 밤까지 갔습니다.';
+    const beside =
+      pal && (end > pal.end ? '친구보다 멀리 갔습니다.' : end < pal.end ? '친구가 더 멀리 갔습니다.' : both);
     const { ends } = odds(() => steps, homes, RUNS);
     const of100 = (n) => Math.round((n / RUNS) * 100);
     const less = of100(ends.slice(0, end).reduce((s, n) => s + n, 0));
@@ -285,7 +297,7 @@ export function playWalk(root, page) {
     const before = far.get(page.id);
     far.add(page.id, end);
     const best = before > end && `전에는 ${clockText(hours[Math.min(before, hours.length - 1)].t)}까지 갔습니다.`;
-    return [than, luck, best, live && '내일 0시에 새 길이 열립니다.'].filter(Boolean).join(' ');
+    return [beside, than, luck, best, live && '내일 0시에 새 길이 열립니다.'].filter(Boolean).join(' ');
   }
 
   /** 이번 주 길: 걸은 날에는 불을 켜고, 이어 걸은 날과 내일 길까지 남은 시간을 적는다 */
@@ -305,11 +317,12 @@ export function playWalk(root, page) {
       .join(' ');
   }
 
-  /** 보낼 글: 걸은 사람마다 한 줄 */
+  /** 보낼 글: 같은 회사였던 두 이름부터 적고, 걸은 사람마다 한 줄 */
   function report(me) {
     const line = (name, { again, end }) => `${name} ${again ? clockText(steps[end].t) : '밤까지'}`;
     const title = `또 만나면 끝, ${seed === kst() ? `${dayText(seed)} ` : ''}${page.name}`;
-    return [title, ...(me ? [line('나', me)] : []), ...ranked(runners).map((r) => line(nick(ais[r.ai]), r))].join('\n');
+    const six = ranked(runners.slice(0, ais.length)).map((r) => line(nick(ais[r.ai]), r));
+    return [...(me ? [news(me, who), title, line('나', me)] : [title]), ...six].join('\n');
   }
 
   function begin(next) {
@@ -338,7 +351,8 @@ export function playWalk(root, page) {
     const day = DATE.test(walk) ? `${dayText(walk)} ` : '';
     let text = `${day && to === null ? '' : '친구가 보낸 '}${day}길입니다.`;
     if (to !== null) text += ` 친구는 ${reached(Number(to))}.`;
-    else if (day) {
+    if (party !== page) text += ' 친구가 고른 문마다 친구가 서 있습니다.';
+    if (day && to === null) {
       const top = leaders(race(path(hours, walk), homes));
       text += ` 그날은 ${josa(and(top.map((r) => nick(ais[r.ai]))), '이', '가')} 가장 멀리 가서 ${reached(top[0].end)}.`;
     }
@@ -349,8 +363,10 @@ export function playWalk(root, page) {
   // 주소에 길 번호가 있으면 지난 길이나 친구가 보낸 길이다. 없으면 오늘의 길로, 누구에게나 같다
   const from = new URLSearchParams(location.search);
   const asked = from.get('r');
-  if (asked && (asked !== kst() || from.has('n'))) announce(asked, from.get('n'));
+  if (asked && from.has('d')) friend = { seed: asked, doors: from.get('d') };
   start(asked || kst(), true); // 첫 시간은 질문이 하나라 어느 길이든 서버가 그려 둔 문 그대로다
+  const gone = party === page ? from.get('n') : runners.at(-1).end; // 친구가 무사히 지난 문의 수
+  if (asked && (asked !== kst() || gone !== null)) announce(asked, gone);
   // 안드로이드는 묻지 않고 바로 듣고, 아이폰은 단추를 눌러야 움직임 값을 준다
   if (canFeel()) {
     $('#ear').hidden = !asks();

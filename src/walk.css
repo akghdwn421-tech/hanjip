@@ -268,23 +268,73 @@
   font-weight: 700;
 }
 /* 아직 아무 문도 두드리지 않았을 때: 문마다 차례로 똑똑 소리가 난다 */
-.hint .unit::after {
+.hint:not(.ear) .unit::after {
   animation: invite 7.2s infinite;
 }
-.hint .unit:nth-child(2)::after {
+.hint:not(.ear) .unit:nth-child(2)::after {
   animation-delay: 1.2s;
 }
-.hint .unit:nth-child(3)::after {
+.hint:not(.ear) .unit:nth-child(3)::after {
   animation-delay: 2.4s;
 }
-.hint .unit:nth-child(4)::after {
+.hint:not(.ear) .unit:nth-child(4)::after {
   animation-delay: 3.6s;
 }
-.hint .unit:nth-child(5)::after {
+.hint:not(.ear) .unit:nth-child(5)::after {
   animation-delay: 4.8s;
 }
-.hint .unit:nth-child(6)::after {
+.hint:not(.ear) .unit:nth-child(6)::after {
   animation-delay: 6s;
+}
+/* 폰 뒷면을 두드려 여는 휴대폰: '똑똑'이 붙은 문이 열린다 */
+.unit.now::after {
+  opacity: 1;
+  transform: translate(-50%, -50%) rotate(-11deg);
+}
+.unit.now .plate {
+  background: #ffd451;
+}
+.unit.now .jamb {
+  border-color: #d8432f;
+}
+.walk ~ .told {
+  margin-bottom: 18px;
+}
+#ear {
+  display: flex;
+  margin: 14px auto 0;
+}
+/* 아이폰은 허락을 받아야 두드림을 듣는다. 첫 문을 열 때까지 화면 아래에 떠 있다 */
+.hint + #ear {
+  position: fixed;
+  z-index: 30;
+  left: 50%;
+  bottom: calc(18px + env(safe-area-inset-bottom));
+  margin: 0;
+  transform: translateX(-50%);
+  box-shadow: 0 4px 16px rgba(43, 36, 32, 0.34);
+}
+.lead b {
+  color: var(--red);
+  font:
+    400 1.16em/1 DoHyeon,
+    sans-serif;
+}
+/* 두드림을 들을 수 있는 화면에만 두드리라고 적는다 */
+.pc,
+.still .phone {
+  display: none;
+}
+.still .pc {
+  display: inline;
+}
+@media (pointer: fine) {
+  .phone {
+    display: none;
+  }
+  .pc {
+    display: inline;
+  }
 }
 @keyframes invite {
   0%,
@@ -416,10 +466,10 @@
   .crowd .me,
   .crowd .out,
   #met .again,
-  .hint .unit::after {
+  .hint:not(.ear) .unit::after {
     animation: none;
   }
-  .hint .unit:first-child::after {
+  .hint:not(.ear) .unit:first-child::after {
     opacity: 1;
     transform: translate(-50%, -50%) rotate(-11deg);
   }

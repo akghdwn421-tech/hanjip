@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import test from 'node:test';
 import { calendar, leaders } from '../src/board.mjs';
-import { find, index, key } from '../src/core.mjs';
+import { find, index, key, solo } from '../src/core.mjs';
 import { ending, favorite, follow, middle, odds, path, race, ranked, route, stroll, week } from '../src/walk.mjs';
 
 const read = (file) => JSON.parse(fs.readFileSync('data/' + file, 'utf8'));
@@ -13,7 +13,7 @@ const idx = index(owners);
 const { alone, leave } = read('walk.json');
 const homeOf = (name) => {
   const hit = find(name, idx);
-  return hit ? owners[hit.h].id : 'solo-' + key(name);
+  return hit ? owners[hit.h].id : solo(name);
 };
 const homesOf = (hours) => {
   const names = hours.flatMap((h) => h.q.flatMap((q) => q.names));

@@ -14,7 +14,7 @@ ANSWER = """숙소 예약할 때 비교할 만한 앱입니다.
 3. **야놀자**: 국내 모텔이 많습니다.
 4. 여기어때: 후기가 많습니다."""
 PAGES = ["/", "/today/", "/walk/", "/walk/trip/", "/walk/kid/", "/day/", "/day/cj/", "/alleys/", "/gone/", "/gone/발란/", "/check/", "/moves/", "/about/", "/h/lvmh/", "/b/jbl/"]
-PAGES += ["/c/products-beauty/", "/q/ecommerce-shopping-best-general/", "/404.html"]
+PAGES += ["/versus/", "/c/products-beauty/", "/q/ecommerce-shopping-best-general/", "/404.html"]
 SMALL = """[...document.querySelectorAll('a.btn,button.btn,.chip,.top a,.signs li > a')]
   .filter((e) => e.offsetParent && e.getBoundingClientRect().height < 44).map((e) => e.textContent)"""
 # 휴대폰이 60Hz 로 보내는 움직임을 흉내 낸다. knocks 는 두드리는 때(ms)
@@ -223,6 +223,49 @@ def walk(page):
     expect(page.locator(".sky .t")).to_contain_text("오전 7시")
 
 
+def door(page):
+    """첫 화면의 문을 폰 뒤를 두드려 연다. 안드로이드는 바로, 아이폰은 단추를 누른 뒤에 듣는다. 못 듣는 기기에는 두드리라고 적지 않는다"""
+    told, lead, ear = page.locator("#told"), page.locator("#head .lead"), page.locator("#ear")
+    mine = page.locator(".walk .crowd .me")
+    go(page, "/")
+    expect(ear).to_be_hidden()
+    expect(told).to_have_text("문을 누르면 주인이 대답합니다.")
+    expect(lead).to_have_text("출근길 지하철에서 오늘 하루를 먼저 걸어 보세요.", use_inner_text=True, timeout=3000)
+    if page.viewport_size["width"] > 600:
+        return
+    go(page, "/")
+    expect(lead).to_have_text("출근길 지하철에서 폰 뒤를 똑똑 두드려 보세요.", use_inner_text=True)
+    page.evaluate(MOTION, [1700, 4200, 4420, 7600, 7830])
+    expect(told).to_contain_text("'똑똑'이 붙은 문이 열립니다")
+    expect(page.locator(".walk.ear .unit.now")).to_have_count(1)
+    page.wait_for_timeout(1900)
+    expect(page.locator(".walk .unit.open")).to_have_count(0)  # 똑 한 번으로는 열리지 않는다
+    expect(page.locator(".way .past")).to_have_count(1, timeout=9000)  # 똑똑
+    expect(mine).to_have_count(0)
+    expect(page.locator("#met li")).to_have_count(1)
+    expect(mine).to_have_count(1)  # 다음 시간의 문도 두드려 연다
+    page.add_init_script("DeviceMotionEvent.requestPermission = async () => window.no ? 'denied' : 'granted'")
+    go(page, "/")
+    page.evaluate(MOTION, [1500, 1720])
+    expect(ear).to_have_css("position", "fixed")
+    expect(told).to_have_text("문을 누르면 주인이 대답합니다.")
+    page.wait_for_timeout(2500)
+    expect(page.locator(".walk .unit.open")).to_have_count(0)  # 허락을 받기 전에는 듣지 않는다
+    page.evaluate(MOTION, [1700, 1930])
+    ear.click()
+    expect(ear).to_be_hidden()
+    expect(told).to_contain_text("'똑똑'이 붙은 문이 열립니다")
+    expect(page.locator(".way .past")).to_have_count(1)
+    go(page, "/")
+    page.evaluate("window.no = true")
+    page.locator(".walk .unit").nth(2).click()  # 단추를 두고 문을 바로 눌러도 된다
+    expect(page.locator(".way .past")).to_have_count(1)
+    expect(ear).to_have_css("position", "static")
+    ear.click()
+    expect(ear).to_be_hidden()
+    expect(lead).to_have_text("출근길 지하철에서 오늘 하루를 먼저 걸어 보세요.", use_inner_text=True)
+
+
 def week(page):
     """이번 주 길: 걸은 날에 불이 켜지고 이어 걸은 날을 센다. 지난 문을 누르면 그날 길을 걷는다"""
     page.add_init_script(FAST)
@@ -406,7 +449,7 @@ def run(job):
 
 
 SCREENS = [(360, "light"), (360, "dark"), (1280, "light"), (1280, "dark")]
-JOBS = [(*s, step) for s in SCREENS for step in (alley, knock, today, day, walk, week, watch, paste, hand, names, around)]
+JOBS = [(*s, step) for s in SCREENS for step in (alley, knock, door, today, day, walk, week, watch, paste, hand, names, around)]
 if len(sys.argv) > 1:  # 이름을 주면 그 단계만 본다
     JOBS = [job for job in JOBS if job[2].__name__ in sys.argv[1:]]
 with ThreadPoolExecutor(5) as pool:

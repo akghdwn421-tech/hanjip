@@ -39,6 +39,12 @@ test('표기가 달라도 같은 집으로 묶는다', () => {
   assert.equal(houses.find((h) => h.names[0] === '여기어때').owner, null);
 });
 
+test('한자뿐인 이름 둘은 서로 다른 집이다', () => {
+  const houses = group(['無印良品', '資生堂', '아고다'], OWNERS);
+  assert.equal(houses.length, 3);
+  assert.equal(new Set(houses.map((h) => h.id)).size, 3);
+});
+
 test('괄호, 띄어쓰기, 기호는 견줄 때 무시한다', () => {
   assert.equal(key('놀 (구 야놀자)'), key('놀'));
   assert.equal(key('Booking . com'), 'bookingcom');

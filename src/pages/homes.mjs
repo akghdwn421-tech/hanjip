@@ -9,7 +9,8 @@ import { alleysWith, bars, openUnit, signs } from './parts.mjs';
 /** 이 회사 문을 모두 연 집 */
 export function building(owner, names, href = '') {
   const look = cast([{ id: owner.id, names }]);
-  const doors = names.map((n, i) => openUnit(n, 'u' + i, look, linkOf(n)));
+  // 한 쪽에 집을 여럿 세워도 벽지 무늬가 섞이지 않게 집마다 다른 번호를 쓴다
+  const doors = names.map((n, i) => openUnit(n, owner.id + i, look, linkOf(n)));
   const inner = house({ id: owner.id, name: owner.name, n: names.length, no: 0, href, inner: doors.join('') });
   return `<div class="scene gathered" style="--m:${Math.max(3, names.length)}"><div class="homes">${inner}</div></div>`;
 }

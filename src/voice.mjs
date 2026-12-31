@@ -1,6 +1,6 @@
 // 문 안에서 나는 대답. 같은 회사면 어느 문을 두드려도 같은 목소리다
 import { hash } from './doors.mjs';
-import { hiss, quiet, ready } from './sound.mjs';
+import { hiss, quiet, ready, touched } from './sound.mjs';
 
 // 목소리 여섯: 높낮이와 빠르기. hz 와 size 는 직접 만드는 목소리의 목청 높이와 입 크기다
 export const TONES = [
@@ -35,7 +35,7 @@ let list; // 첫 누름 때 정한다. 도중에 바뀌면 같은 회사인데 �
 
 /** 첫 누름에서 소리를 깨운다. 아이폰은 누른 그 자리에서 한 번 불러야 나중에도 말할 수 있다 */
 export function wake() {
-  if (list) return;
+  if (list || !touched()) return;
   list = korean();
   ready();
   if (list.length) speechSynthesis.speak(Object.assign(new SpeechSynthesisUtterance(' '), { volume: 0 }));
@@ -46,7 +46,7 @@ export const hush = () => globalThis.speechSynthesis?.cancel();
 
 export function say(text, no) {
   wake();
-  if (quiet()) return;
+  if (quiet() || !list) return;
   const tone = TONES[no % TONES.length];
   if (!list.length) return babble(text, tone);
   const line = new SpeechSynthesisUtterance(text);

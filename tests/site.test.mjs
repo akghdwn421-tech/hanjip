@@ -104,9 +104,18 @@ test('화면의 수는 자료의 수와 같다', () => {
   assert.ok(home.includes(`질문 ${many(site.questions)}개 가운데 ${site.twin}개에 한집이 있습니다`));
   assert.ok(home.includes(`AI 답 ${site.gone.answers}개가 없어진 이름을 적었습니다`));
   const alleys = words(pages.find((p) => p.file === 'dist/alleys/index.html').html);
-  const [answers, twice] = ['answers', 'twice'].map((k) => site.models.reduce((s, m) => s + m[k], 0));
+  const [answers, twice, told] = ['answers', 'twice', 'told'].map((k) => site.models.reduce((s, m) => s + m[k], 0));
   assert.ok(alleys.includes(`AI 답 ${many(answers)}개 가운데 ${twice}개가 한 회사를 두 번 적었습니다`));
-  assert.ok(home.includes(`AI 답 ${many(answers)}개 가운데 ${many(twice)}개가 한 회사의 이름을 둘 이상`));
+  assert.ok(home.includes(`답 ${many(answers)}개 가운데 ${many(twice)}개가 한 회사의 이름을 둘 이상`));
+  assert.ok(home.includes(`그중 ${twice - told}개는 같은 회사라는 말을 한마디도 적지 않았습니다`));
+  assert.ok(alleys.includes(`알아챌 말이 한마디라도 있는 답은 ${told}개입니다`));
+});
+
+test('비교하라더니 한집: AI 가 적은 문장이 글자 그대로 실려 있고 질문 원문으로 이어진다', () => {
+  const { html } = pages.find((p) => p.file === 'dist/versus/index.html');
+  const said = [...html.matchAll(/<blockquote>([\s\S]*?)<cite>/g)].map((m) => m[1].replace(/<[^>]+>/g, ''));
+  assert.deepEqual([...said].sort(), site.versus.map((v) => v.t).sort());
+  for (const { slug } of site.versus) assert.ok(html.includes(`/q/${slug}"`), slug);
 });
 
 test('사이트맵은 색인할 쪽과 같다', () => {

@@ -327,6 +327,64 @@ blockquote cite {
   font-size: 13.5px;
   color: var(--sub);
 }
+blockquote b {
+  font-weight: 700;
+  background: linear-gradient(transparent 58%, #ffe08a 58%);
+}
+/* 이 화면을 여는 때: AI 가 비교하라며 적은 문장과 그 이름의 주인 */
+.moments {
+  display: grid;
+  gap: 26px;
+  margin: 22px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.moments h3 {
+  font-size: 17px;
+}
+.moments p {
+  margin: 9px 0 0;
+  font-weight: 700;
+}
+.moments small {
+  display: block;
+  font-weight: 400;
+  font-size: 13.5px;
+  color: var(--sub);
+}
+@media (min-width: 700px) {
+  .moments {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 26px 24px;
+  }
+}
+/* 비교하라더니 한집: 왼쪽에 문장, 오른쪽에 그 집 */
+.pair .scene {
+  margin-top: 18px;
+}
+.pair .homes {
+  padding-top: 28px;
+}
+@media (min-width: 700px) {
+  .pair {
+    display: grid;
+    grid-template-columns: 1fr 380px;
+    gap: 0 34px;
+    align-items: start;
+  }
+  .pair .scene {
+    margin: 0;
+    --g: 12px;
+    --u: 104px;
+  }
+}
+.told-by i {
+  background: #ece6db;
+  border-radius: 2px;
+}
+.bars.told-by li {
+  grid-template-columns: minmax(8.4em, 30%) 1fr 7.4em;
+}
 .row-doors {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));

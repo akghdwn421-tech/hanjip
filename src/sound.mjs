@@ -10,9 +10,13 @@ const store = (() => {
 export const quiet = () => store?.getItem('sound') === 'off';
 export const setQuiet = (off) => store?.setItem('sound', off ? 'off' : 'on');
 
+/** 화면에 손이 닿은 적이 있는지. 폰 뒷면만 두드린 동안에는 브라우저가 소리와 떨림을 막는다 */
+export const touched = () => globalThis.navigator?.userActivation?.hasBeenActive ?? true;
+export const buzz = (pattern) => touched() && navigator.vibrate?.(pattern);
+
 /** 소리를 낼 수 있으면 그 통로를, 껐거나 못 내는 브라우저면 null 을 준다 */
 export function ready() {
-  if (quiet()) return null;
+  if (quiet() || !touched()) return null;
   try {
     audio ||= new (window.AudioContext || window.webkitAudioContext)();
     audio.resume?.();

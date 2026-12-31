@@ -45,12 +45,15 @@ export function find(name, idx) {
   return null;
 }
 
+/** 회사 표에 없는 이름이 혼자 사는 집의 번호. 한자뿐인 이름은 견줄 꼴이 비어서 이름 그대로 쓴다 */
+export const solo = (name) => 'solo-' + (key(name) || name);
+
 /** 이름 목록을 집별로 묶는다. 표에 없는 이름은 혼자 사는 집이 된다 */
 export function group(names, owners, idx = index(owners)) {
   const houses = new Map();
   for (const name of names) {
     const hit = find(name, idx);
-    const id = hit ? owners[hit.h].id : 'solo-' + key(name);
+    const id = hit ? owners[hit.h].id : solo(name);
     if (!houses.has(id)) houses.set(id, { id, owner: hit ? owners[hit.h] : null, names: [] });
     houses.get(id).names.push(name);
   }
@@ -101,7 +104,7 @@ export function judge(picked, houses) {
 export function refill(names, more, owners, { n = names.length, idx = index(owners), shut = [] } = {}) {
   const homeId = (name) => {
     const hit = find(name, idx);
-    return hit ? owners[hit.h].id : 'solo-' + key(name);
+    return hit ? owners[hit.h].id : solo(name);
   };
   const seen = new Set();
   const take = (name) => {

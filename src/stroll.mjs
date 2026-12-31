@@ -5,15 +5,17 @@ import { and, cnt, escape as esc, josa, num } from './core.mjs';
 import { clockText, dayText, sky } from './day.mjs';
 import { figure, nick } from './folk.mjs';
 import { far, walked } from './keep.mjs';
-import { lay, rap, read, talk, wait } from './porch.mjs';
-import { creak } from './sound.mjs';
+import { lay, rap, read, shake, talk, wait } from './porch.mjs';
+import { buzz, creak, knock } from './sound.mjs';
+import { asks, canFeel, CAREFUL, listen, PLAY } from './tap.mjs';
 import { kst } from './today.mjs';
-import { $, $$, calm, copy, glide, share } from './ui.mjs';
-import { say, voices } from './voice.mjs';
+import { $, $$, calm, copy, glide, share, toast } from './ui.mjs';
+import { say, voices, wake } from './voice.mjs';
 import { favorite, odds, path, race, ranked, route, stroll, week } from './walk.mjs';
 
 const RED = '#c23a28'; // 또 만난 집 신발 털개
 const RUNS = 4000;
+const HOP = 1300; // '똑똑'이 문 하나에 머무르는 시간
 const AGAIN = Symbol('새로 시작');
 const DATE = /^\d{4}-\d\d-\d\d$/; // 길 번호가 날짜면 그날 누구나 걸은 길이다
 
@@ -24,7 +26,7 @@ export function playWalk(root, page) {
   const met = $('#met');
   const follow = $('#follow');
   const told = $('#told');
-  const ask = told.textContent;
+  let ask = told.textContent;
   let seed, live, steps, hour, day, runners, voice, busy, over;
   let watching = false; // AI 여섯만 보내는 중인지
   let turn = 0;
@@ -43,6 +45,42 @@ export function playWalk(root, page) {
     steps.catch((reason) => {
       if (reason !== AGAIN) throw reason;
     });
+
+  // ── 휴대폰 뒷면을 두드려 여는 길: '똑똑'이 문마다 옮겨 다니고, 두드린 때 '똑똑'이 붙어 있던 문이 열린다 ──
+  const free = () => !busy && !over && !watching;
+  function point(i = 0, stay = HOP) {
+    if (!root.classList.contains('ear')) return;
+    clearTimeout(point.timer);
+    const units = $$('.unit', scene);
+    units.forEach((unit, n) => unit.classList.toggle('now', free() && n === i % units.length));
+    point.at = i;
+    point.timer = setTimeout(() => point(i + 1), stay);
+  }
+  /** 한 번이면 '똑똑'이 그 문에서 기다리고, 두 번이면 그 문을 두드린 것이다 */
+  function tapped(hits) {
+    const unit = $('.unit.now', scene);
+    const { top, bottom } = scene.getBoundingClientRect();
+    if (!unit || !free() || document.hidden || bottom < 120 || top > innerHeight - 120) return;
+    if (hits > 1) {
+      walking(visit(unit));
+      return;
+    }
+    knock(Number(unit.dataset.kind), 1);
+    shake(unit);
+    point(point.at, 1000);
+  }
+  /** 두드림을 듣기 시작한다. 움직임 값을 볼 수 없으면 그 말을 지우고 손으로 누르게 둔다 */
+  async function hear(how) {
+    const state = await listen(tapped, how);
+    $('#ear').hidden = true;
+    $('#head').classList.toggle('still', state !== 'on');
+    if (state === 'denied') toast('문을 눌러서 여실 수 있습니다');
+    if (state !== 'on') return;
+    ask = "폰 뒤를 똑똑 두드리면 '똑똑'이 붙은 문이 열립니다. 문을 눌러도 됩니다.";
+    if (free() && !day.met.length) told.textContent = ask;
+    root.classList.add('ear');
+    point();
+  }
 
   /** 지금 시간의 하늘과 담을 그린다 */
   function paint() {
@@ -85,6 +123,7 @@ export function playWalk(root, page) {
     told.textContent = watching ? 'AI 여섯이 출발합니다.' : ask;
     if (!drawn) paint();
     roll();
+    point();
   }
 
   /** 지나온 골목은 왼쪽으로 밀려나고 다음 시간의 골목이 들어온다 */
@@ -133,6 +172,7 @@ export function playWalk(root, page) {
     if (busy) return;
     busy = true;
     root.classList.remove('hint');
+    $('.now', scene)?.classList.remove('now');
     const { name, kind } = unit.dataset;
     const again = (day.again = day.knock(name));
     const home = homes[name];
@@ -151,7 +191,7 @@ export function playWalk(root, page) {
       $('.me', unit).classList.add('out');
       $(`[data-home="${home}"]`, met).classList.add('again');
       told.textContent = `${josa(owner, '을', '를')} 또 만났습니다.`;
-      navigator.vibrate?.(320);
+      buzz(320);
     } else {
       met.hidden = false;
       $('ul', met).insertAdjacentHTML('beforeend', `<li data-home="${esc(home)}">${esc(owner)}</li>`);
@@ -166,6 +206,7 @@ export function playWalk(root, page) {
     await still(read(out.length ? 1700 : hour > 2 ? 800 : 1200)); // 익숙해지면 걸음이 빨라진다
     await walkOn();
     busy = false;
+    point();
   }
 
   /** AI 여섯만 한 시간 걷는다 */
@@ -310,6 +351,15 @@ export function playWalk(root, page) {
   const asked = from.get('r');
   if (asked && (asked !== kst() || from.has('n'))) announce(asked, from.get('n'));
   start(asked || kst(), true); // 첫 시간은 질문이 하나라 어느 길이든 서버가 그려 둔 문 그대로다
+  // 안드로이드는 묻지 않고 바로 듣고, 아이폰은 단추를 눌러야 움직임 값을 준다
+  if (canFeel()) {
+    $('#ear').hidden = !asks();
+    if (!asks()) hear(CAREFUL);
+    $('#ear').addEventListener('click', () => {
+      wake();
+      hear(PLAY);
+    });
+  }
   drawWeek();
   setInterval(drawWeek, 6e4); // 남은 시간이 줄고, 자정이 지나면 오늘 문이 바뀐다
 }

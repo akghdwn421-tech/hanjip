@@ -96,6 +96,16 @@ const ASK = '두드리면 주인이 대답합니다. <b>목소리가 같으면 �
 const ACT =
   '<div class="act"><button class="btn" id="knock">문 두드리기</button><button class="btn line" id="open">모두 열기</button></div>';
 
+/** 한 회사의 이름을 둘 이상 적은 답이 그 사실도 알려 주었는지 */
+function told({ by }) {
+  const twice = by.filter((b) => b.twice).length;
+  const knew = by.filter((b) => b.told).map((b) => esc(b.m));
+  if (!twice) return '';
+  const head = ` 한 회사의 이름을 둘 이상 적은 답은 ${twice}개이고, `;
+  if (!knew.length) return `${head}같은 회사라는 말은 어디에도 없습니다.`;
+  return `${head}같은 회사라고 알 수 있게 적은 AI는 ${knew.join(', ')}입니다.`;
+}
+
 const HUE = ['#a23d2a', '#24573f', '#213c68', '#6b4a2c', '#6d4a7a'];
 /** AI 마다 적은 이름. 같은 회사는 같은 색 */
 export function byModel(alley) {
@@ -114,7 +124,7 @@ export function byModel(alley) {
     return `<tr><th scope="row">${esc(answer.m)}<small>문 ${answer.names.length} 집 ${answer.homes}</small></th><td>${dots.join('')}</td></tr>`;
   });
   return `<section><h2>AI마다 적은 이름</h2>
-<p class="lead">답 ${alley.answers}개에 나온 차례입니다. 색이 같으면 같은 회사입니다. 이름을 누르면 GenRank.com의 그 이름 기록이 열립니다.</p>
+<p class="lead">답 ${alley.answers}개에 나온 차례입니다. 색이 같으면 같은 회사입니다.${told(alley)} 이름을 누르면 GenRank.com의 그 이름 기록이 열립니다.</p>
 <table>${rows.join('')}</table>
 <p class="src">출처: <a href="${genrank.question(alley.slug)}">GenRank.com의 이 질문</a> (${WEEK} 측정)</p></section>`;
 }
@@ -139,7 +149,7 @@ export function windows() {
   const answers = site.models.reduce((s, m) => s + m.answers, 0);
   const worst = ordered.filter((a) => a.by.some((x) => x.twice)).slice(0, 5);
   return `<section><h2>AI 답 ${many(answers)}개 가운데 ${twice}개가 한 회사를 두 번 적었습니다</h2>
-<p class="lead">창 하나가 답 하나입니다. 불 켜진 창은 주인이 같은 이름을 둘 이상 다른 곳처럼 적은 답입니다. 이름만 봐도 한 회사인 경우(KT와 KT M모바일)는 세지 않았습니다.</p>
+<p class="lead">창 하나가 답 하나입니다. 불 켜진 창은 주인이 같은 이름을 둘 이상 다른 곳처럼 적은 답입니다. 같은 회사라고 알아챌 말이 한마디라도 있는 답은 ${site.models.reduce((s, m) => s + m.told, 0)}개입니다. 이름만 봐도 한 회사인 경우(KT와 KT M모바일)는 세지 않았습니다. <a href="/versus/">비교하라더니 한집</a></p>
 <ul class="blocks">${site.models.map(building).join('')}</ul>
 <p class="src">그런 답이 나온 GenRank.com 질문: ${worst.map((a) => `<a href="${genrank.question(a.slug)}">${esc(a.label)}</a>`).join(', ')} 등 (질문 ${many(site.questions)}개, ${WEEK} 측정). 회사로 묶어 센 수는 이 사이트의 계산입니다.</p></section>`;
 }

@@ -1,6 +1,6 @@
 // 또 만나면 끝: 하루마다 놀이 한 판, 셈한 결과, 모든 질문. 출근하는 날은 첫 화면(/)에 있고 나머지는 /walk/ 아래에 있다
 import { calendar, folk, heaven, lanes, wall } from '../board.mjs';
-import { and, escape as esc, josa, key, num } from '../core.mjs';
+import { and, escape as esc, josa, num, solo } from '../core.mjs';
 import { clockText, sky } from '../day.mjs';
 import { cast } from '../doors.mjs';
 import { nick, wardrobe } from '../folk.mjs';
@@ -22,7 +22,7 @@ const LEAD = {
 /** 하루: 놀이에 넘길 자료(play), 아무 문이나 두드린 셈(any), AI 마다 셈(each) */
 const days = site.walks.map(({ id, name, hours }) => {
   const names = [...new Set(hours.flatMap((h) => h.q.flatMap((q) => q.names)))];
-  const homes = Object.fromEntries(names.map((n) => [n, ownerOf(n)?.id || 'solo-' + key(n)]));
+  const homes = Object.fromEntries(names.map((n) => [n, ownerOf(n)?.id || solo(n)]));
   const who = Object.fromEntries(names.filter(ownerOf).map((n) => [homes[n], ownerOf(n).name]));
   const links = Object.fromEntries(names.filter(linkOf).map((n) => [n, linkOf(n)]));
   // 회사 표에 없는 이름은 저 혼자 한 집이다
@@ -91,6 +91,7 @@ export function game(day, head) {
 <p class="say" id="from" hidden></p></div>
 <div class="walk hint" style="--sky:${sky(hours[0].t).sky}"><div class="sky">${heaven(steps, 0)}</div>
 <div class="scene" style="--m:6">${wall(steps[0], 0, play)}</div></div>
+<button class="btn" id="ear" hidden>폰 두드려 열기</button>
 ${folk(site.ais)}
 <div class="told"><p id="told" aria-live="polite">문을 누르면 주인이 대답합니다.</p><button class="link" data-sound>소리 끄기</button></div>
 <div id="met" hidden><p>만난 주인</p><ul></ul></div>

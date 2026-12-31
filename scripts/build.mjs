@@ -14,6 +14,7 @@ import { unit } from '../src/pages/parts.mjs';
 import { questions } from '../src/pages/question.mjs';
 import { shell, slim } from '../src/pages/shell.mjs';
 import { days, today } from '../src/pages/today.mjs';
+import { versus } from '../src/pages/versus.mjs';
 import { walks } from '../src/pages/walk.mjs';
 
 if (site.fixture) throw new Error('연습 자료로는 배포본을 만들지 않는다');
@@ -45,6 +46,7 @@ const pages = [
   all(),
   index(),
   ...each(),
+  versus(),
   check(),
   news(),
   ...companies(),

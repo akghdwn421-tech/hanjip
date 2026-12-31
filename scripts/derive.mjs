@@ -6,6 +6,7 @@ import { brand, lexicon } from '../src/brand.mjs';
 import { body, clarity, look, quote } from '../src/gone.mjs';
 import { lineup } from '../src/folk.mjs';
 import { alias } from '../src/table.mjs';
+import { ties, versus } from '../src/ties.mjs';
 
 const env = process.env;
 const read = (file) => (fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : '');
@@ -88,6 +89,20 @@ const names = gone.map(({ find: _, knew: __, only, ...item }, i) => {
       .sort((a, b) => clarity(b.t) - clarity(a.t))
       .slice(0, 3),
   };
+});
+
+// ── 비교하라더니 한집: 규칙으로 찾은 문장을 하나씩 읽어 보고 맞는 것만 data/versus.json 에 적어 두었다.
+// 답이 바뀌어 그 문장이 없어졌거나 이름의 주인이 달라졌으면 싣지 않는다 ──
+const pairs = json('data/versus.json', []).flatMap(({ slug, m, names: list, from }) => {
+  const text = answers.find((a) => a.slug === slug && a.model === m)?.text;
+  const [house, other] = group(list, owners, idx);
+  const line = text && !other && house.owner && !ties(text, list, house.owner) && versus(text, list, house.owner);
+  if (!line) {
+    console.log('비교하라는 문장이 없음', slug, m, list.join('+'));
+    return [];
+  }
+  const at = from ? line.indexOf(from) : 0;
+  return [{ slug, m, names: list, id: house.owner.id, t: at > 0 ? `… ${line.slice(at)}` : line }];
 });
 
 // ── 보여 줄 골목: 한집이 있는 질문 전부와, 모두 다른 회사인 질문 몇 개 ──
@@ -188,6 +203,7 @@ const site = {
   cats: cats.filter((c) => c.name),
   homes: Object.fromEntries(Object.entries(homes).map(([id, { cats: _, ...h }]) => [id, h])),
   gone: { names: names.filter((g) => g.said), answers: heard.size, missed: missed.size },
+  versus: pairs,
   others: [...others]
     .filter(([n, count]) => count > 1 && key(n).length > 1)
     .sort((a, b) => b[1] - a[1])
@@ -209,6 +225,17 @@ console.log('질문', site.questions, '한집 있음', site.twin, '골목', pick
 console.log('없어진 이름', site.gone.names.length, '답', heard.size, '바뀐 것을 안 적은 답', missed.size);
 
 if (process.argv.includes('-v')) {
+  // 새 주를 받으면 여기 나온 문장을 읽어 보고 data/versus.json 에 더한다
+  for (const a of all) {
+    for (const { m, names: list } of a.by.filter((b) => b.twice && !b.told)) {
+      const text = answers.find((x) => x.slug === a.slug && x.model === m).text;
+      for (const h of twins(group(list, owners, idx))) {
+        const two = h.names.flatMap((x, i) => h.names.slice(i + 1).map((y) => [x, y]));
+        const hit = two.map((pair) => [pair, versus(text, pair, h.owner)]).find(([, t]) => t);
+        if (hit) console.log(`비교 ${a.slug} | ${m} | ${hit[0].join('+')} | ${hit[1]}`);
+      }
+    }
+  }
   for (const a of interesting) {
     const list = twins(group(a.top, owners, idx)).map((h) =>
       h.names.map((n) => n + (a.item[n] ? `(${a.item[n]})` : '')).join('+'),

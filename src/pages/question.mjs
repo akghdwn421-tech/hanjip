@@ -4,6 +4,7 @@ import { alleys, lastWeek, old } from './context.mjs';
 import { story } from '../bits.mjs';
 import { change } from '../keep.mjs';
 import { byModel, next, play, recorded, sceneData, signs } from './parts.mjs';
+import { quote, verdict, versusOf } from './versus.mjs';
 
 /** 이 질문의 답에 나온 옛 이름 */
 function oldHere(alley) {
@@ -14,6 +15,13 @@ function oldHere(alley) {
     return `<li><b><a href="${g.href}">${esc(g.n)}</a></b><span>${esc(g.title)}. ${esc(josa(models.join(', '), '은', '는'))} 이 사실을 적지 않았습니다.</span></li>`;
   });
   return `<section><h2>이 골목에 남은 옛 이름</h2><ul class="rows">${rows.join('')}</ul></section>`;
+}
+
+/** 이 질문의 답이 비교하라며 적은 한집 */
+function together(alley) {
+  const list = versusOf(alley.slug);
+  if (!list.length) return '';
+  return `<section><h2>비교하라며 적은 한집</h2><p class="lead">${verdict(list[0])}</p>${list.map(quote).join('')}<p class="src"><a href="/versus/">비교하라더니 한집, 전부 보기</a></p></section>`;
 }
 
 /** 지난주 측정과 달라진 이름 */
@@ -43,7 +51,7 @@ const page = (alley) => {
     body: `${play(alley, `<h1>${esc(label)} 골목</h1>`)}
 <div id="after" hidden><section><h2>이 골목 지켜보기</h2><p class="lead">AI가 적는 이름은 매주 달라집니다. 지켜보기를 눌러 두고 다시 오시면 새로 들어온 이름과 빠진 이름을 보여 드립니다.</p><div class="bs"><button class="btn line" id="watch" aria-pressed="false">이 골목 지켜보기</button></div></section>
 <section><h2>다음 문</h2>${signs(next(alley))}<p class="src"><a href="/today/">오늘의 골목</a>에서는 대답을 듣기 전에 한집을 맞혀 봅니다.</p></section></div>
-${oldHere(alley)}${sinceLast(alley)}${byModel(alley)}${goods}
+${together(alley)}${oldHere(alley)}${sinceLast(alley)}${byModel(alley)}${goods}
 <p class="src"><a href="/c/${alley.cat}/">${esc(alley.catName)} 골목 전부</a></p>
 <noscript><p>${esc(story(alley.houses, alley.shut))}</p></noscript>`,
   };

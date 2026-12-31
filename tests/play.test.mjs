@@ -5,7 +5,7 @@ import { story, told } from '../src/bits.mjs';
 import { group, index } from '../src/core.mjs';
 import { clockText, course, sky } from '../src/day.mjs';
 import { runs, walked } from '../src/keep.mjs';
-import { Knocks } from '../src/tap.mjs';
+import { CAREFUL, Knocks, PLAY } from '../src/tap.mjs';
 import { kst, order, pick } from '../src/today.mjs';
 import { voices } from '../src/voice.mjs';
 
@@ -27,8 +27,8 @@ const hold = (t) => [
 /** 뒷면을 두드린 순간부터 울림이 잦아든다 */
 const hit = (t, at, force, hz, fade) =>
   t < at ? 0 : force * Math.exp((at - t) / fade) * Math.cos((6.2832 * hz * (t - at)) / 1000);
-const listen = (seconds, motion) => {
-  const ear = new Knocks();
+const listen = (seconds, motion, how) => {
+  const ear = new Knocks(how);
   const heard = { 1: 0, 2: 0 };
   const start = random() * 16;
   for (let i = 0; i < seconds * 60; i++) {
@@ -82,6 +82,23 @@ test('들고 있기, 걷기, 흔들기, 돌려 보기로는 열리지 않는다'
   assert.equal(listen(60, turn)[2], 0, '돌려 보기 1분');
 });
 
+test('묻지 않고 듣는 첫 화면은 또렷한 두드림만 듣는다. 지하철과 책상에서는 저절로 열리지 않는다', () => {
+  const tapping = (base, force) => (t) =>
+    push(base(t), hit(t, 1200, force, 45, 20) + hit(t, 1400, force * 0.9, 45, 20));
+  const opened = (motion, how) => Array.from({ length: 60 }, () => listen(3, motion, how)[2]).filter(Boolean).length;
+  assert.ok(opened(tapping(hold, 12), CAREFUL) > 52, '또렷한 두드림');
+  assert.ok(opened(tapping(hold, 1.2), CAREFUL) < 6, '스치거나 고쳐 쥔 것');
+  assert.ok(opened(tapping(hold, 5), PLAY) > 45, '첫 문이 열린 뒤의 두드림');
+  const subway = (t) => {
+    const [x, y, z] = hold(t);
+    return [x + noise() * 0.25, y + noise() * 0.3, z + noise() * 0.35 + (t % 1900 < 40 ? 2.2 * Math.cos(t / 9) : 0)];
+  };
+  assert.equal(listen(600, subway, CAREFUL)[2], 0, '지하철 10분');
+  const flat = () => [noise() * 0.02, noise() * 0.02, 9.8 + noise() * 0.02];
+  const down = (t) => push(t < 1450 ? hold(t) : flat(), hit(t, 1500, 12, 30, 40) + hit(t, 1700, 6, 30, 40));
+  assert.equal(opened(down, CAREFUL), 0, '책상에 내려놓기');
+});
+
 test('한 번만 두드리면 똑 하고 듣기만 한다. 화면을 누른 진동은 듣지 않는다', () => {
   const once = (t) => push(hold(t), hit(t, 1200, 9, 45, 18));
   assert.deepEqual(listen(3, once), { 1: 1, 2: 0 });
@@ -92,6 +109,14 @@ test('한 번만 두드리면 똑 하고 듣기만 한다. 화면을 누른 진�
     heard += ear.add(t, ...once(t));
   }
   assert.equal(heard, 0);
+  // 한 번 두드린 뒤 화면이 0.14초 멈춰 울림을 놓쳤다. 제자리로 돌아온 것을 두 번째 두드림으로 듣지 않는다
+  const slow = new Knocks();
+  let twice = 0;
+  for (let t = 0; t < 3000; t += 1000 / 60) {
+    if (t > 1210 && t < 1350) continue;
+    if (slow.add(t, ...once(t)) === 2) twice++;
+  }
+  assert.equal(twice, 0);
 });
 
 test('같은 회사는 어느 쪽에서나 같은 목소리, 한 골목 안에서 다른 회사는 다른 목소리', () => {

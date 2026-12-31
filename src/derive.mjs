@@ -1,5 +1,6 @@
 // GenRank 의 답 모음 하나를 골목 하나로 줄인다. 원문은 옮기지 않고 이름과 횟수만 남긴다.
 import { find, group, index, key, twins } from './core.mjs';
+import { ties } from './ties.mjs';
 
 const usable = (result) => (result.responses || []).filter((r) => r.status === 'ok' && r.entities?.length);
 const inOrder = (entities) => [...entities].sort((a, b) => (a.rank ?? 99) - (b.rank ?? 99));
@@ -45,7 +46,8 @@ export function tally(result, name = (n) => n, alias = () => false) {
 
 /**
  * 골목 하나. top 은 가장 많은 답에 나온 여섯 이름, more 는 그다음 이름들이다.
- * by 는 AI 하나가 적은 이름과, 그 이름들을 회사로 센 수(homes), 알고 보니 한집인 이름이 있는지(twice).
+ * by 는 AI 하나가 적은 이름과, 그 이름들을 회사로 센 수(homes), 알고 보니 한집인 이름이 있는지(twice),
+ * 있다면 같은 회사라는 것을 그 답을 읽고 알 수 있는지(told).
  */
 export function alley(result, meta, owners, { idx = index(owners), max = 6, name, alias } = {}) {
   const toBrand = name || ((n) => (find(n, idx)?.exact ? find(n, idx).n : n));
@@ -57,11 +59,13 @@ export function alley(result, meta, owners, { idx = index(owners), max = 6, name
     const list = inOrder(answer.entities).map((e) => shown.get(key(toBrand(e.name))) || toBrand(e.name));
     const unique = [...new Set(list)].slice(0, 10);
     const houses = group(unique, owners, idx);
+    const same = twins(houses);
     return {
       m: model.get(answer.model_id) || answer.model_id,
       names: unique,
       homes: houses.length,
-      twice: twins(houses).length > 0,
+      twice: same.length > 0,
+      told: same.some((h) => ties(answer.response_text, h.names, h.owner)),
     };
   });
   return {
@@ -80,15 +84,16 @@ export function alley(result, meta, owners, { idx = index(owners), max = 6, name
   };
 }
 
-/** AI 마다 답이 몇 개이고, 그 가운데 한 회사를 다른 곳처럼 두 번 적은 답이 몇 개인지 */
+/** AI 마다 답이 몇 개이고, 한 회사의 이름을 둘 이상 적은 답이 몇 개이고(twice), 그 사실을 알려 준 답이 몇 개인지(told) */
 export function byModel(alleys) {
   const all = new Map();
   for (const a of alleys) {
     for (const answer of a.by) {
-      if (!all.has(answer.m)) all.set(answer.m, { m: answer.m, answers: 0, twice: 0 });
+      if (!all.has(answer.m)) all.set(answer.m, { m: answer.m, answers: 0, twice: 0, told: 0 });
       const row = all.get(answer.m);
       row.answers++;
       if (answer.twice) row.twice++;
+      if (answer.told) row.told++;
     }
   }
   return [...all.values()].sort((a, b) => b.twice / b.answers - a.twice / a.answers);

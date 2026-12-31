@@ -1,5 +1,5 @@
 // 문 앞에서 벌어지는 일: 두드림, 말풍선, 신발 털개. 골목, 하루, 놀이가 같이 쓴다
-import { knock } from './sound.mjs';
+import { buzz, knock } from './sound.mjs';
 import { $, $$, calm } from './ui.mjs';
 import { wake } from './voice.mjs';
 
@@ -19,7 +19,7 @@ export function shake(unit) {
 export async function rap(unit) {
   wake();
   knock(Number(unit.dataset.kind));
-  navigator.vibrate?.([25, 100, 25]);
+  buzz([25, 100, 25]);
   shake(unit);
   unit.classList.add('knocked');
   await wait(480);

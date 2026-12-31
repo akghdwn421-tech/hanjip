@@ -1,9 +1,10 @@
 // 첫 화면
-import { escape as esc, josa, many } from '../core.mjs';
+import { escape as esc, many } from '../core.mjs';
 import { cast } from '../doors.mjs';
-import { alleyOf, BASE, moves, NAME, old, ordered, ownerOf, site, WEEK } from './context.mjs';
+import { alleyOf, BASE, moves, NAME, old, ordered, site, WEEK } from './context.mjs';
 import { glimpse } from './day.mjs';
 import { legend, moveList, openUnit, recorded, signs } from './parts.mjs';
+import { quote, silence, verdict, versusOf } from './versus.mjs';
 import { card, game, lostOf, sources, work } from './walk.mjs';
 
 // 바로 골라 갈 골목. 이번 주 측정에서 빠졌거나 한집이 없으면 빼고 낸다
@@ -18,11 +19,11 @@ const TOPICS = [
   'fashion-luggage-best-general',
   'beauty-fragrance-best-perfume-types',
 ];
-/** 이 화면을 여는 때. 이름들이 정말 한 회사인지는 만들 때마다 회사 표로 다시 본다 */
+/** 이 화면을 여는 때. AI 가 비교하라며 적은 문장이 이번 주 답에도 있고 이름의 주인이 같을 때만 싣는다 */
 const MOMENTS = [
-  ['travel-booking-best-general', '여행 전날 밤, 숙소 앱을 비교할 때', ['아고다', '부킹닷컴']],
-  ['vehicles-accessories-best-general-2', '새 차를 받기 전, 선팅 견적을 셋 받을 때', ['브이쿨', '후퍼옵틱', '루마']],
-  ['hr-best-general', '사람을 구하려고 공고를 두 곳에 올릴 때', ['잡코리아', '알바몬']],
+  ['lifestyle-realestate-best-general', '이사할 집을 찾으며 시세를 확인할 때'],
+  ['travel-booking-best-general', '여행 전날 밤, 숙소 앱을 비교할 때'],
+  ['vehicles-accessories-best-general-2', '새 차를 받기 전, 선팅 견적을 셋 받을 때'],
 ];
 const SHOWN = ['발란', '아시아나항공', '인터파크쇼핑', '집꾸미기', '워크넷', '더반찬&'];
 
@@ -33,16 +34,15 @@ function oldDoors(list) {
 }
 
 function moments() {
-  const rows = MOMENTS.filter(([slug, , names]) => {
-    const ids = new Set(names.map((n) => ownerOf(n)?.id));
-    return alleyOf.has(slug) && ids.size === 1 && !ids.has(undefined);
-  }).map(([slug, when, names]) => {
-    const all = names.length > 2 ? '셋 다' : '둘 다';
-    return `<li><b><a href="/q/${slug}/">${esc(when)}</a></b><span>${esc(josa(names.join(', '), '은', '는'))} ${all} ${esc(ownerOf(names[0]).name)} 집입니다.<small>GenRank.com 기록: ${recorded(names)}</small></span></li>`;
+  const rows = MOMENTS.filter(([slug]) => alleyOf.has(slug) && versusOf(slug).length).map(([slug, when]) => {
+    const [said] = versusOf(slug);
+    return `<li><h3><a href="/q/${slug}/">${esc(when)}</a></h3>${quote(said)}<p>${verdict(said)} <small>GenRank.com 기록: ${recorded(said.names)}</small></p></li>`;
   });
-  const [answers, twice] = ['answers', 'twice'].map((k) => site.models.reduce((s, m) => s + m[k], 0));
+  const { answers, twice, silent } = silence;
   return `<section><h2>견적이나 예약을 비교하기 전에도 두드려 봅니다</h2>
-<p class="lead">AI 답 ${many(answers)}개 가운데 ${many(twice)}개가 한 회사의 이름을 둘 이상, 서로 다른 곳처럼 적었습니다. 같은 집은 한 곳으로 세고, 빈자리에 다른 회사를 넣어 비교하시면 됩니다.</p><ul class="rows">${rows.join('')}</ul></section>`;
+<p class="lead">AI는 주인이 같은 두 곳을 서로 비교해 보라고 적기도 합니다. 답 ${many(answers)}개 가운데 ${many(twice)}개가 한 회사의 이름을 둘 이상 적었고, 그중 ${silent}개는 같은 회사라는 말을 한마디도 적지 않았습니다. 같은 집은 한 곳으로 세고, 빈자리에 다른 회사를 넣어 비교하시면 됩니다.</p>
+<ul class="moments">${rows.join('')}</ul>
+<p class="src"><a href="/versus/">비교하라더니 한집, 전부 보기</a> (출처: GenRank.com, ${WEEK} 측정)</p></section>`;
 }
 
 /** 물건을 골라 그 골목으로 가는 줄 */
@@ -57,7 +57,7 @@ export function home() {
   const body = `${game(
     work,
     `<h1>AI가 추천한 것만 쓰는 하루<br>같은 회사를 또 만나면 끝</h1>
-<p class="lead">출근길 지하철에서 오늘 하루를 먼저 걸어 보세요.</p>`,
+<p class="lead">출근길 지하철에서 <span class="phone">폰 뒤를 <b>똑똑</b> 두드려 보세요.</span> <span class="pc">오늘 하루를 먼저 걸어 보세요.</span></p>`,
   )}
 ${moments()}
 <section id="memory" hidden><h2>지난번에 보던 것</h2>
@@ -84,7 +84,7 @@ ${sources(work)}`;
     url: '/',
     title: NAME,
     fullTitle: `${NAME}: AI가 추천한 것만 쓰는 하루`,
-    desc: `출근길에 AI가 추천한 문만 두드리며 오늘 하루를 먼저 걸어 봅니다. 같은 회사를 또 만나면 끝입니다. 길은 0시마다 바뀌고, 아무 문이나 두드리면 100번에 ${lost}번은 밤까지 가지 못합니다.`,
+    desc: `폰 뒤를 똑똑 두드리면 AI가 추천한 문이 열리고 주인이 대답합니다. 출근길에 먼저 걸어 보는 오늘 하루, 같은 회사를 또 만나면 끝입니다. 길은 0시마다 바뀌고, 아무 문이나 두드리면 100번에 ${lost}번은 밤까지 가지 못합니다.`,
     ld: {
       '@context': 'https://schema.org',
       '@type': 'WebSite',

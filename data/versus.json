@@ -1,0 +1,25 @@
+[
+  {
+    "slug": "lifestyle-realestate-best-general",
+    "m": "Gemini 3.5 Flash-Lite",
+    "names": ["직방", "호갱노노"],
+    "from": "네이버 부동산이나"
+  },
+  { "slug": "ecommerce-shopping-best-general-5", "m": "Claude Haiku 5.5", "names": ["다나와", "에누리"] },
+  { "slug": "travel-booking-best-general", "m": "Gemini 3.5 Flash-Lite", "names": ["아고다", "부킹닷컴"] },
+  { "slug": "vehicles-accessories-best-general-2", "m": "GPT-6 Luna", "names": ["브이쿨", "후퍼옵틱", "루마"] },
+  { "slug": "hr-jobs-best-general-2", "m": "Google AI Overviews", "names": ["잡코리아", "잡플래닛"] },
+  { "slug": "entertainment-webtoon-best-general-2", "m": "Claude Haiku 5.5", "names": ["봄툰", "레진코믹스"] },
+  {
+    "slug": "fashion-activewear-best-golf-wear",
+    "m": "GPT-6 Luna",
+    "names": ["타이틀리스트", "풋조이"],
+    "from": "타이틀리스트나"
+  },
+  {
+    "slug": "vehicles-accessories-best-general-2",
+    "m": "Google AI Overviews",
+    "names": ["브이쿨", "후퍼옵틱", "루마"]
+  },
+  { "slug": "travel-booking-best-general", "m": "Naver AI Briefing", "names": ["아고다", "부킹닷컴"] }
+]

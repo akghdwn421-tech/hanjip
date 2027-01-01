@@ -6,8 +6,9 @@ import { and, cnt, escape as esc, josa, num } from './core.mjs';
 import { clockText, dayText, sky } from './day.mjs';
 import { figure, nick, PAL } from './folk.mjs';
 import { far, walked } from './keep.mjs';
+import { fill, leave, listenAt, write } from './phonedoor.mjs';
 import { lay, rap, read, shake, talk, wait } from './porch.mjs';
-import { buzz, creak, knock } from './sound.mjs';
+import { buzz, creak, knock, quiet } from './sound.mjs';
 import { asks, canFeel, CAREFUL, listen, PLAY } from './tap.mjs';
 import { kst } from './today.mjs';
 import { $, $$, calm, copy, glide, picture, share, toast } from './ui.mjs';
@@ -130,6 +131,7 @@ export function playWalk(root, page) {
 
   function start(next, drawn = false) {
     turn++;
+    $('.phonedoor')?.remove();
     seed = next;
     live = seed === kst(); // 자정을 넘겨 끝내도 시작한 날의 길로 센다
     const plain = path(hours, seed);
@@ -222,21 +224,29 @@ export function playWalk(root, page) {
     const met = again && $(`#met [data-home="${home}"]`);
     stand(unit, 'me ear');
     await still(wait(520));
-    talk(scene, unit, '', behind(again), '', true);
-    say(behind(again), voice.get(home), true);
+    const words = behind(again);
+    const speak = () => say(words, voice.get(home), true);
+    const feels = root.classList.contains('ear') && !quiet(); // 움직임을 아는 휴대폰에서는 폰을 귀에 댄다
+    if (feels) {
+      told.textContent = '폰을 귀에 대 보세요.';
+      await still(listenAt(unit, words, speak));
+    } else {
+      talk(scene, unit, '', words, '', true);
+      speak();
+    }
     lay(unit, again ? owner : '처음', again ? RED : GREEN);
     told.textContent = overheard(owner, name, again);
     met?.classList.add('heard');
-    await still(read(1300));
+    await still(read(feels ? 600 : 1600));
     met?.classList.remove('heard');
     const crowd = $('.crowd', unit);
     $('.ear', crowd).remove();
     crowd.style.setProperty('--n', crowd.children.length);
     busy = spy.disabled = false;
-    point(point.at);
+    point($$('.unit', scene).indexOf(unit), 2 * HOP); // 들은 문을 바로 두드릴 수 있게 '똑똑'이 거기 머문다
   }
 
-  /** 내가 문 하나를 두드린다 */
+  /** 내가 문 하나를 두드린다. 첫 문과, 아까 만난 주인이 나오는 마지막 문은 화면을 채우며 열린다 */
   async function visit(unit) {
     if (busy) return;
     busy = true;
@@ -249,12 +259,15 @@ export function playWalk(root, page) {
     spy.disabled = true; // 걷는 사이에는 누르지 못한다
     if (!hour) root.scrollIntoView({ block: 'start', behavior: glide });
     stand(unit);
-    await still(rap(unit));
+    const cover = !hour || again ? fill(unit) : null;
+    await still(rap(unit, cover));
     creak(Number(kind));
     unit.classList.add('open');
+    cover?.classList.add('open');
     await still(wait(140));
-    const { word, line } = greet(owner, name, again);
-    talk(scene, unit, word, owner, '입니다');
+    const { word, line, before } = greet(owner, name, again);
+    if (cover) write(cover, again ? 'again' : '', `${owner}입니다`, word, before);
+    else talk(scene, unit, word, owner, '입니다');
     say(line, voice.get(home));
     lay(unit, owner, again && RED);
     if (again) {
@@ -268,6 +281,10 @@ export function playWalk(root, page) {
       const found =
         owner === name ? `${josa(name, '을', '를')} 만났습니다.` : `${josa(name, '은', '는')} ${owner} 집입니다.`;
       told.textContent = hour ? found : `${found} 이제 ${josa(owner, '을', '를')} 또 만나면 끝입니다.`;
+    }
+    if (cover) {
+      await still(read(again ? 2600 : 1300));
+      leave(cover, unit);
     }
     await still(wait(again ? 900 : 420));
     const out = await openOthers();

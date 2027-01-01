@@ -1,5 +1,6 @@
 # flow.py : 사람이 하듯 눌러 보는 검사. 휴대폰과 PC, 밝은 기기와 어두운 기기 네 조합에서 모두 통과해야 한다
 import json
+import re
 import sys
 import urllib.parse
 from concurrent.futures import ThreadPoolExecutor
@@ -25,6 +26,13 @@ MOTION = """(knocks) => { const start = performance.now();
     dispatchEvent(new DeviceMotionEvent('devicemotion', { interval: 16,
       accelerationIncludingGravity: { x: wave, y: 4 + wave + v * 0.2, z: 8.5 + wave + v } }));
     if (t > 60000) clearInterval(timer); }, 16); }"""
+
+# 손에 든 폰의 자세. window.pose 를 바꾸면 그 자세로 천천히 움직인다
+POSE = """() => { let now = window.pose = [0, 4, 8.5];
+  setInterval(() => { now = now.map((v, i) => v + (window.pose[i] - v) * 0.12);
+    const wave = 0.1 * Math.sin(performance.now() / 17);
+    dispatchEvent(new DeviceMotionEvent('devicemotion', { interval: 16,
+      accelerationIncludingGravity: { x: now[0] + wave, y: now[1] + wave, z: now[2] + wave } })); }, 16); }"""
 
 
 def go(page, path):
@@ -172,6 +180,8 @@ FAST = "{ const real = setTimeout; window.setTimeout = (f, ms, ...a) => real(f, 
 def walk(page):
     """첫 화면의 놀이: 처음 만난 주인이면 다음 시간으로, 또 만나면 끝. 결과를 보내면 같은 길을 걷는다"""
     page.add_init_script(FAST)
+    page.add_init_script("""window.said = []; new MutationObserver(() => { const p = document.querySelector('.phonedoor p');
+      if (p?.textContent) said.push(p.textContent); }).observe(document, { childList: true, subtree: true });""")
     go(page, "/")
     expect(page.locator(".walk .crowd i")).to_have_count(6)  # AI 여섯이 저마다 먼저 적은 문 앞에 서 있다
     data = page.evaluate("JSON.parse(document.querySelector('#d').textContent)")
@@ -197,6 +207,9 @@ def walk(page):
 
     first, again = play(True)
     expect(page.locator("#result .count")).to_contain_text("에 끝났습니다")
+    said = page.evaluate("said")  # 첫 문과 마지막 문은 화면을 채우며 열린다
+    assert len(set(said)) == 2 and said[0].startswith("네,"), said
+    assert said[-1].startswith("또 오셨네요,") and first in said[-1], said
     expect(page.locator("#result .say")).to_contain_text(first)
     expect(page.locator("#result .house .unit")).to_have_count(2)
     expect(page.locator("#result .house")).to_contain_text(again)
@@ -330,7 +343,9 @@ def door(page):
     expect(page.locator(".walk.ear .unit.now")).to_have_count(1)
     page.wait_for_timeout(1900)
     expect(page.locator(".walk .unit.open")).to_have_count(0)  # 똑 한 번으로는 열리지 않는다
-    expect(page.locator(".way .past")).to_have_count(1, timeout=9000)  # 똑똑
+    expect(page.locator(".phonedoor.open p")).to_have_text(re.compile("^네,.+입니다$"), timeout=9000)  # 똑똑: 폰이 문이 되어 열린다
+    expect(page.locator(".phonedoor")).to_have_count(0)
+    expect(page.locator(".way .past")).to_have_count(1)
     expect(mine).to_have_count(0)
     expect(page.locator("#met li")).to_have_count(1)
     expect(mine).to_have_count(1)  # 다음 시간의 문도 두드려 연다
@@ -340,8 +355,10 @@ def door(page):
     page.locator(".walk .unit").last.click()
     expect(page.locator(".way .past")).to_have_count(1)
     page.click("#spy")
-    expect(told).to_contain_text("안에서 '", timeout=9000)  # 엿듣기를 눌러 두고 똑똑 하면 열지 않고 듣는다
+    expect(told).to_contain_text("안에서 '", timeout=16000)  # 엿듣기를 눌러 두고 똑똑 하면 열지 않고 듣는다
+    heard = told.inner_text().split(" 안에서")[0]
     expect(page.locator(".walk .unit.open")).to_have_count(0)
+    expect(page.locator(".walk .unit.now")).to_have_attribute("data-name", heard)  # '똑똑'은 방금 들은 문에 다시 붙는다
     page.add_init_script("DeviceMotionEvent.requestPermission = async () => window.no ? 'denied' : 'granted'")
     go(page, "/")
     page.evaluate(MOTION, [1500, 1720])
@@ -362,6 +379,50 @@ def door(page):
     ear.click()
     expect(ear).to_be_hidden()
     expect(lead).to_have_text("출근길 지하철에서 오늘 하루를 먼저 걸어 보세요.", use_inner_text=True)
+
+
+def press(page):
+    """엿들을 문을 고르면 그 문이 화면을 채운다. 폰을 귀에 대면 들리고, 떼면 들은 말이 보인다. 들지 않아도 조금 뒤에 들린다"""
+    cover, line, told = page.locator(".phonedoor"), page.locator(".phonedoor p"), page.locator("#told")
+    doors = page.locator(".walk .unit")
+    go(page, "/")
+    if page.viewport_size["width"] > 600:
+        return
+    page.evaluate(POSE)
+    expect(page.locator(".walk.ear .unit.now")).to_have_count(1)
+    doors.first.click()
+    expect(page.locator("#spy")).to_be_enabled()
+    page.click("#spy")
+    doors.nth(4).click()
+    expect(line).to_have_text("폰을 귀에 대 보세요")
+    box = cover.bounding_box()
+    page.wait_for_timeout(1500)
+    expect(line).to_have_text("폰을 귀에 대 보세요")  # 보는 동안에는 기다린다
+    box, view = cover.bounding_box(), page.viewport_size
+    assert (box["width"], box["height"]) == (view["width"], view["height"]), f"화면을 채우지 않는다 {box}"
+    page.evaluate("window.pose = [6, 7.6, 0.8]")  # 귀에 댄다
+    expect(line).to_have_text("쉿", timeout=1600)
+    page.mouse.click(180, 300)  # 뺨이 닿아도 눌리는 것이 없다
+    page.wait_for_timeout(2500)
+    expect(line).to_have_text("쉿")
+    page.evaluate("window.pose = [0, 4, 8.5]")  # 다시 본다
+    expect(line).to_have_text(re.compile("누구세요|또 오셨어요"), timeout=1600)
+    expect(cover).to_have_count(0)
+    expect(told).to_contain_text("안에서 '")
+    expect(page.locator(".walk .unit.open")).to_have_count(0)
+    expect(page.locator("#spy")).to_have_text("엿듣기 2번 남음")
+    page.click("#spy")
+    doors.nth(1).click()
+    expect(line).to_have_text("폰을 귀에 대 보세요")
+    expect(line).to_have_text("쉿", timeout=4500)  # 들지 않아도 들린다
+    expect(cover).to_have_count(0)
+    page.click("#spy")
+    doors.nth(2).click()
+    expect(line).to_have_text("폰을 귀에 대 보세요")
+    cover.click()  # 누르면 바로 들린다
+    expect(line).to_have_text("쉿", timeout=400)
+    expect(cover).to_have_count(0)
+    expect(page.locator("#spy")).to_be_hidden()
 
 
 def week(page):
@@ -547,7 +608,7 @@ def run(job):
 
 
 SCREENS = [(360, "light"), (360, "dark"), (1280, "light"), (1280, "dark")]
-JOBS = [(*s, step) for s in SCREENS for step in (alley, knock, door, spy, today, day, walk, week, watch, paste, hand, names, around)]
+JOBS = [(*s, step) for s in SCREENS for step in (alley, knock, door, spy, press, today, day, walk, week, watch, paste, hand, names, around)]
 if len(sys.argv) > 1:  # 이름을 주면 그 단계만 본다
     JOBS = [job for job in JOBS if job[2].__name__ in sys.argv[1:]]
 with ThreadPoolExecutor(5) as pool:

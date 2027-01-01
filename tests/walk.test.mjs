@@ -101,7 +101,8 @@ test('엿듣기: 귀를 대 보아도 시간은 가지 않고, 아까 만난 주
 
 test('주인은 아까 온 손님을 알아보고, 어느 문이 한집이었는지 말한다', () => {
   const first = { t: '10:00', name: '스타벅스' };
-  assert.deepEqual(greet('신세계그룹', '스타벅스'), { word: '네,', line: '네, 신세계그룹입니다' });
+  assert.deepEqual(greet('신세계그룹', '스타벅스'), { word: '네,', line: '네, 신세계그룹입니다', before: '' });
+  assert.equal(greet('신세계그룹', '피코크', first).before, '아까 스타벅스도 저희 집입니다');
   const again = (owner, name) => greet(owner, name, first).line;
   assert.equal(again('신세계그룹', '피코크'), '또 오셨네요, 신세계그룹입니다. 아까 스타벅스도 저희 집입니다');
   assert.equal(again('신세계그룹', '스타벅스'), '또 오셨네요, 신세계그룹입니다. 아까도 이 문으로 오셨습니다');

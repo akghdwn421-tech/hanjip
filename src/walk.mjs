@@ -136,7 +136,7 @@ export function route(steps, homes) {
 
 /** 문을 연 주인의 말. 아까 온 손님(again)이면 알아보고, 그때 그 문도 제 집이라고 한다 */
 export function greet(owner, name, again) {
-  if (!again) return { word: '네,', line: `네, ${owner}입니다` };
+  if (!again) return { word: '네,', line: `네, ${owner}입니다`, before: '' };
   const word = '또 오셨네요,';
   const before =
     again.name === name
@@ -144,7 +144,7 @@ export function greet(owner, name, again) {
       : again.name === owner
         ? '아까도 저희 집에 오셨습니다'
         : `아까 ${again.name}도 저희 집입니다`;
-  return { word, line: `${word} ${owner}입니다. ${before}` };
+  return { word, line: `${word} ${owner}입니다. ${before}`, before };
 }
 
 /** 문 너머에서 하는 말. 처음 만나는 주인은 누구냐고 묻는다 */

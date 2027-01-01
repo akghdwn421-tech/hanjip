@@ -129,3 +129,27 @@ export function hear(ear, motion, seconds, hz = 60) {
   }
   return heard;
 }
+
+/** 보던 폰을 귀로 올려 대고 있다가 다시 내린다. 기울이는 만큼도, 대는 귀도 사람마다 다르다. base 는 그동안의 흔들림 */
+export function lifted(base) {
+  const start = between(900, 1800);
+  const there = start + between(350, 900);
+  const leave = there + between(1500, 3000);
+  const back = leave + between(350, 900);
+  const [roll, lean] = [between(0.35, 1.2) * (random() < 0.5 ? -1 : 1), between(-0.26, 0.26)];
+  const [look, push] = [1.5708 - between(0.3, 1.2), [between(-3, 3), between(-3, 3), between(-3, 3)]];
+  const part = (t, from, to) => Math.min(1, Math.max(0, (t - from) / (to - from)));
+  const ease = (p) => p * p * (3 - 2 * p);
+  const mean = [0, 1, 2].map(
+    (i) => Array.from({ length: 300 }, (_, k) => base(k * 37)[i]).reduce((a, b) => a + b) / 300,
+  );
+  const motion = (t) => {
+    const [up, down] = [part(t, start, there), part(t, leave, back)];
+    const near = ease(up) - ease(down);
+    const [face, side] = [look * (1 - near) + lean * near, roll * near]; // 화면이 하늘을 보는 만큼, 옆으로 기운 만큼
+    const pull = [Math.cos(face) * Math.sin(side), Math.cos(face) * Math.cos(side), Math.sin(face)];
+    const swing = Math.sin(6.2832 * up) - Math.sin(6.2832 * down); // 팔이 움직이는 빠르기가 바뀐다
+    return base(t).map((v, i) => v - mean[i] + 9.8 * pull[i] + push[i] * swing);
+  };
+  return { motion, there, leave, back };
+}

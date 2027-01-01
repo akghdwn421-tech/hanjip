@@ -15,12 +15,12 @@ export function shake(unit) {
   );
 }
 
-/** 똑똑 두드리고, 안에서 나올 때까지 기다린다 */
-export async function rap(unit) {
+/** 똑똑 두드리고, 안에서 나올 때까지 기다린다. cover 는 그 문이 화면을 채웠을 때의 칸 */
+export async function rap(unit, cover) {
   wake();
   knock(Number(unit.dataset.kind));
   buzz([25, 100, 25]);
-  shake(unit);
+  shake(cover ? $('.door', cover) : unit);
   unit.classList.add('knocked');
   await wait(480);
   unit.classList.remove('knocked');

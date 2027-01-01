@@ -339,6 +339,95 @@
     transform: scale(0.6);
   }
 }
+/* 폰이 문이 된다: 두드린 문, 엿듣는 문이 화면을 채운다 */
+.phonedoor {
+  position: fixed;
+  z-index: 60;
+  inset: 0;
+  overflow: hidden;
+  touch-action: none;
+  animation: near 0.36s cubic-bezier(0.3, 1.1, 0.4, 1);
+  transition:
+    opacity 0.28s,
+    transform 0.28s;
+}
+.phonedoor.gone {
+  opacity: 0;
+  transform: scale(0.4);
+}
+@keyframes near {
+  from {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+}
+/* 담의 타일도 문만큼 가까워진다 */
+.phonedoor::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0.5;
+  background:
+    linear-gradient(#cbbfac 7px, transparent 7px) 0 0 / 224px 88px,
+    linear-gradient(90deg, #cbbfac 7px, transparent 7px) 0 0 / 224px 176px,
+    linear-gradient(90deg, #cbbfac 7px, transparent 7px) 112px 88px / 224px 176px;
+}
+.phonedoor .door {
+  --wide: 60vh;
+  position: absolute;
+  top: 11%;
+  left: calc((100vw - var(--wide)) / 2);
+  width: var(--wide);
+}
+@media (orientation: portrait) {
+  .phonedoor .door {
+    --wide: max(100vw, 60vh);
+  }
+}
+.phonedoor p {
+  position: absolute;
+  left: 50%;
+  bottom: 30%;
+  width: max-content;
+  max-width: 92vw;
+  padding: 13px 20px 14px;
+  border: 3px solid #2b2420;
+  border-radius: 16px;
+  background: #fff;
+  color: #2b2420;
+  box-shadow: 0 5px 18px rgba(30, 22, 18, 0.35);
+  text-align: center;
+  word-break: keep-all;
+  transform: translateX(-50%);
+  animation: say 0.24s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+.phonedoor p:empty {
+  display: none;
+}
+.phonedoor p b {
+  display: block;
+  font:
+    400 clamp(26px, 8.4vw, 40px)/1.2 DoHyeon,
+    sans-serif;
+}
+.phonedoor p small {
+  display: block;
+  font-size: 17px;
+  font-weight: 600;
+  color: #6a5f55;
+}
+.phonedoor .ask {
+  border: 0;
+  border-radius: 6px;
+  color: var(--sign);
+  transform: translateX(-50%) rotate(-3deg);
+}
+.phonedoor .shut {
+  border-style: dashed;
+}
+.phonedoor .again b {
+  color: #c23a28;
+}
 /* 엿듣기를 누른 동안: 문마다 '쉿'이 붙는다. 폰 뒤를 두드리는 휴대폰에서는 붙은 문 하나에만 */
 .lean .unit::after {
   content: '쉿';
@@ -378,6 +467,10 @@
 }
 .still .pc {
   display: inline;
+}
+/* '똑똑'이 붙으면 그 문의 말풍선은 걷힌다 */
+.unit.now .talk {
+  opacity: 0;
 }
 @media (pointer: fine) {
   .phone {
@@ -520,6 +613,8 @@
   #met .again,
   #met .heard,
   #spy,
+  .phonedoor,
+  .phonedoor p,
   .hint:not(.ear) .unit::after {
     animation: none;
   }

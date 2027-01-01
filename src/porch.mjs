@@ -26,12 +26,12 @@ export async function rap(unit) {
   unit.classList.remove('knocked');
 }
 
-/** 문 안에서 나온 말풍선. 장면에 하나만 떠 있다 */
-export function talk(scene, unit, small, big, tail = '') {
+/** 문 안에서 나온 말풍선. 장면에 하나만 떠 있다. 닫힌 문 너머의 말(shut)은 점선으로 두른다 */
+export function talk(scene, unit, small, big, tail = '', shut = false) {
   $('.talk', scene)?.remove();
   $$('.unit', scene).forEach((u) => u.classList.toggle('talking', u === unit));
   const box = document.createElement('span');
-  box.className = 'talk';
+  box.className = shut ? 'talk shut' : 'talk';
   box.ariaHidden = 'true'; // 같은 말을 장면 아래 글로도 적는다
   for (const [tag, text] of [
     ['small', small],
@@ -52,6 +52,7 @@ export function lay(unit, who, color) {
   mat.textContent = who;
   mat.style.setProperty('--w', [...who].length);
   if (color) mat.style.setProperty('--mat', color);
+  else mat.style.removeProperty('--mat');
   unit.setAttribute('aria-label', `${unit.dataset.name}, ${who}`);
   unit.classList.add('named');
 }

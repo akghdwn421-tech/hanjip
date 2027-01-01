@@ -44,13 +44,15 @@ export function wake() {
 /** 하던 말을 멈춘다 */
 export const hush = () => globalThis.speechSynthesis?.cancel();
 
-export function say(text, no) {
+/** no 번 목소리로 말한다. shut 이면 닫힌 문 너머라 작게 들린다 */
+export function say(text, no, shut = false) {
   wake();
   if (quiet() || !list) return;
   const tone = TONES[no % TONES.length];
-  if (!list.length) return babble(text, tone);
+  if (!list.length) return babble(text, tone, undefined, undefined, shut);
   const line = new SpeechSynthesisUtterance(text);
   Object.assign(line, { lang: 'ko-KR', voice: list[no % list.length], pitch: tone.pitch, rate: tone.rate });
+  if (shut) line.volume = 0.55;
   speechSynthesis.cancel();
   setTimeout(() => speechSynthesis.speak(line), 40); // 끊자마자 한 말은 버리는 브라우저가 있다
 }
@@ -75,8 +77,9 @@ const WIND = { 9: 5200, 10: 5600, 12: 4300, 13: 4400, 14: 4700, 15: 2300, 16: 34
 /**
  * 한국어 목소리가 없는 브라우저(카톡 안 브라우저 등)에서 쓰는 목소리.
  * 글자마다 모음의 입 모양을 따라 울림을 옮긴다. 걸린 시간(초)을 돌려준다.
+ * shut 이면 문에 막혀 높은 소리와 바람 소리가 들리지 않는다.
  */
-export function babble(text, tone, ctx = ready(), at = (ctx?.currentTime ?? 0) + 0.02) {
+export function babble(text, tone, ctx = ready(), at = (ctx?.currentTime ?? 0) + 0.02, shut = false) {
   if (!ctx) return 0;
   const letters = [...text].filter((c) => /[0-9a-z가-힣]/i.test(c));
   const beat = 0.13 / tone.rate;
@@ -84,7 +87,8 @@ export function babble(text, tone, ctx = ready(), at = (ctx?.currentTime ?? 0) +
   const level = new GainNode(ctx, { gain: 0.0001 });
   const bands = [5, 9].map((Q) => new BiquadFilterNode(ctx, { type: 'bandpass', Q }));
   bands.forEach((band) => throat.connect(band).connect(level));
-  level.connect(ctx.destination);
+  const wood = shut && new BiquadFilterNode(ctx, { type: 'lowpass', frequency: 620, Q: 0.8 });
+  (wood ? level.connect(wood) : level).connect(ctx.destination);
   letters.forEach((letter, n) => {
     const t = at + n * beat;
     const code = letter.charCodeAt(0) - 0xac00;
@@ -92,7 +96,7 @@ export function babble(text, tone, ctx = ready(), at = (ctx?.currentTime ?? 0) +
     bands.forEach((band, k) => band.frequency.setTargetAtTime(mouth[k] * tone.size, t, 0.014));
     const tune = 1 + 0.07 * Math.sin(n * 1.9) - (0.2 * n) / letters.length; // 말끝을 내린다
     throat.frequency.setTargetAtTime(tone.hz * tune, t, 0.02);
-    const wind = WIND[Math.floor(code / 588)];
+    const wind = !shut && WIND[Math.floor(code / 588)];
     if (wind) hiss(ctx, t, { hz: wind, gain: 0.07, ring: 0.05, q: 1.6 });
     level.gain.setTargetAtTime(0.85, t + (wind ? 0.035 : 0.01), 0.01);
     level.gain.setTargetAtTime(0.06, t + beat * 0.76, 0.013);

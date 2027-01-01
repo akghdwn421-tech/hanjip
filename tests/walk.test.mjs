@@ -8,9 +8,11 @@ import {
   ending,
   favorite,
   follow,
+  greet,
   middle,
   news,
   odds,
+  overheard,
   path,
   race,
   ranked,
@@ -86,6 +88,29 @@ test('전에 만난 주인이면 그 문을 돌려준다', () => {
   assert.equal(day.knock('갑1'), undefined);
   assert.equal(day.now().t, '08:00');
   assert.equal(day.knock('갑2').name, '갑1');
+});
+
+test('엿듣기: 귀를 대 보아도 시간은 가지 않고, 아까 만난 주인이면 그 문을 알려 준다', () => {
+  const day = stroll(TWO, HOMES);
+  assert.equal(day.hear('갑1'), undefined);
+  day.knock('갑1');
+  assert.equal(day.hear('갑2').name, '갑1');
+  assert.equal(day.hear('병'), undefined);
+  assert.deepEqual([day.now().t, day.met.length], ['08:00', 1]);
+});
+
+test('주인은 아까 온 손님을 알아보고, 어느 문이 한집이었는지 말한다', () => {
+  const first = { t: '10:00', name: '스타벅스' };
+  assert.deepEqual(greet('신세계그룹', '스타벅스'), { word: '네,', line: '네, 신세계그룹입니다' });
+  const again = (owner, name) => greet(owner, name, first).line;
+  assert.equal(again('신세계그룹', '피코크'), '또 오셨네요, 신세계그룹입니다. 아까 스타벅스도 저희 집입니다');
+  assert.equal(again('신세계그룹', '스타벅스'), '또 오셨네요, 신세계그룹입니다. 아까도 이 문으로 오셨습니다');
+  assert.equal(again('스타벅스', '별다방'), '또 오셨네요, 스타벅스입니다. 아까도 저희 집에 오셨습니다');
+  assert.equal(overheard('신세계그룹', '죽염'), "죽염 안에서 '누구세요?'라고 합니다. 처음 만나는 주인입니다.");
+  const told = (owner, name) => overheard(owner, name, first).split('라고 합니다. ')[1];
+  assert.equal(told('신세계그룹', '피코크'), '오전 10시 스타벅스와 같은 신세계그룹 집입니다.');
+  assert.equal(told('신세계그룹', '스타벅스'), '오전 10시에 두드린 문입니다.');
+  assert.equal(told('스타벅스', '별다방'), '오전 10시 스타벅스와 같은 집입니다.');
 });
 
 test('AI 는 가장 먼저 적은 문만 두드리고, 적은 이름이 없는 시간은 쉰다', () => {

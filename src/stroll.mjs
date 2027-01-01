@@ -1,5 +1,6 @@
 // 또 만나면 끝: 문을 두드리면 주인이 대답한다. AI 여섯도 저마다 가장 먼저 적은 문을 두드리며 같은 길을 걷는다.
-// 처음 만난 주인이면 다음 시간으로 넘어가고, 한 번 만난 주인을 또 만나면 그 자리에서 끝난다
+// 처음 만난 주인이면 다음 시간으로 넘어가고, 한 번 만난 주인을 또 만나면 그 자리에서 끝난다.
+// 미심쩍은 문은 열기 전에 귀를 대 본다. 아까 만난 주인은 손님을 알아보고 '또 오셨어요?'라고 한다
 import { calendar, finale, heaven, leaders, leaving, looks, walker, wall } from './board.mjs';
 import { and, cnt, escape as esc, josa, num } from './core.mjs';
 import { clockText, dayText, sky } from './day.mjs';
@@ -11,9 +12,26 @@ import { asks, canFeel, CAREFUL, listen, PLAY } from './tap.mjs';
 import { kst } from './today.mjs';
 import { $, $$, calm, copy, glide, picture, share, toast } from './ui.mjs';
 import { say, voices, wake } from './voice.mjs';
-import { favorite, news, odds, path, race, ranked, route, stroll, together, trace, week } from './walk.mjs';
+import {
+  behind,
+  favorite,
+  greet,
+  news,
+  odds,
+  overheard,
+  path,
+  race,
+  ranked,
+  route,
+  stroll,
+  together,
+  trace,
+  week,
+} from './walk.mjs';
 
 const RED = '#c23a28'; // 또 만난 집 신발 털개
+const GREEN = '#2f7a56'; // 귀를 대 보니 처음 만나는 집
+const EARS = 3; // 한 길에서 엿들을 수 있는 횟수
 const RUNS = 4000;
 const HOP = 1300; // '똑똑'이 문 하나에 머무르는 시간
 const AGAIN = Symbol('새로 시작');
@@ -26,11 +44,14 @@ export function playWalk(root, page) {
   const met = $('#met');
   const follow = $('#follow');
   const told = $('#told');
+  const spy = $('#spy'); // 엿듣기 단추
   let ask = told.textContent;
   let seed, live, steps, hour, day, runners, voice, busy, over;
   let friend = null; // 친구가 보낸 길: { seed, doors }
   let party = page; // 같은 길을 걷는 이들. 친구가 보낸 길이면 AI 여섯 뒤에 친구가 붙는다
   let watching = false; // AI 여섯만 보내는 중인지
+  let ears = EARS;
+  let leaning = false; // 다음에 고르는 문은 열지 않고 귀를 댄다
   let turn = 0;
 
   const ownerOf = (name) => who[homes[name]] || name;
@@ -63,14 +84,14 @@ export function playWalk(root, page) {
     const unit = $('.unit.now', scene);
     const { top, bottom } = scene.getBoundingClientRect();
     if (!unit || !free() || document.hidden || bottom < 120 || top > innerHeight - 120) return;
-    if (hits > 1) {
-      walking(visit(unit));
-      return;
-    }
+    if (hits > 1) return pick(unit);
     knock(Number(unit.dataset.kind), 1);
     shake(unit);
     point(point.at, 1500); // 천천히 이어 두드려도 그 문이 열리게 기다린다
   }
+  /** 고른 문을 두드린다. 엿듣기를 눌러 두었으면 열지 않고 귀를 댄다 */
+  const pick = (unit) => walking(leaning ? overhear(unit) : visit(unit));
+
   /** 두드림을 듣기 시작한다. 움직임 값을 볼 수 없으면 그 말을 지우고 손으로 누르게 둔다 */
   async function hear(how) {
     const state = await listen(tapped, how);
@@ -118,6 +139,7 @@ export function playWalk(root, page) {
     $('#folk [data-who="6"]')?.remove();
     if (joined) $('#folk li').insertAdjacentHTML('afterend', walker(ais.length, PAL));
     hour = 0;
+    ears = EARS;
     day = stroll(steps, homes);
     runners = race(steps, homes);
     const ids = new Set(steps.flatMap((s) => s.ask.names.map((n) => homes[n])));
@@ -130,7 +152,18 @@ export function playWalk(root, page) {
     told.textContent = watching ? 'AI 여섯이 출발합니다.' : ask;
     if (!drawn || joined) paint();
     roll();
+    lean(false);
     point();
+  }
+
+  /** 엿듣기 단추. 만난 주인이 생긴 둘째 시간부터 나오고, 다 쓰면 들어간다 */
+  function lean(on) {
+    leaning = on;
+    root.classList.toggle('lean', on);
+    spy.innerHTML = on ? '그만두기' : `엿듣기 <small>${ears}번 남음</small>`;
+    spy.ariaPressed = on;
+    spy.disabled = busy;
+    spy.hidden = !ears || !hour || over || watching;
   }
 
   /** 지나온 골목은 왼쪽으로 밀려나고 다음 시간의 골목이 들어온다 */
@@ -167,11 +200,40 @@ export function playWalk(root, page) {
   /** 아직 걷고 있는 AI 의 수 */
   const left = () => runners.filter((r) => r.end > hour).length;
 
-  /** 내가 문 앞에 선다 */
-  function stand(unit) {
+  /** 내가 문 앞에 선다. how 가 me ear 면 문에 귀를 대고 기댄다 */
+  function stand(unit, how = 'me') {
     const crowd = $('.crowd', unit);
-    crowd.insertAdjacentHTML('beforeend', `<i class="me">${figure('me')}</i>`);
+    crowd.insertAdjacentHTML('beforeend', `<i class="${how}">${figure('me')}</i>`);
     crowd.style.setProperty('--n', crowd.children.length);
+  }
+
+  /** 문을 열지 않고 귀를 댄다. 안에서 하는 말로 아까 만난 주인인지 안다 */
+  async function overhear(unit) {
+    if (busy) return;
+    busy = true;
+    wake();
+    ears--;
+    lean(false);
+    $('.now', scene)?.classList.remove('now');
+    const { name } = unit.dataset;
+    const home = homes[name];
+    const owner = ownerOf(name);
+    const again = day.hear(name);
+    const met = again && $(`#met [data-home="${home}"]`);
+    stand(unit, 'me ear');
+    await still(wait(520));
+    talk(scene, unit, '', behind(again), '', true);
+    say(behind(again), voice.get(home), true);
+    lay(unit, again ? owner : '처음', again ? RED : GREEN);
+    told.textContent = overheard(owner, name, again);
+    met?.classList.add('heard');
+    await still(read(1300));
+    met?.classList.remove('heard');
+    const crowd = $('.crowd', unit);
+    $('.ear', crowd).remove();
+    crowd.style.setProperty('--n', crowd.children.length);
+    busy = spy.disabled = false;
+    point(point.at);
   }
 
   /** 내가 문 하나를 두드린다 */
@@ -184,15 +246,16 @@ export function playWalk(root, page) {
     const again = (day.again = day.knock(name));
     const home = homes[name];
     const owner = ownerOf(name);
+    spy.disabled = true; // 걷는 사이에는 누르지 못한다
     if (!hour) root.scrollIntoView({ block: 'start', behavior: glide });
     stand(unit);
     await still(rap(unit));
     creak(Number(kind));
     unit.classList.add('open');
     await still(wait(140));
-    const word = again ? '또' : '네,';
+    const { word, line } = greet(owner, name, again);
     talk(scene, unit, word, owner, '입니다');
-    say(`${word} ${owner}입니다`, voice.get(home));
+    say(line, voice.get(home));
     lay(unit, owner, again && RED);
     if (again) {
       $('.me', unit).classList.add('out');
@@ -202,9 +265,9 @@ export function playWalk(root, page) {
     } else {
       met.hidden = false;
       $('ul', met).insertAdjacentHTML('beforeend', `<li data-home="${esc(home)}">${esc(owner)}</li>`);
-      const line =
+      const found =
         owner === name ? `${josa(name, '을', '를')} 만났습니다.` : `${josa(name, '은', '는')} ${owner} 집입니다.`;
-      told.textContent = hour ? line : `${line} 이제 ${josa(owner, '을', '를')} 또 만나면 끝입니다.`;
+      told.textContent = hour ? found : `${found} 이제 ${josa(owner, '을', '를')} 또 만나면 끝입니다.`;
     }
     await still(wait(again ? 900 : 420));
     const out = await openOthers();
@@ -212,7 +275,10 @@ export function playWalk(root, page) {
     if (again || hour === steps.length - 1) return finish(mine());
     await still(read(out.length ? 1700 : hour > 2 ? 800 : 1200)); // 익숙해지면 걸음이 빨라진다
     await walkOn();
+    if (hour === 1)
+      told.textContent = `${josa(owner, '을', '를')} 또 만나면 끝입니다. 미심쩍은 문은 엿듣기를 누르고 귀를 대 보세요.`;
     busy = false;
+    lean(false);
     point();
   }
 
@@ -223,7 +289,7 @@ export function playWalk(root, page) {
     const out = await openOthers();
     if (out.length) {
       const last = out[0].met.at(-1);
-      say(`또 ${ownerOf(last.name)}입니다`, voice.get(last.home));
+      say(greet(ownerOf(last.name), last.name, out[0].again).line, voice.get(last.home));
       told.textContent = `${leaving(out, page)}${left() ? ` 이제 ${cnt(left())} AI가 남았습니다.` : ''}`;
     } else told.textContent = '모두 처음 만난 주인입니다.';
     if (!left() || hour === steps.length - 1) return finish();
@@ -237,7 +303,7 @@ export function playWalk(root, page) {
   /** 하루가 끝났다. 나머지 문도 열어 주인을 보이고, 이미 만난 주인은 붉게 깐다 */
   async function finish(me) {
     over = true;
-    follow.hidden = true;
+    follow.hidden = spy.hidden = true;
     await still(read(me ? 700 : 2000));
     if (me) {
       const known = new Set(me.met.map((m) => m.home));
@@ -347,8 +413,17 @@ export function playWalk(root, page) {
   scene.addEventListener('click', (event) => {
     const unit = event.target.closest('.unit');
     if (!unit || watching) return;
-    if (!over) walking(visit(unit));
+    if (!over) pick(unit);
     else if (page.links[unit.dataset.name]) location.href = page.links[unit.dataset.name];
+  });
+
+  let before = ''; // 엿듣기를 그만두면 되돌려 놓을 글
+  spy.addEventListener('click', () => {
+    if (!free()) return;
+    if (!leaning) before = told.textContent;
+    told.textContent = leaning ? before : '귀를 댈 문을 고르세요.';
+    lean(!leaning);
+    point(point.at);
   });
 
   follow.dataset.go = follow.textContent;

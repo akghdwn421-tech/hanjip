@@ -546,6 +546,10 @@
   background: #fff;
   clip-path: polygon(0 0, 100% 0, 18% 100%);
 }
+.talk.shut {
+  bottom: 51%; /* 문에 기댄 사람의 머리 위 */
+  border-style: dashed;
+}
 .talk.gone {
   opacity: 0;
 }

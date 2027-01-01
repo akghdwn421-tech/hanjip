@@ -253,6 +253,66 @@ def walk(page):
     expect(page.locator(".sky .t")).to_contain_text("오전 7시")
 
 
+def spy(page):
+    """엿듣기: 문에 귀를 대면 아까 만난 주인은 또 왔냐고 하고, 처음 만나는 주인은 누구냐고 한다. 시간은 가지 않고 한 길에 세 번이다"""
+    page.add_init_script(FAST)
+    go(page, "/")
+    homes = page.evaluate("JSON.parse(document.querySelector('#d').textContent)")["homes"]
+    ear, told, past = page.locator("#spy"), page.locator("#told"), page.locator(".way .past")
+    met, left, seen = {}, 3, False
+    unit = lambda name: page.locator(f'.walk .unit[data-name="{name}"]')
+
+    def listen(name):
+        nonlocal left
+        ear.click()
+        expect(ear).to_have_text("그만두기")
+        expect(told).to_have_text("귀를 댈 문을 고르세요.")
+        unit(name).click()
+        left -= 1
+        expect(told).to_contain_text(f"{name} 안에서")
+        expect(page.locator(".walk .me")).to_have_count(0)  # 다 들으면 문에서 물러난다
+        expect(page.locator(".walk .unit.open")).to_have_count(0)
+        if left:
+            expect(ear).to_have_text(f"엿듣기 {left}번 남음")
+        else:
+            expect(ear).to_be_hidden()
+
+    expect(ear).to_be_hidden()  # 만난 주인이 없는 첫 시간에는 엿들을 것이 없다
+    for step in range(18):
+        expect(past).to_have_count(step)
+        here = page.locator(".walk .unit .plate").all_inner_texts()
+        old = [n for n in here if homes[n] in met and met[homes[n]] != n]
+        new = next(n for n in here if homes[n] not in met)
+        if step:
+            expect(ear).to_be_enabled()
+        if step == 1:
+            ear.click()
+            ear.click()  # 그만두면 쓴 것으로 치지 않는다
+            expect(ear).to_have_text("엿듣기 3번 남음")
+            expect(told).to_contain_text("미심쩍은 문은 엿듣기를 누르고")
+            listen(new)
+            expect(page.locator(".walk .talk")).to_have_text("누구세요?")
+            expect(told).to_contain_text("처음 만나는 주인입니다.")
+            expect(unit(new).locator(".mat")).to_have_text("처음")
+        if old and left and not seen:
+            listen(old[0])
+            expect(page.locator(".walk .talk")).to_have_text("또 오셨어요?")
+            expect(told).to_contain_text(met[homes[old[0]]])  # 아까 두드린 문의 이름
+            expect(page.locator("#met .heard")).to_have_count(0)
+            seen = True
+            listen(new)
+            break
+        unit(new).click()
+        met[homes[new]] = new
+    assert seen and not left, f"엿들을 한집이 없었다 {met}"
+    unit(new).click()  # 다 들은 뒤에도 그대로 걷는다
+    expect(unit(new).locator(".mat")).not_to_have_text("처음")
+    expect(past).to_have_count(step + 1)
+    expect(ear).to_be_hidden()
+    page.click("#follow")  # AI 여섯만 보내는 동안에는 나오지 않는다
+    expect(ear).to_be_hidden()
+
+
 def door(page):
     """첫 화면의 문을 폰 뒤를 두드려 연다. 안드로이드는 바로, 아이폰은 단추를 누른 뒤에 듣는다. 못 듣는 기기에는 두드리라고 적지 않는다"""
     told, lead, ear = page.locator("#told"), page.locator("#head .lead"), page.locator("#ear")
@@ -274,6 +334,14 @@ def door(page):
     expect(mine).to_have_count(0)
     expect(page.locator("#met li")).to_have_count(1)
     expect(mine).to_have_count(1)  # 다음 시간의 문도 두드려 연다
+    go(page, "/")
+    page.evaluate(MOTION, [7000, 7220])
+    expect(page.locator(".walk.ear .unit.now")).to_have_count(1)
+    page.locator(".walk .unit").last.click()
+    expect(page.locator(".way .past")).to_have_count(1)
+    page.click("#spy")
+    expect(told).to_contain_text("안에서 '", timeout=9000)  # 엿듣기를 눌러 두고 똑똑 하면 열지 않고 듣는다
+    expect(page.locator(".walk .unit.open")).to_have_count(0)
     page.add_init_script("DeviceMotionEvent.requestPermission = async () => window.no ? 'denied' : 'granted'")
     go(page, "/")
     page.evaluate(MOTION, [1500, 1720])
@@ -479,7 +547,7 @@ def run(job):
 
 
 SCREENS = [(360, "light"), (360, "dark"), (1280, "light"), (1280, "dark")]
-JOBS = [(*s, step) for s in SCREENS for step in (alley, knock, door, today, day, walk, week, watch, paste, hand, names, around)]
+JOBS = [(*s, step) for s in SCREENS for step in (alley, knock, door, spy, today, day, walk, week, watch, paste, hand, names, around)]
 if len(sys.argv) > 1:  # 이름을 주면 그 단계만 본다
     JOBS = [job for job in JOBS if job[2].__name__ in sys.argv[1:]]
 with ThreadPoolExecutor(5) as pool:

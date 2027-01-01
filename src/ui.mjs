@@ -87,5 +87,5 @@ export async function load(path, slow = () => {}) {
     clearTimeout(timer);
   }
 }
-/** 받지 못한 까닭 */
-export const why = () => (navigator.onLine === false ? '인터넷 연결이 끊겨 있습니다.' : '인터넷 연결을 확인해 주세요.');
+/** 연결이 아예 끊긴 것을 알면 false */
+export const online = () => navigator.onLine !== false;

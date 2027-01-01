@@ -2,10 +2,11 @@
 import { escape as esc, find, group, index, josa, key } from './core.mjs';
 import { cast, knob } from './doors.mjs';
 import { mine } from './keep.mjs';
+import { broken, slow } from './notice.mjs';
 import { read } from './read.mjs';
 import { show } from './result.mjs';
 import { mount } from './scene.mjs';
-import { $, glide, load, why } from './ui.mjs';
+import { $, glide, load, online } from './ui.mjs';
 
 const MOST = 12;
 
@@ -21,7 +22,7 @@ export async function check() {
     if (table) return table;
     status.textContent = '회사 표를 불러오는 중입니다';
     const data = await load('/d/names.json', () => {
-      status.textContent = '회사 표가 느리게 오고 있습니다. 조금만 더 기다려 주세요.';
+      status.textContent = slow('회사 표');
     });
     const others = new Map(data.others.map(([n, often]) => [key(n), { n, often }]));
     table = { ...data, idx: index(data.owners), others, old: new Map(data.gone.map((g) => [key(g.n), g])) };
@@ -31,7 +32,7 @@ export async function check() {
 
   /** 받지 못했을 때: 이유와 다시 하기 단추 */
   function failed(again) {
-    status.innerHTML = `회사 표를 불러오지 못했습니다. ${why()} <button class="link" id="retry">다시 불러오기</button>`;
+    status.innerHTML = `${broken('회사 표', online())} <button class="link" id="retry">다시 불러오기</button>`;
     $('#retry').onclick = again;
   }
   const guard = (work) =>

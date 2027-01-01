@@ -74,6 +74,19 @@ export const walked = {
   },
 };
 
+/** 불을 켠 집: [{ home, names, day }]. names 는 그 집인 줄 알게 해 준 문들이고, 방금 만난 집이 앞에 온다 */
+export const lit = {
+  all: () => read('lit'),
+  /** 처음 만난 집이면 true */
+  add(home, name, day) {
+    const list = read('lit');
+    const old = list.find((x) => x.home === home);
+    const names = [...new Set([...(old?.names || []), name])];
+    write('lit', [{ home, names, day: old?.day || day }, ...list.filter((x) => x !== old)]);
+    return !old;
+  },
+};
+
 /** 지난번에 본 이름과 지금 이름의 차이 */
 export const change = (before, now) => ({
   come: now.filter((n) => !before.includes(n)),

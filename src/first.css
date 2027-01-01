@@ -321,3 +321,13 @@ summary:focus-visible {
     overflow: visible;
   }
 }
+/* GenRank.com API 가 새 답을 주지 않은 날: 모든 쪽 맨 위에 적는다 */
+.stale {
+  margin: 0 0 14px;
+  padding: 10px 14px;
+  border: 1px solid #e3cf8e;
+  border-radius: 4px;
+  background: #fff8e0;
+  font-size: 15px;
+  line-height: 1.5;
+}

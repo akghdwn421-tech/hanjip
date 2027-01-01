@@ -22,8 +22,15 @@ const KEY = secret();
 const sleep = (seconds) => new Promise((done) => setTimeout(done, seconds * 1000));
 let last = 0;
 
+/** API 가 답하지 않은 때. code 는 돌아온 번호이고, 연결조차 되지 않았으면 0 이다 */
+export class Down extends Error {
+  constructor(code, message) {
+    super(message);
+    this.code = code;
+  }
+}
 /** 하루나 한 달 몫을 다 쓴 때. 받은 데까지는 저장돼 있어 다음에 이어서 받는다 */
-export class Quota extends Error {}
+export class Quota extends Down {}
 
 async function ask(url, etag) {
   const wait = last + GAP * 1000 - Date.now();
@@ -48,12 +55,13 @@ export async function get(path, query = {}) {
     throw new Error('GENRANK_API_KEY 가 없습니다. .env.example 을 .env.local 로 복사해 키를 넣으세요');
   }
 
+  let code = 0;
   for (let n = 0; n < TRIES; n++) {
     let response;
     try {
       response = await ask(url, old?.etag);
     } catch (error) {
-      if (n === TRIES - 1) throw error; // 끊긴 연결은 1, 2, 4초 쉬고 다시
+      if (n === TRIES - 1) throw new Down(0, `연결되지 않습니다: ${error.message}`); // 끊긴 연결은 1, 2, 4초 쉬고 다시
       await sleep(2 ** n);
       continue;
     }
@@ -65,12 +73,12 @@ export async function get(path, query = {}) {
       return body;
     }
     const problem = await response.json().catch(() => ({}));
-    if (problem.code === 'QUOTA_EXCEEDED') throw new Quota(problem.error);
+    code = response.status;
+    if (problem.code === 'QUOTA_EXCEEDED') throw new Quota(code, problem.error);
     if (response.status !== 429 && response.status !== 503) {
-      throw new Error(`${response.status} ${problem.code || ''} ${path}: ${problem.error || ''}`);
+      throw new Down(code, `${problem.code || ''} ${path}: ${problem.error || ''}`);
     }
     await sleep(Math.min(Number(response.headers.get('retry-after')) || 5, 65)); // 잠깐 막힌 것
   }
-  if (old) return old.body;
-  throw new Error('여러 번 물었지만 답이 없습니다: ' + path);
+  throw new Down(code, '여러 번 물었지만 답이 없습니다: ' + path);
 }

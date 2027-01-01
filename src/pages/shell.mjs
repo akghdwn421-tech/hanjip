@@ -1,7 +1,8 @@
 // 모든 쪽의 겉: 머리글, 제목과 공유 그림, 출처
 import fs from 'node:fs';
 import { escape as esc } from '../core.mjs';
-import { BASE, GENRANK, NAME, REPO, WEEK } from './context.mjs';
+import { checked, stalled } from '../notice.mjs';
+import { api, BASE, GENRANK, NAME, REPO, WEEK } from './context.mjs';
 
 const MENU = [
   ['/walk/', '놀이'],
@@ -85,12 +86,12 @@ ${ld ? `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\
 <body>
 <div class="w">
 <header class="top"><a class="logo" href="/">${NAME}</a><nav aria-label="메뉴">${menu.join('')}</nav></header>
-<main>
+${api.ok ? '' : `<p class="stale" role="status">${esc(stalled(api, WEEK))}</p>\n`}<main>
 ${body}
 </main>
 </div>
 <footer><div class="w">
-<p>출처: <a href="${GENRANK}">GenRank.com</a>, ${WEEK} 측정. 순위는 AI가 답에서 이름을 적은 결과이며 품질이나 판매 순위가 아닙니다.</p>
+<p>출처: <a href="${GENRANK}">GenRank.com</a>, ${WEEK} 측정${api.ok ? `(${checked(api)})` : ''}. 순위는 AI가 답에서 이름을 적은 결과이며 품질이나 판매 순위가 아닙니다.</p>
 <p>회사 정보는 공식 자료, 보도, 위키백과로 확인했고, 이름마다 근거와 확인 날짜를 적었습니다.</p>
 <p><a href="/walk/">또 만나면 끝</a>&nbsp;/ <a href="/today/">오늘의 골목</a>&nbsp;/ <a href="/day/">AI 말대로 보낸 하루</a>&nbsp;/ <a href="/versus/">비교하라더니 한집</a>&nbsp;/ <a href="/gone/">옛 이름</a>&nbsp;/ <a href="/moves/">이사 소식</a>&nbsp;/ <a href="/about/">자료와 기준</a>&nbsp;/ <a href="${REPO}/issues">틀린 곳 알리기</a>&nbsp;/ <button class="link" data-sound>소리 끄기</button></p>
 </div></footer>

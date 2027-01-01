@@ -272,6 +272,64 @@
   color: var(--ink);
   font-weight: 700;
 }
+.daily .next {
+  margin-top: 40px;
+}
+/* 동네: 이 하루의 길에 나오는 집마다 작은 문 하나. 아침 하늘부터 밤하늘까지 이어 서고, 만난 집에 불이 켜진다 */
+.town {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(21px, 1fr));
+  margin: 14px -16px 0;
+  padding: 0;
+  list-style: none;
+}
+.town li {
+  display: grid;
+  place-items: end center;
+  height: 32px;
+  background: var(--sky);
+  border-bottom: 3px solid #8f8778;
+}
+.town li::before {
+  content: '';
+  width: 13px;
+  height: 20px;
+  border: 2px solid #6e6154;
+  border-bottom: 0;
+  background: #8a5a36;
+}
+.town .lit::before {
+  border-color: #b98a1c;
+  background: linear-gradient(#fff6d2, #ffd451);
+  box-shadow: 0 0 9px 2px #ffe07a;
+}
+.town .now::before {
+  animation: come 0.5s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+.known {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 18px;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.known a,
+.known span {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 6px;
+  min-height: 44px;
+  color: var(--ink);
+}
+.known b {
+  font-weight: 700;
+}
+.known small {
+  font-size: 13px;
+  color: var(--sub);
+}
 /* 아직 아무 문도 두드리지 않았을 때: 문마다 차례로 똑똑 소리가 난다 */
 .hint:not(.ear) .unit::after {
   animation: invite 7.2s infinite;

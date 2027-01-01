@@ -21,7 +21,7 @@ if (site.fixture) throw new Error('연습 자료로는 배포본을 만들지 �
 
 // 브라우저로 보내는 파일
 const SCRIPTS =
-  'app ask bits board card check core day doors folk genrank gone houses keep phonedoor porch pose read result scene sound stroll tap today ui voice walk'.split(
+  'app ask bits board card check core day doors folk genrank gone houses keep notice phonedoor porch pose read result scene sound stroll tap today town ui voice walk'.split(
     ' ',
   );
 const code = SCRIPTS.map((name) => [name, fs.readFileSync(`src/${name}.mjs`, 'utf8')]);

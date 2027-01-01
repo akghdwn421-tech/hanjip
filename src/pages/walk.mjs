@@ -4,6 +4,7 @@ import { and, escape as esc, josa, num, solo } from '../core.mjs';
 import { clockText, sky } from '../day.mjs';
 import { cast } from '../doors.mjs';
 import { nick, wardrobe } from '../folk.mjs';
+import { lights, size, town } from '../town.mjs';
 import { favorite, middle, odds, path, week } from '../walk.mjs';
 import { genrank, linkOf, ownerOf, site, TODAY, WEEK } from './context.mjs';
 import { unit } from './parts.mjs';
@@ -101,6 +102,10 @@ ${folk(site.ais)}
 <p class="lead" id="streak">내일 0시에 새 길이 열립니다. 같은 날에는 누구나 같은 길을 걷습니다.</p>
 <ol class="week" id="week" aria-label="이번 주 길">${calendar(week(hours, homes, TODAY), { date: TODAY, steps }, play)}</ol>
 <p class="src">걸은 날에는 불이 켜집니다. 지난 문을 누르면 그날 길을 걷고, 그 앞에 선 AI가 그날 가장 멀리 갔습니다. 아무 문이나 두드리면 밤까지 가는 날은 100번에 ${any.night}번입니다.</p>
+<h2 class="next">이 동네 집 ${size(play)}곳에 불 켜기</h2>
+<p class="lead" id="lights">${lights(play)}</p>
+<ol class="town" id="town" aria-hidden="true">${town(play)}</ol>
+<ul class="known" id="known" aria-label="불을 켠 집" hidden></ul>
 ${chips(url)}
 <div class="bs"><button class="btn line" id="follow">AI 여섯만 보내기</button></div>
 <p class="src" id="src">출처: GenRank.com (${WEEK} 측정). 문은 AI 답에 많이 나온 이름 가운데 주인을 확인한 여섯 곳입니다. 문 앞에 선 사람은 여섯 가운데 그 문을 가장 먼저 적은 AI이고, 같은 길을 함께 걷습니다. 둘째 시간부터는 엿듣기를 누르고 문에 귀를 대 볼 수 있습니다. 휴대폰에서는 폰을 귀에 대면 안에서 하는 말이 들립니다. 처음 만나는 주인은 '누구세요?', 아까 만난 주인은 '또 오셨어요?'라고 합니다. 표지판을 누르면 그 질문이 열립니다.</p></section>`;

@@ -5,12 +5,13 @@ import { calendar, finale, heaven, leaders, leaving, looks, walker, wall } from 
 import { and, cnt, escape as esc, josa, num } from './core.mjs';
 import { clockText, dayText, sky } from './day.mjs';
 import { figure, nick, PAL } from './folk.mjs';
-import { far, walked } from './keep.mjs';
+import { far, lit, walked } from './keep.mjs';
 import { fill, leave, listenAt, write } from './phonedoor.mjs';
 import { lay, rap, read, shake, talk, wait } from './porch.mjs';
 import { buzz, creak, knock, quiet } from './sound.mjs';
 import { asks, canFeel, CAREFUL, listen, PLAY } from './tap.mjs';
 import { kst } from './today.mjs';
+import { known, lights, town } from './town.mjs';
 import { $, $$, calm, copy, glide, picture, share, toast } from './ui.mjs';
 import { say, voices, wake } from './voice.mjs';
 import {
@@ -54,6 +55,7 @@ export function playWalk(root, page) {
   let ears = EARS;
   let leaning = false; // 다음에 고르는 문은 열지 않고 귀를 댄다
   let turn = 0;
+  let fresh = 0; // 이 길에서 새로 불을 켠 집의 수
 
   const ownerOf = (name) => who[homes[name]] || name;
   /** 내 하루. end 는 무사히 지난 문의 수라서, 끝난 시간의 번호와도 같다 */
@@ -133,6 +135,7 @@ export function playWalk(root, page) {
     turn++;
     $('.phonedoor')?.remove();
     seed = next;
+    fresh = 0;
     live = seed === kst(); // 자정을 넘겨 끝내도 시작한 날의 길로 센다
     const plain = path(hours, seed);
     const joined = !watching && friend?.seed === seed && together(plain, homes, friend.doors);
@@ -270,6 +273,8 @@ export function playWalk(root, page) {
     else talk(scene, unit, word, owner, '입니다');
     say(line, voice.get(home));
     lay(unit, owner, again && RED);
+    if (lit.add(home, name, kst())) fresh++;
+    drawTown(home);
     if (again) {
       $('.me', unit).classList.add('out');
       $(`[data-home="${home}"]`, met).classList.add('again');
@@ -394,7 +399,18 @@ export function playWalk(root, page) {
     const before = far.get(page.id);
     far.add(page.id, end);
     const best = before > end && `전에는 ${clockText(hours[Math.min(before, hours.length - 1)].t)}까지 갔습니다.`;
-    return [beside, than, luck, best, live && '내일 0시에 새 길이 열립니다.'].filter(Boolean).join(' ');
+    const homesLit = fresh && `이 길에서 처음 불을 켠 집은 ${fresh}곳입니다.`;
+    return [beside, than, luck, best, homesLit, live && '내일 0시에 새 길이 열립니다.'].filter(Boolean).join(' ');
+  }
+
+  /** 동네: 문을 열어 본 집마다 불을 켠다. now 는 방금 연 집이다 */
+  function drawTown(now) {
+    const houses = lit.all();
+    const names = known(page, houses);
+    $('#town').innerHTML = town(page, houses, now);
+    $('#lights').textContent = lights(page, houses);
+    $('#known').innerHTML = names;
+    $('#known').hidden = !names;
   }
 
   /** 이번 주 길: 걸은 날에는 불을 켜고, 이어 걸은 날과 내일 길까지 남은 시간을 적는다 */
@@ -482,6 +498,7 @@ export function playWalk(root, page) {
       hear(PLAY);
     });
   }
+  drawTown();
   drawWeek();
   setInterval(drawWeek, 6e4); // 남은 시간이 줄고, 자정이 지나면 오늘 문이 바뀐다
 }

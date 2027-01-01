@@ -14,6 +14,8 @@ export { GENRANK, genrank } from '../genrank.mjs';
 export const TODAY = process.env.TODAY || new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
 
 export const site = read('site.json');
+/** 마지막으로 API 에 새 주가 있는지 물어본 날과 그 답: { at, ok, code }. scripts/fetch.mjs 가 적는다 */
+export const api = JSON.parse(fs.readFileSync(process.env.API_NOTE || 'data/api.json', 'utf8'));
 export const owners = read('owners.json');
 export const moves = read('moves.json').sort((a, b) => b.d.localeCompare(a.d));
 export const idx = index(owners);

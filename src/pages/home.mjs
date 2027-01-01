@@ -57,7 +57,7 @@ export function home() {
   const body = `${game(
     work,
     `<h1>AI가 추천한 것만 쓰는 하루<br>이름이 달라도 같은 회사면 끝</h1>
-<p class="lead">출근길 지하철에서 <span class="phone">폰 뒤를 <b>똑똑</b> 두드려 보세요.</span> <span class="pc">오늘 하루를 먼저 걸어 보세요.</span></p>`,
+<p class="lead">문을 누르면 바로 시작합니다. <span class="phone">폰 뒤를 <b>똑똑</b> 두드려도 열립니다.</span><span class="pc">출근 전에 먼저 걸어 보세요.</span></p>`,
   )}
 ${moments()}
 <section id="memory" hidden><h2>지난번에 보던 것</h2>
@@ -84,7 +84,7 @@ ${sources(work)}`;
     url: '/',
     title: NAME,
     fullTitle: `${NAME}: AI가 추천한 것만 쓰는 하루`,
-    desc: `폰 뒤를 똑똑 두드리면 AI가 추천한 문이 열리고 주인이 대답합니다. 출근길에 먼저 걸어 보는 오늘 하루, 이름이 달라도 같은 회사를 또 만나면 끝입니다. 길은 0시마다 바뀌고, 아무 문이나 두드리면 100번에 ${lost}번은 밤까지 가지 못합니다.`,
+    desc: `문을 누르거나 폰 뒤를 똑똑 두드리면 AI가 추천한 문이 열리고 주인이 대답합니다. 출근길에 먼저 걸어 보는 오늘 하루, 이름이 달라도 같은 회사를 또 만나면 끝입니다. 길은 0시마다 바뀌고, 아무 문이나 두드리면 100번에 ${lost}번은 밤까지 가지 못합니다.`,
     ld: {
       '@context': 'https://schema.org',
       '@type': 'WebSite',

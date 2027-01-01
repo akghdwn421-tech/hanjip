@@ -1,16 +1,34 @@
 // 새로 끝난 주나 새로 고른 분야가 있으면 질문과 답을 받는다. 이미 받은 것은 다시 묻지 않는다.  node scripts/fetch.mjs
 import fs from 'node:fs';
-import { get, Quota } from './api.mjs';
+import { Down, get, Quota } from './api.mjs';
 
 const env = process.env;
 const STATE = env.STATE || 'data/state.json'; // 어느 주의 어떤 질문을 받았는지
 const ANSWERS = `${env.CACHE_DIR || 'data/cache'}/q`; // 질문마다 파일 하나
+const NOTE = env.API_NOTE || 'data/api.json'; // 언제 API 에 물었고 답을 받았는지. 모든 쪽이 이 날을 적는다
 const STEP = Number(env.STEP || 25); // 한 번에 묻는 질문 수
 const INTENTS = ['best', 'compare', 'choose']; // 이름을 추천받는 질문만
 
 const read = (file, empty) => (fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : empty);
 
-const { runs } = await get('/runs', { weeks: 4 });
+/** 물어본 날과 결과를 적는다. 답을 받지 못했으면 쪽마다 맨 위에 그 사실이 나온다(src/notice.mjs 의 stalled) */
+const note = (ok, code = 200) => {
+  const at = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
+  fs.writeFileSync(NOTE, JSON.stringify({ at, ok, code }) + '\n');
+};
+/** API 가 멈췄거나 몫을 다 썼다. 받은 데까지 두고, 저장한 답으로 쪽을 만들게 넘긴다 */
+function stop(error) {
+  if (!(error instanceof Down)) throw error;
+  note(false, error.code);
+  const [why, next] =
+    error instanceof Quota
+      ? ['오늘 몫을 다 썼습니다.', '내일 다시 돌리면 이어서 받습니다.']
+      : [`API가 답하지 않았습니다(${error.code || error.message}).`, '저장한 답으로 쪽을 만듭니다.'];
+  console.log(why, next);
+  process.exit(0);
+}
+
+const { runs } = await get('/runs', { weeks: 4 }).catch(stop);
 const finished = runs.filter((r) => r.status === 'completed' && r.scope === 'national');
 const week = finished
   .map((r) => r.week_start)
@@ -29,6 +47,7 @@ const missing = () =>
 const save = () => fs.writeFileSync(STATE, JSON.stringify({ ...state, left: missing() }, null, 1));
 
 if (state.models.length && !missing().length && wanted.every((k) => state.cats.includes(k))) {
+  note(true);
   console.log('새로 받을 것이 없습니다:', week);
   process.exit(0);
 }
@@ -58,10 +77,10 @@ try {
     console.log('남은 질문', left.length);
   }
 } catch (error) {
-  if (!(error instanceof Quota)) throw error;
   save();
-  console.log('오늘 몫을 다 썼습니다. 내일 다시 돌리면 이어서 받습니다. 남은 질문', missing().length);
-  process.exit(0);
+  console.log('남은 질문', missing().length);
+  stop(error);
 }
 save();
+note(true);
 console.log('받음:', week, '질문', state.questions.length);

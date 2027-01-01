@@ -202,10 +202,12 @@ test('받기: 막히면 기다리고, 몫을 다 쓰면 저장하고, 다음에 
     CACHE_DIR: `${dir}/cache`,
     STATE: `${dir}/state.json`,
     CATS: `${dir}/cats.json`,
+    API_NOTE: `${dir}/api.json`,
     GAP: '0',
     STEP: '3',
   };
   const state = () => JSON.parse(fs.readFileSync(env.STATE, 'utf8'));
+  const note = () => JSON.parse(fs.readFileSync(env.API_NOTE, 'utf8'));
   cats('sample');
 
   const busy = await serve({
@@ -217,11 +219,13 @@ test('받기: 막히면 기다리고, 몫을 다 쓰면 저장하고, 다음에 
   assert.equal(r.code, 0, r.out);
   assert.match(r.out, /오늘 몫을 다 썼습니다/);
   assert.equal(state().left.length, 2);
+  assert.deepEqual([note().ok, note().code], [false, 429]);
 
   const calm = await serve();
   const again = () => run('scripts/fetch.mjs', { ...env, GENRANK_API_BASE: calm.url });
   assert.match((await again()).out, /받음: 2026-12-20 질문 8/);
   assert.match((await again()).out, /새로 받을 것이 없습니다/);
+  assert.deepEqual([note().ok, note().code], [true, 200]);
   cats('sample', 'more');
   const asked = calm.hits['/questions/results'];
   r = await again();
@@ -239,8 +243,47 @@ test('받기: 막히면 기다리고, 몫을 다 쓰면 저장하고, 다음에 
   assert.ok(site.twin >= 6);
 });
 
+test('API 가 멈추면 저장한 답을 그대로 두고, 그 사실을 적어 쪽 위에 보이게 한다', async () => {
+  const dir = 'tests/tmp/down-' + process.pid;
+  fs.mkdirSync(dir, { recursive: true });
+  const env = {
+    GENRANK_API_KEY: 'grk_test',
+    CACHE_DIR: `${dir}/cache`,
+    STATE: `${dir}/state.json`,
+    API_NOTE: `${dir}/api.json`,
+    GAP: '0',
+  };
+  const note = () => JSON.parse(fs.readFileSync(env.API_NOTE, 'utf8'));
+  const down = await serve({ trouble: { '/runs': [{ status: 500, code: 'INTERNAL' }] } });
+  const r = await run('scripts/fetch.mjs', { ...env, GENRANK_API_BASE: down.url });
+  down.close();
+  assert.equal(r.code, 0, r.out);
+  assert.match(r.out, /저장한 답으로 쪽을 만듭니다/);
+  assert.deepEqual([note().ok, note().code], [false, 500]);
+  assert.ok(!fs.existsSync(env.STATE), '받은 것이 없으면 적지 않는다');
+
+  const page = async (file) => {
+    const script = `${dir}/page.mjs`;
+    fs.writeFileSync(
+      script,
+      "import { shell } from '../../../src/pages/shell.mjs'; console.log(shell({ url: '/', title: 'x', desc: 'x', body: '' }, 1));",
+    );
+    return (await run(script, file ? { API_NOTE: file } : {})).out;
+  };
+  const broken = await page(env.API_NOTE);
+  assert.match(
+    broken,
+    /<p class="stale" role="status">.*GenRank\.com API가 답하지 않아\(오류 500\) 새 답을 받지 못했습니다/,
+  );
+  assert.match(broken, /받아 둔 .* 주 답을 보여 드립니다/);
+  const fine = await page();
+  assert.ok(!fine.includes('class="stale"'));
+  assert.match(fine, /API에서 새 주가 있는지 확인\)/);
+});
+
 test('키가 없으면 무엇을 해야 하는지 말한다', async () => {
   const env = {
+    API_NOTE: 'tests/tmp/none-api.json',
     ENV_FILE: 'tests/tmp/none.env',
     CACHE_DIR: 'tests/tmp/none',
     STATE: 'tests/tmp/none.json',

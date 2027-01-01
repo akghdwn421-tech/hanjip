@@ -2,7 +2,8 @@
 import { dayText } from './day.mjs';
 import { hash } from './doors.mjs';
 import { runs } from './keep.mjs';
-import { $, load, share, why } from './ui.mjs';
+import { broken, slow } from './notice.mjs';
+import { $, load, online, share } from './ui.mjs';
 
 /** 한국 날짜 */
 export const kst = (now = Date.now()) => new Date(now + 9 * 3600e3).toISOString().slice(0, 10);
@@ -24,7 +25,7 @@ export async function bringToday(page) {
   $('#told').textContent = '오늘 골목을 불러오는 중입니다.';
   try {
     const { days } = await load('/d/now.json', () => {
-      $('#told').textContent = '오늘 골목이 느리게 오고 있습니다. 조금만 더 기다려 주세요.';
+      $('#told').textContent = slow('오늘 골목');
     });
     const slug = pick(days, date);
     if (slug === page.slug) {
@@ -43,7 +44,7 @@ export async function bringToday(page) {
   } catch {
     $('.scene[data-play]').ariaBusy = null;
     $('#told').innerHTML =
-      `오늘 골목을 불러오지 못해 지난 골목을 보여 드립니다. ${why()} <button class="link" id="again">다시 불러오기</button>`;
+      `${broken('오늘 골목', online())} 지난 골목을 보여 드립니다. <button class="link" id="again">다시 불러오기</button>`;
     $('#again').onclick = () => location.reload();
     return page;
   }

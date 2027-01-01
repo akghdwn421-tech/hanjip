@@ -138,7 +138,7 @@ def today(page):
     page.clock.set_fixed_time("2027-02-03T12:00:00+09:00")
     page.route("**/d/now.json", lambda r: r.abort())
     go(page, "/today/")
-    expect(page.locator("#told")).to_contain_text("불러오지 못해")
+    expect(page.locator("#told")).to_contain_text("불러오지 못했습니다")
     page.unroute("**/d/now.json")
     page.click("#again")
     expect(page.locator("#day")).to_have_text("2월 3일")
@@ -333,11 +333,11 @@ def door(page):
     go(page, "/")
     expect(ear).to_be_hidden()
     expect(told).to_have_text("문을 누르면 그 이름의 주인 회사가 대답합니다.")
-    expect(lead).to_have_text("출근길 지하철에서 오늘 하루를 먼저 걸어 보세요.", use_inner_text=True, timeout=3000)
+    expect(lead).to_have_text("문을 누르면 바로 시작합니다. 출근 전에 먼저 걸어 보세요.", use_inner_text=True, timeout=3000)
     if page.viewport_size["width"] > 600:
         return
     go(page, "/")
-    expect(lead).to_have_text("출근길 지하철에서 폰 뒤를 똑똑 두드려 보세요.", use_inner_text=True)
+    expect(lead).to_have_text("문을 누르면 바로 시작합니다. 폰 뒤를 똑똑 두드려도 열립니다.", use_inner_text=True)
     page.evaluate(MOTION, [1700, 4200, 4420, 7600, 7830])
     expect(told).to_contain_text("'똑똑'이 붙은 문이 열립니다")
     expect(page.locator(".walk.ear .unit.now")).to_have_count(1)
@@ -378,7 +378,7 @@ def door(page):
     expect(ear).to_have_css("position", "static")
     ear.click()
     expect(ear).to_be_hidden()
-    expect(lead).to_have_text("출근길 지하철에서 오늘 하루를 먼저 걸어 보세요.", use_inner_text=True)
+    expect(lead).to_have_text("문을 누르면 바로 시작합니다. 출근 전에 먼저 걸어 보세요.", use_inner_text=True)
 
 
 def press(page):
@@ -426,9 +426,10 @@ def press(page):
 
 
 def week(page):
-    """이번 주 길: 걸은 날에 불이 켜지고 이어 걸은 날을 센다. 지난 문을 누르면 그날 길을 걷는다"""
+    """이번 주 길: 걸은 날에 불이 켜지고 이어 걸은 날을 센다. 지난 문을 누르면 그날 길을 걷는다. 동네에는 만난 집마다 불이 남는다"""
     page.add_init_script(FAST)
     note, lit, done = page.locator("#streak"), page.locator(".week .lit"), page.locator("#result")
+    town, lights, known = page.locator("#town .lit"), page.locator("#lights"), page.locator("#known li")
 
     def open_day(day):
         page.clock.set_fixed_time(f"2027-02-{day:02}T12:00:00+09:00")
@@ -447,14 +448,22 @@ def week(page):
     expect(page.locator(".week li")).to_have_count(8)
     expect(note).to_have_text("내일 길까지 12시간 남았습니다.")
     expect(page.locator(".walk.hint")).to_have_count(1)
+    expect(town).to_have_count(0)
+    expect(lights).to_contain_text("날마다 바뀌는 길을 걸을수록 동네가 밝아집니다.")
     play()
+    first = town.count()
+    assert first == known.count() > 1, (first, known.count())
+    expect(lights).to_contain_text(f"{first}곳에 불을 켜셨습니다.")
+    expect(done).to_contain_text(f"처음 불을 켠 집은 {first}곳입니다.")
     expect(page.locator(".walk.hint")).to_have_count(0)
     expect(page.locator(".week .now.lit")).to_have_count(1)
     expect(done).to_contain_text("내일 0시에 새 길이 열립니다.")
     open_day(2)
     expect(lit).to_have_count(1)
     expect(note).to_contain_text("오늘 길을 걸으면 2일째입니다.")
+    expect(town).to_have_count(first)  # 다음 날 와도 켜져 있다
     play()
+    assert town.count() == known.count() > first, (first, town.count())
     expect(note).to_contain_text("2일째 이어 걷고 계십니다.")
     page.locator(".week a", has_text="31일").click()
     expect(page.locator("#from")).to_contain_text("1월 31일 길입니다. 그날은")

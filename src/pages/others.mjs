@@ -1,6 +1,7 @@
 // 세어 보기, 이사 소식, 자료와 기준, 없는 쪽
 import fs from 'node:fs';
 import { day, escape as esc, group, josa, many } from '../core.mjs';
+import { empty } from '../notice.mjs';
 import { GENRANK, genrank, idx, moves, ordered, owners, REPO, site, WEEK } from './context.mjs';
 import { moveList, signs } from './parts.mjs';
 
@@ -65,5 +66,5 @@ export const missing = () => ({
   title: '없는 골목',
   desc: '찾는 쪽이 없습니다.',
   noindex: true,
-  body: `<section class="first"><h1>없는 골목입니다</h1><p class="lead">주소가 바뀌었거나 이번 주 측정에서 빠진 질문입니다.</p>${signs(ordered.slice(0, 6))}</section>`,
+  body: `<section class="first"><h1>없는 골목입니다</h1><p class="lead">주소가 바뀌었거나, ${empty(WEEK)} 아래 골목은 열려 있습니다.</p>${signs(ordered.slice(0, 6))}</section>`,
 });

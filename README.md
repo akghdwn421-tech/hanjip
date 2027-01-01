@@ -29,6 +29,44 @@ const straight = Math.abs(z - before[2]) > jump * 0.7; // 뒷면을 두드리면
 
 시험은 두드린 뒤 폰이 손 안에서 출렁이는 것까지 셈해 만든 센서 값으로 합니다(`tests/phone.mjs`). 그 값으로 똑똑 2,000번 가운데 1,989번이 열리고, 한 번만 두드린 1,200번에는 열리지 않습니다. 셈해 만든 걷기, 지하철, 흔들기 40분씩에도 저절로 열리지 않습니다.
 
+## 모양과 휴대폰
+
+타일 담, 나무문, 파란 길 표지판에 간판 글씨(도현)입니다. 문과 사람은 그림 파일이 아니라 코드로 그린 SVG이고, 하늘빛은 시각에 맞춰 바뀝니다. 열네 쪽을 폭 여섯에서 열어 잰 값입니다(`scripts/widths.py`, px). 가로 넘침은 어느 폭에서도 0입니다.
+
+| 화면 폭 | 320 | 360 | 390 | 412 | 768 | 1280 |
+|---|---|---|---|---|---|---|
+| 한 줄에 놓는 문, 문 너비 | 3개, 70 | 3개, 83 | 3개, 93 | 3개, 101 | 6개, 89 | 6개, 114 |
+| 가장 낮은 단추 | 44 | 44 | 44 | 44 | 44 | 44 |
+| 가장 작은 글자 | 12.5 | 12.5 | 12.5 | 12.5 | 13 | 13 |
+
+```css
+/* src/first.css, src/scene.css 에서. 쪽마다 HTML 안의 <style> 에 들어갑니다 */
+:root  { --ink: #2b2420; --sub: #6a5f55; --line: #e4ddd2; --red: #d8432f; --sign: #1d5fa8 }
+body   { background: #fff; font: 400 16px/1.65 'Pretendard Variable'; word-break: keep-all }
+h1     { font: 400 clamp(27px, 7.2vw, 44px)/1.2 DoHyeon }
+.scene { background: #ded4c4; --c: min(var(--m), 3); --g: 12px;  /* 휴대폰은 한 줄에 문 셋 */
+         --u: min(128px, calc((100vw - 86px - (var(--c) - 1) * var(--g)) / var(--c))) }
+.btn   { min-height: 50px; padding: 0 22px; border-radius: 4px; font-size: 17px }
+@media (min-width: 700px) { .scene { --c: min(var(--m), 6); --g: 18px } }  /* PC는 한 줄에 여섯 */
+```
+
+## 못 찾을 때, 느릴 때, 끊겼을 때
+
+![휴대폰 네 장면: 아는 이름이 없는 글을 넣은 때, 회사 표가 느리게 오는 때, 끊겨서 '다시 불러오기'가 나온 때, 표에 없는 이름이 단독주택으로 선 때](docs/states.png)
+
+```js
+// src/check.mjs 에서. load() 는 src/ui.mjs 에 있고 자료를 받는 쪽이 모두 씁니다
+const data = await load('/d/names.json', () => { // 3초가 지나면
+  status.textContent = '회사 표가 느리게 오고 있습니다. 조금만 더 기다려 주세요.';
+});
+// 12초가 지나거나 끊기면
+status.innerHTML = `회사 표를 불러오지 못했습니다. ${why()} <button class="link" id="retry">다시 불러오기</button>`;
+// 붙여 넣은 글에 아는 이름이 없으면
+status.textContent = '아는 이름을 찾지 못했습니다. 이름만 쉼표로 적어 주시거나 아래 칸에 하나씩 넣어 주세요.';
+```
+
+표에 없는 이름은 '단독주택'으로 세우고 확인된 이름이 없다고 적습니다(`src/result.mjs`). 오늘의 골목을 받지 못하면 지난 골목을 대신 엽니다(`src/today.mjs`). 받는 쪽은 API 한도(429)와 중단(503)에서 `Retry-After` 만큼 쉬고 저장한 데서 이어 받습니다(`scripts/api.mjs`).
+
 ## 돌리기
 
 Node 20 이상이면 됩니다. 설치할 꾸러미가 없고, 만들기와 시험에는 키가 필요 없습니다.
@@ -55,9 +93,7 @@ GenRank.com API v2 를 `scripts/api.mjs` 와 `scripts/fetch.mjs` 가 읽어 저�
 질문, 이름, 회사마다 HTML 파일을 따로 만듭니다. 주소를 바로 열어도 글이 들어 있습니다.
 
 ```js
-// scripts/build.mjs 에서
-const pages = [home(), today(), ...walks(), ...everyday(), ...questions(), ...categories(), all(), index(),
-  ...each(), versus(), check(), news(), ...companies(), ...brands(), about(), missing()];
+// scripts/build.mjs 에서 (pages 는 쪽 2,065개)
 for (const page of pages) write(page.url.slice(1) + 'index.html', shell(page, version));
 // src/pages/shell.mjs 의 shell() 이 쪽마다 넣는 것
 `<title>${title}</title><meta name="description" content="${desc}"><link rel="canonical" href="${here}">
@@ -70,7 +106,6 @@ for (const page of pages) write(page.url.slice(1) + 'index.html', shell(page, ve
 | `/b/jbl/` (이름 1,475쪽) | JBL과 같은 회사 브랜드: 삼성전자, 하만카돈, AKG, 바워스앤윌킨스 | `/og/h-sec.png` |
 | `/h/booking/` (회사 312쪽) | 부킹홀딩스 브랜드 7개 | `/og/h-booking.png` |
 | `/gone/발란/` (없어진 이름 21쪽) | 발란은 2026년 2월 파산 선고를 받았습니다 | `/og/g-발란.png` |
-| `/walk/trip/`, `/versus/` | 여행 가는 날, 같은 회사를 또 만나면 끝 / 비교하라더니 한집 | `/og/walk-trip.png`, `/og/versus.png` |
 
 확인: `curl -s https://algoboni-hanjip.vercel.app/q/travel-booking-best-general/ | grep -E '<title>|og:'`. 제목이나 설명이 겹치거나 공유 그림이 없으면 `tests/site.test.mjs` 가 실패합니다. 공유 그림 588장은 `scripts/og.py` 가 그 쪽의 문을 그려 만듭니다.
 
@@ -83,25 +118,8 @@ for (const page of pages) write(page.url.slice(1) + 'index.html', shell(page, ve
 | 친구와 같이 걷기 | 주소에 고른 문 번호가 실립니다(`/?r=2026-12-31&d=000004`). 받은 쪽은 친구를 AI 여섯 옆에 세우고 같은 셈으로 걷게 합니다 | `src/walk.mjs` 의 `trace`, `together` |
 | 결과 그림 | 끝난 때 브라우저가 문과 집을 SVG로 짜고 캔버스에 글자를 적어 PNG로 만듭니다. 서버로 보내지 않습니다 | `src/card.mjs` |
 | 같은 회사라고 알려 준 답 | 같은 회사라는 말, 어느 회사의 브랜드라는 말, 이름마다 붙은 회사 이름을 답 원문에서 찾습니다. 규칙이 놓친 답은 읽고 더했습니다 | `src/ties.mjs`, `data/told.json` |
-| 빈 결과 | 붙여 넣은 글에서 이름을 못 찾으면 이름 칸을 엽니다. 표에 없는 이름은 '단독주택'으로 세우고 확인된 이름이 없다고 적습니다 | `src/check.mjs`, `src/result.mjs` |
-| 느림과 오류 | 3초가 지나면 느리다고 알리고, 12초가 지나거나 끊기면 까닭과 '다시 불러오기' 단추를 보입니다. API 한도(429)와 중단(503)은 `Retry-After` 만큼 쉬고 저장한 데서 이어 받습니다 | `src/ui.mjs`, `src/today.mjs`, `scripts/api.mjs` |
 | GenRank.com 링크와 측정 주 | 질문, 이름, 분야를 누르면 그 기록이 열립니다. 표지판마다 측정 주를 적습니다 | `src/genrank.mjs`, `src/board.mjs` |
 | 새 주 | 새 측정이 끝나면 바뀐 답만 받고(`ETag`), 들어온 이름과 빠진 이름을 알려 줍니다 | `scripts/fetch.mjs`, `scripts/derive.mjs` |
-
-## 모양
-
-타일 담, 나무문, 파란 길 표지판에 간판 글씨(도현)입니다. 문과 사람은 그림 파일이 아니라 코드로 그린 SVG이고, 하늘빛은 시각에 맞춰 바뀝니다. 폭 320부터 맞추고, 열네 쪽을 폭 여섯에서 잰 가로 넘침은 0, 가장 낮은 단추는 44px입니다(`scripts/widths.py`).
-
-```css
-/* src/first.css, src/scene.css 에서. 쪽마다 HTML 안의 <style> 에 들어갑니다 */
-:root  { --ink: #2b2420; --sub: #6a5f55; --line: #e4ddd2; --red: #d8432f; --sign: #1d5fa8 }
-body   { background: #fff; font: 400 16px/1.65 'Pretendard Variable'; word-break: keep-all }
-h1     { font: 400 clamp(27px, 7.2vw, 44px)/1.2 DoHyeon }
-.scene { background: #ded4c4; --c: min(var(--m), 3); --g: 12px;  /* 휴대폰은 한 줄에 문 셋 */
-         --u: min(128px, calc((100vw - 86px - (var(--c) - 1) * var(--g)) / var(--c))) }
-.btn   { min-height: 50px; padding: 0 22px; border-radius: 4px; font-size: 17px }
-@media (min-width: 700px) { .scene { --c: min(var(--m), 6); --g: 18px } }  /* PC는 한 줄에 여섯 */
-```
 
 ## 이번 주에 찾은 것 (2026년 12월 27일 주)
 
